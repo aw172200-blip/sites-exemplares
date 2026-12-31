@@ -1,0 +1,31 @@
+{
+  "enabledPlugins": {
+    "hallmark@hallmark": true,
+    "astryx@astryx": true,
+    "unslop@heydamir": true
+  },
+  "extraKnownMarketplaces": {
+    "hallmark": {
+      "source": {
+        "source": "github",
+        "repo": "Nutlope/hallmark"
+      }
+    },
+    "astryx": {
+      "source": {
+        "source": "github",
+        "repo": "meta/astryx",
+        "sparsePaths": [
+          ".claude-plugin",
+          "plugins"
+        ]
+      }
+    },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    }
+  }
+}
