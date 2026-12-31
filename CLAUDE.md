@@ -101,3 +101,61 @@ Usar os que combinarem com a empresa, não todos à força:
 3. Olhar como cliente exigente: letra cortada, texto quebrado, botão fora da primeira tela, rolagem lateral, contraste, imagem faltando, espaço vazio.
 4. Corrigir e tirar de novo.
 5. Entregar dizendo, em português simples, quais hacks foram usados, o que ficou "a combinar" e o que não deu para verificar.
+
+## 8. Repositórios de animação
+
+Lista de origem: `ANIMACAO-20-REPOS.md`. Endereços conferidos em 31/12/2026 na página do autor da lista (marcolang.com.br/repositorios-animacao-claude-code) e, nos pacotes, também no npm. Usar **somente** estes endereços. Nome parecido com outro dono não vale.
+
+**Fluxo:** o Claude coordena, a skill orienta e o motor renderiza. Escolher **uma skill e um motor por peça**. Não carregar as 20 de uma vez: três delas (1, 2 e 15) usam o mesmo nome interno, `motion-design`, e uma apaga a outra se forem copiadas juntas para `.claude/skills`.
+
+| # | Repositório oficial | Quando usar | Situação |
+| --- | --- | --- | --- |
+| 1 | `whaleyxbt/claude-motion` | Revisar os próprios quadros, criar efeitos sonoros por código, simulações 3D | Testado |
+| 2 | `howseen-ai/claude-motion-design` | Vídeo em HTML com desfoque de movimento e corte na batida, sem Remotion | Testado |
+| 3 | `charlie947/motion-graphics-skills` | Vídeo de lançamento, gráfico animado, exportar Reel, briefing de marca | Testado |
+| 4 | `haidrrrry/claude-remotion-skill` | Legenda, cena de apoio e acabamento em Remotion | Testado. Os exemplos prontos precisam de acesso ao Google Fonts |
+| 5 | `t3knobox/klik-anim-skill-creation` | Princípios de animação e câmera | **Bloqueado: sem licença.** Não instalar, copiar nem adaptar até o autor publicar uma |
+| 6 | `Sunwood-ai-labs/hyperframes-motion-reel-skill` | Reel curto cortado no ritmo, com HyperFrames | Testado. Instruções em japonês |
+| 7 | `AbubakrChan/product-launch-motion` | Filme de lançamento de site ou sistema, com cursor e tela viva | Testado. A licença não cobre os filmes de exemplo |
+| 8 | `cth9191/animate` | Animação curta ilustrada: papel recortado, pixel, caderno, isométrico | Testado |
+| 9 | `iart-ai/motion-design-skills` | Consulta de tipografia, cor, composição e tempo | Validado (só texto) |
+| 10 | `nateherkai/herk-edit-kit` | Editar vídeo de pessoa falando: tirar silêncio e erro, cartões prontos | Testado. O corte automático pede FFmpeg 7 ou mais novo |
+| 11 | `heygen-com/hyperframes` | **Motor padrão** para HTML virar vídeo | Testado |
+| 12 | `remotion-dev/remotion` | Motor para vídeo em React, com muitas versões do mesmo modelo | Testado. Grátis para pessoa física e empresa de até 3 pessoas; acima disso, licença paga |
+| 13 | `remotion-dev/skills` | Sempre junto do Remotion | Validado (só texto). Mesma licença do Remotion |
+| 14 | `greensock/GSAP` | **Padrão** para rolagem, entrada de texto e linha do tempo nos sites | Testado. Licença própria gratuita, não é MIT |
+| 15 | `LottieFiles/motion-design-skill` | Decidir tempo, curva e intenção antes de animar | Validado (só texto) |
+| 16 | `frankxai/awesome-motion-design-agent-skills` | Catálogo de referências e auditoria de movimento em site | Testado |
+| 17 | `Barty-Bart/motion-graphics` | Imagens de apoio sincronizadas com a fala e efeitos medidos | Testado (cena). O passo de som pede uma música com licença |
+| 18 | `199-biotechnologies/motion-dev-animations-skill` | Escrever animação de interface com a biblioteca Motion | Testado |
+| 19 | `motiondivision/motion` | Animação de interface em React, ou leve em HTML puro | Testado |
+| 20 | `airbnb/lottie-web` | Tocar animação Lottie (`.json`) no site | Testado |
+
+Escolha rápida:
+
+- **Site em HTML puro:** 14 (GSAP). Ícone animado pronto: 20. Auditoria: 16.
+- **Vídeo de lançamento de um site:** 7 ou 3, com 11.
+- **Reel no ritmo:** 6, com 11.
+- **Pessoa falando para a câmera:** 10 ou 17.
+- **Vídeo em React, com muitas versões:** 12, com 13 e 4.
+
+Em outro computador ou sessão, instalar de novo, em pasta própria **fora** deste repositório. Motores: `npm i hyperframes remotion @remotion/cli gsap motion lottie-web`. Skills: `npx skills add dono/repositorio`, só a que for usar.
+
+## 9. Motion em vídeo
+
+Vale para vídeo, criativo e Reel. Nos sites, seguir a seção 5.
+
+Aplicar sempre e conferir **um por um** antes de entregar, dizendo ao Everton quais entraram: easing (nada linear), motion blur, pull back, parallax, match cut, track matte, wipe, glitch (só se o tema pedir), mask reveal, split text no ritmo da voz, grain leve, glow no elemento principal e som com peso sem cobrir a voz.
+
+- **Retenção:** gancho no primeiro segundo e mudança visual a cada frase, com transição.
+- **Legenda:** palavra por palavra, no ritmo da fala, longe dos botões do aplicativo.
+
+## 10. Áudio confortável
+
+- A voz fica sempre na frente: efeitos pelo menos 10 dB abaixo dela enquanto alguém fala.
+- Poucos efeitos e suaves, cada um ligado a algo que acontece na tela. Nada estridente, nada repetido sem motivo.
+- Volume final perto de -14 LUFS, com pico máximo de -1 dB, sem estourar.
+- Entrada e saída de som com fade curto, sem estalo.
+- Música só quando o projeto pedir, baixa e com licença para uso comercial.
+- Em site, nada toca sozinho: som só depois do toque do visitante e com botão de desligar.
+- Conferir com fone e no alto-falante do celular antes de publicar.
