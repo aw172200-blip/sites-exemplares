@@ -176,3 +176,5 @@ Referência: `barbearia-do-vaqueiro-v2/`. Usar em todo site novo de barbearia e 
 10. Poste de barbeiro em linha (Hairline) em "Como agendar".
 
 Tudo cabe em 390x844 até o link "Ver serviços". Versões novas vão para `<slug>-v2/` até o Everton mandar trocar.
+
+**Botão "Quero este site":** toda prévia leva o dono ao WhatsApp da Sites Natal (`https://wa.me/message/C3MITHGCVMEXD1`), na faixa do topo, no aviso de demonstração e no rodapé. É o único link real de WhatsApp permitido; o número da empresa retratada continua mascarado.
