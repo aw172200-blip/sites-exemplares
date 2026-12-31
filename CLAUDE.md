@@ -159,3 +159,20 @@ Aplicar sempre e conferir **um por um** antes de entregar, dizendo ao Everton qu
 - Música só quando o projeto pedir, baixa e com licença para uso comercial.
 - Em site, nada toca sozinho: som só depois do toque do visitante e com botão de desligar.
 - Conferir com fone e no alto-falante do celular antes de publicar.
+
+## 11. Estilo aprovado pelo Everton (31/12/2026)
+
+Referência: `barbearia-do-vaqueiro-v2/`. Usar em todo site novo de barbearia e ir melhorando.
+
+1. Abertura de cerca de 2 s: portas nas cores da casa se abrem e o logo voa para o topo (match cut).
+2. Capa com foto real nítida: em cima no celular, na metade direita no computador. Sem foto boa, o poste animado é a capa.
+3. Aviso "Aberto agora, fecha às" pelo fuso de Natal, só com horário confirmado.
+4. Estrelas e nota juntas; número só quando confirmado.
+5. Na primeira tela: três preços reais. Sem preço público, três serviços com "a combinar".
+6. Um único botão de destaque: "Agendar meu corte".
+7. Cartões de serviço com foto ou ícone e preço grande (ou "a combinar").
+8. Escolha interativa: "Quem vai sentar na cadeira?" quando há preço por público; senão "Monte seu pedido".
+9. História ou diferenciais em marcos, só com dado real.
+10. Poste de barbeiro em linha (Hairline) em "Como agendar".
+
+Tudo cabe em 390x844 até o link "Ver serviços". Versões novas vão para `<slug>-v2/` até o Everton mandar trocar.
