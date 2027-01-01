@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 
 AQUI = pathlib.Path(__file__).resolve().parent
 AGENTES = {
+    'Muse': ('https://api.meta.ai/v1/chat/completions', 'muse-spark-1.3',
+             'Você cuida de criação, narração e edição de vídeos, e de ideias para WhatsApp e Instagram.'),
     'Gemini': ('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', 'gemini-3.5-flash',
                'Você cuida de imagens, vídeos, textos dos sites e cardápio.'),
 }

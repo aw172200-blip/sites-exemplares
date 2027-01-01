@@ -80,8 +80,8 @@
    "servico": "Vídeos",
    "tarefa": "Narrações dos vídeos e apoio na criação. Mensagens em redes só com o sim do Everton.",
    "status": "não entregou",
-   "proximo": "O Everton mandar o link do serviço para conectar.",
-   "texto": "Ainda não está conectado."
+   "proximo": "O Everton ver o preço e decidir se ativa o pagamento.",
+   "texto": "Conectado: a chave foi aceita. A conta respondeu que falta configurar o pagamento (erro 402), então ainda não trabalhou."
   },
   {
    "agente": "Gemini",

@@ -10,7 +10,7 @@ Serviços: **Sites** (Sites Natal) e **Vídeos**. Tarefas e registros de cada se
 | --- | --- | --- | --- |
 | Claude (diretor) | distribui as tarefas, programa o site e o modelo, confere e junta tudo | distribui as tarefas, edita por código, confere | ativo |
 | Gemini | imagens, textos do site, cardápio e ofertas | roteiro, cenas e capa | texto ativo; imagem recusada por cota |
-| Muse | criação; apoio em WhatsApp e Instagram (só com o sim do Everton) | narração dos vídeos e edição | falta o link para conectar |
+| Muse | criação; apoio em WhatsApp e Instagram (só com o sim do Everton) | narração dos vídeos e edição | chave aceita; falta configurar pagamento na conta da Meta |
 
 ## Rotina
 
