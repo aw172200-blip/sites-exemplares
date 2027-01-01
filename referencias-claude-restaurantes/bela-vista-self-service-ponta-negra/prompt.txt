@@ -1,0 +1,34 @@
+Crie um site one-page premium (mobile-first) para o Bela Vista Self Service, restaurante de almoço em Ponta Negra, Natal/RN. SEM SITE PRÓPRIO hoje (só Instagram; página na Telepesquisa é diretório de terceiro) — ângulo: empresa sem site. Use SOMENTE os dados reais abaixo e as 5 imagens reais da pasta (img-01 logo amarela, img-02 salão/vista, img-03 buffet, img-04 churrasco/arroz, img-05 pratos/drinks — colagens em resolução média: usar em cards/carrossel sem ampliação excessiva).
+
+DADOS REAIS (pesquisa 01/01/2027)
+- Nome: Bela Vista Restaurante Self Service Ponta Negra · Instagram @belavista_selfservice (2.523 seguidores)
+- Bio: "Restaurante / (84) 99178-2247 / 11:00 às 15:00 Todos os Dias / Av. Roberto Freire 3111. Mercado de Ponta Negra"
+- Frases da casa: "Bela vista é da cidade do sol. É potiguar." · "Self service com churrasco na brasa" · vista para a Praia de Ponta Negra
+- WhatsApp: (84) 99178-2247 (mascarado na prévia)
+- Endereço: Av. Engenheiro Roberto Freire, 3111 — Mercado de Ponta Negra, Natal/RN, CEP 59090-000 (coord. -5.878783, -35.175598)
+- Horário: todos os dias, 11h às 15h
+- Nota: 4,3 · 31 avaliações (confirmado Telepesquisa/Google em 01/01/2027; reconfirmar no Maps antes de publicar)
+- Oferta real: almoço self-service, churrasco na brasa e peixe frito todos os dias, comida caseira/regional, pratos à la carte, prato executivo, quentinha/marmita, petiscos, cerveja e drinks, delivery
+- Preços com fonte/data (confirmar atualidade, citar como "a partir de" com cautela): self-service R$ 28,99 citado em 2026 · marmita R$ 18 (1 proteína) / R$ 21 (2 proteínas), avaliação Google 16/07/2026 · faixa R$ 20–40 por pessoa (RestaurantGuru). Não anunciar caipirinha R$ 13,90 (promoção de Carnatal).
+- Avaliações reais utilizáveis (nome/data, Google via Telepesquisa): Daniele Domingues 03/12/2026 "Comida muito boa, quantidade excelente!"; Wallace Brito 16/09/2026 "Comida muito boa e com preço excelente"; Ramón Bakker 02/05/2026 "comida caseira de primeira". Não inventar outras.
+- Pagamentos: cartões, Pix, dinheiro, Sodexo Refeição, débito (Telepesquisa)
+
+ESTRUTURA (modelo oficial Sites Natal, adaptar para restaurante)
+1. Hero enxuto na primeira tela (390×844): logo, nome, estrelas/nota, local com pin, horário com relógio, selo aberto/fechado calculado (11h–15h todos os dias), Instagram rosa/gradiente e WhatsApp verde lado a lado, botão premium "Ver o almoço de hoje" visível sem rolar.
+2. Selo "Exemplar demonstrativo", marca DEMONSTRAÇÃO leve, WhatsApp mascarado (toque mostra aviso, sem link real), rodapé "Site demonstrativo criado por Everton — serviço de sites para empresas".
+3. Cards compactos (Self-service, Churrasco na brasa, Peixe frito, Marmita/quentinha, Petiscos e drinks) em grade 2 colunas com foto real correspondente (img-02..05), poucas palavras.
+4. Tabela de valores separada só com preços datados acima e aviso "confirmar no WhatsApp"; sem preço confirmado, "...".
+5. Prova social com nota e as 3 avaliações reais acima (nome/data). Sem depoimento inventado.
+6. "Onde fica": carrossel img-02..05, endereço com referência Mercado de Ponta Negra e botão "Ir até o local" para Google Maps.
+7. Como pedir em 3 passos, FAQ enxuto (horário, delivery, pagamentos), rodapé marcante, WhatsApp flutuante verde à direita, sem menu fixo acompanhando a rolagem.
+
+DESIGN
+- Paleta 60/30/10 da identidade real: 60% branco quente/areia, 30% amarelo do logo + verde das paredes, 10% verde-escuro/âmbar só no CTA principal; WhatsApp verde e Instagram rosa fora da proporção; sem vermelho dominante.
+- Fundo temático discreto (pôr do sol/coqueiros da logo) atrás do conteúdo em toda a rolagem, parallax suave só transform/opacity, prefers-reduced-motion desliga.
+- Motion: easing (nada linear), parallax, mask reveal nas fotos, split text discreto no título, grain leve, glow no CTA; animação ao scrollar, tilt 3D leve, sobreposição de camadas, preço em vidro — sem pesar no celular.
+- Ícones SVG inline, nunca CDN; botões com profundidade/hover/active, toque mínimo ~52px.
+- 9 detalhes @davidosite: navbar recolhe no scroll e volta ao subir; scrollbar personalizada; scroll suave; logo clicável pro topo; favicon da logo (img-01); Open Graph para WhatsApp; animações fluidas; hover dinâmico; footer marcante.
+- Antes de codar, inspecionar ambiente/projeto e não sobrescrever arquivos sem autorização.
+
+AUDITORIA OBRIGATÓRIA ANTES DE ENTREGAR
+Screenshot mobile topo/meio; conferir estrutura, 9 detalhes, preços/horário contra dados.md, hero na primeira tela, tabela legível, carrossel, selo aberto/fechado, nenhum link real de WhatsApp na prévia, nada inventado. Listar 5 pontos fracos como cliente exigente, corrigir e só então apresentar com pendências (preço atual do self-service, segundo telefone, fotos em alta do salão).

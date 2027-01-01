@@ -1,0 +1,32 @@
+Crie um site one-page premium (mobile-first) para o Restaurante Mãe D'Água, comida caseira na Vila de Ponta Negra, Natal/RN. SEM SITE PRÓPRIO hoje (Instagram com link de WhatsApp) — ângulo: empresa sem site. Não confundir com Mina D'Água/Divinas Gerais nem Mãe d'Água de Portugal. Use SOMENTE os dados reais abaixo e as imagens reais da pasta (img-01 logo Facebook, img-02 prato peixe/bolinhos, img-03 logo completo 150px, img-04 e img-05 recortes da img-02 — só 3 imagens distintas; falta fachada/interior, não preencher com foto de outro restaurante).
+
+DADOS REAIS (pesquisa 01/01/2027)
+- Nome: Restaurante Mãe D'Água · Instagram @maedaguapontanegra (1.341 seguidores, só 5 posts)
+- Bio: "🍽️ Sabor de casa, com gostinho de vó! / Seg. a sáb. | 10h às 14h30 / Peça pelo WhatsApp!"
+- Tradição: 16 anos de comida caseira (post IG 25/07/2026); frases da casa: "sabor que abraça", "tempero que lembra almoço na casa da vó", "comida que aquece o coração"
+- WhatsApp: (84) 98733-3301 (mascarado na prévia)
+- Endereço: R. Ver. Manoel Coringa de Lemos, 494 — Vila de Ponta Negra, Natal/RN, CEP 59090-180 (coord. -5.885686, -35.168682)
+- Horário: segunda a sábado, 10h às 14h30 (bio; Places diz 11h às 14h30 — divergência na abertura, comentário no código para confirmar; domingo fechado nos dois)
+- Nota: 4,6 · 19 avaliações (lista de 01/01/2027; reconfirmar no Google antes de publicar)
+- Oferta real: comida caseira/regional, porções para todos os gostos, almoço no salão e delivery pelo WhatsApp; pratos vistos nas fotos oficiais: peixe frito inteiro, bolinhos fritos, peixe empanado, espaguete, sucos
+- Preços: nenhum público → "Valores a combinar / peça o cardápio do dia no WhatsApp". Nível de preço barato (Places).
+
+ESTRUTURA (modelo oficial Sites Natal, adaptar para restaurante)
+1. Hero enxuto na primeira tela (390×844): logo, nome, estrelas/nota, local com pin, horário com relógio, selo aberto/fechado calculado (seg–sáb 10h–14h30, com aviso de confirmação no código), Instagram rosa/gradiente e WhatsApp verde lado a lado, botão premium "Ver o cardápio do dia" visível sem rolar. Fundo img-02 com overlay legível.
+2. Selo "Exemplar demonstrativo", marca DEMONSTRAÇÃO leve, WhatsApp mascarado (toque mostra aviso, sem link real), rodapé "Site demonstrativo criado por Everton — serviço de sites para empresas".
+3. Cards compactos (Comida caseira, Peixe frito, Porções, Delivery, 16 anos de tradição) em grade 2 colunas com foto real correspondente (img-02/04/05), poucas palavras.
+4. Tabela de valores separada: "..." / "valores a combinar". Nunca inventar preço nem prato do dia.
+5. Prova social só com nota/temas reais (4,6 · 19; 16 anos; elogios celebrados em post da casa sem nomes). Sem depoimento inventado.
+6. "Onde fica": carrossel img-02/04/05, endereço e botão "Ir até o local" para Google Maps.
+7. Como pedir em 3 passos, FAQ enxuto (horário, delivery, cardápio do dia), rodapé marcante, WhatsApp flutuante verde à direita, sem menu fixo acompanhando a rolagem.
+
+DESIGN
+- Paleta 60/30/10 da identidade real: 60% branco quente, 30% azul-marinho da logo, 10% azul-água só no CTA principal; WhatsApp verde e Instagram rosa fora da proporção; sem vermelho dominante.
+- Fundo temático discreto (água/garfo da logo, madeira) atrás do conteúdo em toda a rolagem, parallax suave só transform/opacity, prefers-reduced-motion desliga.
+- Motion: easing (nada linear), parallax, mask reveal nas fotos, split text discreto no título, grain leve, glow no CTA; animação ao scrollar, tilt 3D leve, sobreposição de camadas, preço em vidro — sem pesar no celular.
+- Ícones SVG inline, nunca CDN; botões com profundidade/hover/active, toque mínimo ~52px.
+- 9 detalhes @davidosite: navbar recolhe no scroll e volta ao subir; scrollbar personalizada; scroll suave; logo clicável pro topo; favicon da logo (img-01); Open Graph para WhatsApp; animações fluidas; hover dinâmico; footer marcante.
+- Antes de codar, inspecionar ambiente/projeto e não sobrescrever arquivos sem autorização.
+
+AUDITORIA OBRIGATÓRIA ANTES DE ENTREGAR
+Screenshot mobile topo/meio; conferir estrutura, 9 detalhes, horário/endereço contra dados.md, hero na primeira tela, tabela legível, carrossel, selo aberto/fechado, nenhum link real de WhatsApp na prévia, nada inventado. Listar 5 pontos fracos como cliente exigente, corrigir e só então apresentar com pendências (abertura 10h × 11h, nota Google, cardápio/preços, fotos de fachada/interior).

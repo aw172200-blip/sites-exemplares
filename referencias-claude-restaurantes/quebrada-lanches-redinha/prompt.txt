@@ -1,0 +1,31 @@
+Crie um site one-page premium (mobile-first) para a Quebrada Lanches, lanchonete/pizzaria na Redinha, Natal/RN. SEM SITE PRÓPRIO hoje; já tem cardápio/pedido online no Brendi — ângulo: prévia como vitrine que leva ao cardápio Brendi e ao WhatsApp, sem duplicar o pedido. NÃO usar o link antigo do Anota.ai (hoje abre outra loja). Use SOMENTE os dados reais abaixo e as 5 imagens reais da pasta (img-01 logo versão natalina 150px, img-02 sanduíche Potiguar, img-03 hot dog, img-04 hambúrguer Doritos, img-05 açaí — fotos do cardápio Brendi em 200px, baixa resolução: usar em cards pequenos, nunca ampliadas em tela cheia; falta foto de fachada/interior, não preencher com foto de outra lanchonete).
+
+DADOS REAIS (pesquisa 01/01/2027)
+- Nome: Quebrada Lanches 🍔 · Instagram @quebrada_lanches_084 (5.880 seguidores)
+- Bio: "sanduíches, smashs, pastéis, hot dogs, açaí, pizzas etc. / Natal/RN, Redinha / de quarta a segunda 18h às 00h / confira nosso cardápio e se delicie"
+- WhatsApp: (84) 99122-9426 (mascarado na prévia) · Cardápio Brendi: pedido.brendi.com.br/quebrada-lanches (na prévia, botão demonstrativo sem link real de pedido)
+- Endereço: Av. Dr. João Medeiros Filho, 7570 — Redinha, Natal/RN, CEP 59122-610 (coord. -5.745939, -35.210994)
+- Horário: quarta a segunda, 18h às 00h (bio+Places; Brendi diverge — comentário no código para confirmar)
+- Nota: 4,4 · 50 avaliações (lista de 01/01/2027; reconfirmar no Google antes de publicar)
+- História real: casal começou vendendo em casa, cresceu para ponto maior na Redinha; "O lanche que representa a quebrada"
+- Cardápio/preços reais (Brendi 01/01/2027): Smash Salada a partir de R$ 15 · Classic Bacon R$ 15 · D'Quebrada a partir de R$ 14 · Combo da Quebrada a partir de R$ 45 · Pizzas grandes de R$ 40 (Mussarela) a R$ 53 (Quatro Queijos) · Pastéis a partir de R$ 10 · Açaí 300ml R$ 14 / 500ml a partir de R$ 22 · Batata frita 300g R$ 15. Lista completa em dados.md. Não anunciar promoção sazonal "Pra Fechar o Ano".
+
+ESTRUTURA (modelo oficial Sites Natal, adaptar para lanchonete)
+1. Hero enxuto na primeira tela (390×844): logo, nome, estrelas/nota, local com pin, horário com relógio, selo aberto/fechado calculado (qua–seg 18h–00h), Instagram rosa/gradiente e WhatsApp verde lado a lado, botão premium "Ver cardápio" visível sem rolar.
+2. Selo "Exemplar demonstrativo", marca DEMONSTRAÇÃO leve, WhatsApp/pedido mascarados (toque mostra aviso, sem link real), rodapé "Site demonstrativo criado por Everton — serviço de sites para empresas".
+3. Cards compactos por categoria (Smash, Sanduíches, Pizzas, Pastéis, Açaí) em grade 2 colunas, foto real quando houver (img-02..05), poucas palavras, preço "a partir de" real.
+4. Tabela de valores separada com os preços reais acima (completa em dados.md); item esgotado no crawl (hot dogs/sucos) só com "confirmar disponibilidade".
+5. Prova social só com nota/temas reais (4,4 · 50; história do casal; 5.880 seguidores). Sem depoimento inventado.
+6. "Onde fica": carrossel com as fotos reais disponíveis, endereço e botão "Ir até o local" para Google Maps.
+7. Como pedir em 3 passos (escolhe no cardápio → pede no WhatsApp/Brendi → recebe/retirada), FAQ enxuto, rodapé marcante, WhatsApp flutuante verde à direita, sem menu fixo acompanhando a rolagem.
+
+DESIGN
+- Paleta 60/30/10 da identidade real: 60% preto/grafite, 30% grafite claro/cards, 10% amarelo do logo só no CTA principal; WhatsApp verde e Instagram rosa fora da proporção; sem vermelho dominante.
+- Fundo temático discreto urbano/lanche atrás do conteúdo em toda a rolagem, parallax suave só transform/opacity, prefers-reduced-motion desliga.
+- Motion: easing (nada linear), parallax, mask reveal nas fotos, split text discreto no título, grain leve, glow no CTA; animação ao scrollar, tilt 3D leve, sobreposição de camadas, preço em vidro — sem pesar no celular.
+- Ícones SVG inline, nunca CDN; botões com profundidade/hover/active, toque mínimo ~52px.
+- 9 detalhes @davidosite: navbar recolhe no scroll e volta ao subir; scrollbar personalizada; scroll suave; logo clicável pro topo; favicon da logo (img-01); Open Graph para WhatsApp; animações fluidas; hover dinâmico; footer marcante.
+- Antes de codar, inspecionar ambiente/projeto e não sobrescrever arquivos sem autorização.
+
+AUDITORIA OBRIGATÓRIA ANTES DE ENTREGAR
+Screenshot mobile topo/meio; conferir estrutura, 9 detalhes, preços/horário contra dados.md, hero na primeira tela, tabela legível, carrossel, selo aberto/fechado, nenhum link real de WhatsApp/pedido na prévia, fotos de baixa resolução sem ampliação feia, nada inventado. Listar 5 pontos fracos como cliente exigente, corrigir e só então apresentar com pendências (nota Google, horário Brendi divergente, logo natalina, falta foto do espaço).

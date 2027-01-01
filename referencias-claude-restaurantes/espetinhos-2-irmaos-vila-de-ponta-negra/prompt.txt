@@ -1,0 +1,31 @@
+Crie um site one-page premium (mobile-first) para o Espetinhos 2 Irmãos Mi Au Mi Au, espetaria/bar na Vila de Ponta Negra, Natal/RN. SEM SITE PRÓPRIO e SEM INSTAGRAM confirmado hoje (só Google e página no Facebook) — ângulo: empresa sem site e sem Instagram localizado. Não usar dados/fotos de homônimos (Serrinha/RN, Açu/RN, Parque Ney Aranha). Use SOMENTE os dados reais abaixo e as imagens reais da pasta (img-01 logo, img-02 arte/fachada do salão, img-03 sanduíche, img-04 arte delivery antiga, img-05 recorte da img-02 — só 4 imagens distintas; falta foto real de espetinhos na brasa, não preencher com foto de outra espetaria).
+
+DADOS REAIS (pesquisa 01/01/2027)
+- Nome: Espetinhos 2 Irmãos Mi Au Mi Au ("Espetinho Miau Miau")
+- WhatsApp: (84) 98852-9854 (mascarado na prévia) · fixo nas artes: (84) 3641-3546 (confirmar se ativo)
+- Endereço: R. Manoel Congo, 547 — Vila de Ponta Negra, Natal/RN, CEP 59090-300 (coord. -5.893849, -35.170703)
+- Horário: NÃO público (Places/RestaurantGuru sem horários; arte antiga de delivery citava até 00h). No site: "Horários a combinar — confirme no WhatsApp". Sem selo aberto/fechado calculado sem horário confiável; usar selo neutro "Consulte o horário de hoje".
+- Nota: 4,9 · 57 avaliações (lista de 01/01/2027, presumivelmente Google; Places/Facebook mostra 4,7 · 19 — reconfirmar no Google e citar a fonte certa antes de publicar)
+- Oferta real: espetinhos (frango, carne/churrasco), bar e churrascaria, cozinha regional, delivery, mesas ao ar livre, para viagem, aceita cartões, Wi-Fi no local; foto da casa mostra sanduíche (confirmar lanches no cardápio)
+- Preços: nenhum público → "Valores a combinar / peça o cardápio no WhatsApp". Faixa R$ 20–40 por pessoa (RestaurantGuru) só como referência interna, não como preço da casa.
+- Temas de avaliação: equipe simpática, atendimento bom, ambiente agradável. Sem depoimento inventado.
+
+ESTRUTURA (modelo oficial Sites Natal, adaptar para espetaria)
+1. Hero enxuto na primeira tela (390×844): logo, nome, estrelas/nota, local com pin, "horário a combinar" com relógio, selo neutro de horário, Facebook/WhatsApp lado a lado (sem botão de Instagram inventado), botão premium "Ver espetinhos" visível sem rolar. Fundo img-02 (salão) com overlay legível.
+2. Selo "Exemplar demonstrativo", marca DEMONSTRAÇÃO leve, WhatsApp mascarado (toque mostra aviso, sem link real), rodapé "Site demonstrativo criado por Everton — serviço de sites para empresas".
+3. Cards compactos (Espetinhos, Churrasco, Lanches — confirmar, Delivery, Mesas ao ar livre/Wi-Fi) em grade 2 colunas com foto real quando houver (img-02/03/05), poucas palavras.
+4. Tabela de valores separada: "..." / "valores a combinar". Nunca inventar preço nem sabor de espeto.
+5. Prova social só com nota/temas reais acima. Sem depoimento inventado.
+6. "Onde fica": carrossel img-02/05/03, endereço e botão "Ir até o local" para Google Maps.
+7. Como pedir em 3 passos, FAQ enxuto (horário a confirmar, delivery, cartões), rodapé marcante, WhatsApp flutuante verde à direita, sem menu fixo acompanhando a rolagem.
+
+DESIGN
+- Paleta 60/30/10 da identidade real: 60% branco, 30% preto/grafite, 10% vermelho da logo contido só no CTA principal (nunca vermelho dominante); WhatsApp verde oficial fora da proporção.
+- Fundo temático discreto (patinhas/brasa suave) atrás do conteúdo em toda a rolagem, parallax suave só transform/opacity, prefers-reduced-motion desliga.
+- Motion: easing (nada linear), parallax, mask reveal nas fotos, split text discreto no título, grain leve, glow no CTA; animação ao scrollar, tilt 3D leve, sobreposição de camadas, preço em vidro — sem pesar no celular.
+- Ícones SVG inline, nunca CDN; botões com profundidade/hover/active, toque mínimo ~52px.
+- 9 detalhes @davidosite: navbar recolhe no scroll e volta ao subir; scrollbar personalizada; scroll suave; logo clicável pro topo; favicon da logo (img-01); Open Graph para WhatsApp; animações fluidas; hover dinâmico; footer marcante.
+- Antes de codar, inspecionar ambiente/projeto e não sobrescrever arquivos sem autorização.
+
+AUDITORIA OBRIGATÓRIA ANTES DE ENTREGAR
+Screenshot mobile topo/meio; conferir estrutura, 9 detalhes, endereço/telefone contra dados.md, hero na primeira tela, tabela legível, carrossel, nenhum link real de WhatsApp na prévia, nenhum horário/preço/sabor inventado. Listar 5 pontos fracos como cliente exigente, corrigir e só então apresentar com pendências (horários, nota Google × Facebook, cardápio/preços, Instagram existe?, foto de espetinhos).

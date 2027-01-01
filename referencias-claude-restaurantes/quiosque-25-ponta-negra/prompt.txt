@@ -1,0 +1,31 @@
+Crie um site one-page premium (mobile-first) para o Quiosque 25 (Kiosque 25), quiosque de praia em Ponta Negra, Natal/RN. SEM SITE PRÓPRIO hoje (só Instagram) — ângulo: empresa sem site. Use SOMENTE os dados reais abaixo e as 5 imagens reais da pasta (img-01 logo, img-02 prato Misto II, img-03 peixe, img-04 carne de sol, img-05 drink com deck/praia). Nada inventado: sem preços públicos, use "Valores a combinar" e botão "Pedir cardápio no WhatsApp". Não anunciar promoção de terceiro (Natal em Dobro) nem Bitcoin sem confirmação.
+
+DADOS REAIS (pesquisa 01/01/2027)
+- Nome: Quiosque 25 / Kiosque 25 🏖 · Instagram @kiosque25.praia (1.706 seguidores)
+- Bio: "O melhor Kiosque de comidas e bebidas da praia de Ponta Negra 🍻🦐🥣 / Locamos mesas e cadeiras / Funcionamos todos os dias das 8:00h às 17:00h"
+- WhatsApp: (84) 98803-1533 (mascarado na prévia, ver proteção abaixo)
+- Endereço: R. Erivan França, Quiosque 25 — Ponta Negra, Natal/RN, CEP 59090-100 (coord. -5.871817, -35.177851)
+- Horário: todos os dias, 8h às 17h
+- Nota: 4,7 · 92 avaliações (número da lista de 01/01/2027; reconfirmar no Google antes de publicar — deixar comentário no código)
+- Pratos reais: Misto II (carne de sol + camarão alho e óleo, "um dos pratos mais pedidos da casa"), camarão à milanesa, caldinho, carne de sol, camarão alho e óleo, drinks, cerveja gelada; locação de mesas e cadeiras
+- Categorias: restaurante, frutos do mar, bar; preço moderado
+
+ESTRUTURA (modelo oficial Sites Natal, adaptar barbearia→restaurante)
+1. Hero enxuto na primeira tela (390×844): logo, nome, estrelas/nota, local com pin, horário com relógio, selo aberto/fechado calculado pelo horário real (8h–17h todos os dias), Instagram rosa/gradiente e WhatsApp verde lado a lado, botão premium "Ver pratos" visível sem rolar. Fundo img-05 (drink/deck/praia) com overlay legível.
+2. Selo "Exemplar demonstrativo", marca DEMONSTRAÇÃO leve, WhatsApp mascarado (toque mostra aviso, sem link real), rodapé "Site demonstrativo criado por Everton — serviço de sites para empresas".
+3. Cards compactos de pratos em grade 2 colunas com foto real correspondente (img-02 Misto II, img-03 peixe, img-04 carne de sol, img-05 drink) + card locação de mesas/cadeiras sem foto inventada. Poucas palavras.
+4. Tabela de valores separada: sem preço público → "Valores a combinar / peça o cardápio no WhatsApp". Nunca inventar preço.
+5. Prova social só com nota/temas reais (4,7 · 92; "um dos pratos mais pedidos da casa"). Sem depoimento inventado.
+6. "Onde fica": carrossel com img-05/02/03/04, endereço completo e botão "Ir até o local" para Google Maps (coordenadas acima).
+7. Como pedir em 3 passos curtos, FAQ enxuto (horário, locação de mesas/cadeiras, onde fica), rodapé marcante, WhatsApp flutuante verde à direita, sem menu fixo acompanhando a rolagem.
+
+DESIGN
+- Paleta 60/30/10 da identidade real: 60% areia/branco quente, 30% azul-turquesa do mar/logo, 10% laranja do logo só no CTA principal; WhatsApp verde oficial e Instagram rosa fora da proporção; sem vermelho dominante.
+- Fundo temático discreto de praia/mar atrás do conteúdo em toda a rolagem, parallax suave só transform/opacity, prefers-reduced-motion desliga.
+- Motion: easing (nada linear), parallax, mask reveal nas fotos, split text discreto no título, grain leve, glow no CTA; animação ao scrollar, tilt 3D leve nos cards, sobreposição de camadas, preço/CTA em vidro — sem pesar no celular.
+- Ícones SVG inline, nunca CDN de ícones; botões com profundidade/hover/active, toque mínimo ~52px.
+- 9 detalhes @davidosite: navbar recolhe no scroll e volta ao subir; scrollbar personalizada; scroll suave; logo clicável pro topo; favicon da logo (img-01); Open Graph para WhatsApp; animações fluidas; hover dinâmico; footer marcante.
+- Antes de codar, inspecionar ambiente/projeto e não sobrescrever arquivos sem autorização.
+
+AUDITORIA OBRIGATÓRIA ANTES DE ENTREGAR
+Screenshot mobile topo/meio; conferir estrutura, 9 detalhes, horários/endereço contra os dados, hero na primeira tela, tabela legível, carrossel, selo aberto/fechado, nenhum link real de WhatsApp na prévia, nada inventado. Listar 5 pontos fracos como cliente exigente, corrigir e só então apresentar com pendências (nota Google a reconfirmar; preços não públicos; sem foto de fachada/equipe).
