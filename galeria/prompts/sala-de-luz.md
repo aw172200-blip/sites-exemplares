@@ -1,7 +1,7 @@
-# Criar site com o modelo Sala de Luz (clínica, consultório e bem-estar)
+# Criar site com o modelo Sala de Luz (clínica de estética, pele, unhas e bem-estar)
 
 Monte o site desta empresa a partir de galeria/sala-de-luz/, seguindo o CLAUDE.md do projeto.
-Mantenha a cena do modelo: a luz da sala muda com o turno; botão com claridade que segue o toque. Botões magnéticos no mouse e no toque.
+Mantenha a cena do modelo: bolhas e brilhos sobre o vídeo, e a luz muda com o turno; botão com claridade que segue o toque. Botões magnéticos no mouse e no toque.
 
 ## Informações da empresa (preencher)
 Nome:
@@ -23,7 +23,7 @@ Diferenciais que a empresa confirma:
 [ ] Prints do Google (endereço, horário, avaliações)
 [ ] Cardápio ou tabela de preços
 [ ] Fachada e ambiente
-[ ] Fotos do modelo: Recepção, sala de atendimento e equipe autorizada
+[ ] Fotos do modelo: Procedimentos de perto (mãos e produtos), recepção e equipe autorizada
 
 ## Regras
 - Não inventar dado. O que faltar fica "a combinar". Sem horário confirmado, tirar o aviso de aberto e a tabela de exemplo.

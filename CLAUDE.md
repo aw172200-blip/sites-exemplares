@@ -220,10 +220,11 @@ Parar de produzir sites em escala. Cada empresa recebe um site montado com calma
 | --- | --- | --- | --- |
 | `porta-aberta` | barbearia, salão, tatuagem | portas se abrem e a rolagem leva até a cadeira | cadeira ou salão, de frente |
 | `prato-do-dia` | restaurante, pizzaria, açaí | trocar o prato muda a cor do site inteiro | cardápio e três pratos vistos de cima |
-| `sala-de-luz` | clínica, dentista, estética, pet | a luz da sala muda com o turno escolhido | recepção e equipe autorizada |
+| `sala-de-luz` | clínica de estética, pele, unhas, spa | bolhas e brilhos sobre o vídeo; a luz muda com o turno | procedimentos de perto, só mãos |
 | `arara` | roupa, calçado, presente | a arara balança e a peça tocada vira destaque | cinco peças inteiras, fundo liso |
 
 - **Modelo tem que ter vida** (pedido do Everton, 01/01/2027): foto em toda seção que mostra serviço, produto ou lugar; pelo menos um vídeo curto, mudo e leve (até 2 MB); algo que se mexe sozinho na primeira tela. Desenho no lugar de foto foi reprovado.
+- **Cena da rolagem** (pedido do Everton, 01/01/2027): em todo modelo, uma cena anda quando a pessoa desce e volta ao contrário quando ela sobe. Vídeo tocando fica na galeria, mostrando o serviço sendo feito. Toda imagem se mexe sozinha, e o endereço do hero leva ícone de localização. Trocou o vídeo da cena: rodar `python3 galeria/quadros.py <modelo>`.
 - Foto de banco grátis: Pexels, sem rosto reconhecível e sem marca. Conferir a licença e anotar em `galeria/FOTOS.md`.
 - **Melhoria volta para o modelo.** O que ficar melhor no site de um cliente entra também em `galeria/fonte/`, para o próximo já sair melhor.
 - Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.

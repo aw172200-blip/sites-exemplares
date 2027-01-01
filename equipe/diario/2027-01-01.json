@@ -15,6 +15,17 @@
   {
    "agente": "Claude (diretor)",
    "servico": "Sites",
+   "tarefa": "Cena que anda e volta com a rolagem, vídeos da cozinha e do serviço sendo feito, clínica de estética e ícone de localização.",
+   "status": "entregou",
+   "imagens": [
+    "provas/2027-01-01/estetica.png",
+    "provas/2027-01-01/rolagem.png"
+   ],
+   "proximo": "O Everton conferir no notebook e no celular."
+  },
+  {
+   "agente": "Claude (diretor)",
+   "servico": "Sites",
    "tarefa": "Fundo próprio de cada ramo (com as ideias do Gemini), nome e logo em destaque, horários e aviso de aberto ou fechado.",
    "status": "entregou",
    "imagens": [

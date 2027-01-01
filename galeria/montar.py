@@ -7,14 +7,23 @@ sys.path.insert(0, str(AQUI / 'fonte'))
 from modelos import MODELOS, mapa
 
 base = (AQUI / 'fonte' / 'base.html').read_text(encoding='utf-8')
+def peca_galeria(arquivo, nome):
+    """Foto comum, ou vídeo tocando quando o nome começa com "filme:"."""
+    if arquivo.startswith('filme:'):
+        f = arquivo.split(':')[1]
+        meio = f'<video muted loop playsinline preload="none" poster="midia/{f}.jpg" src="midia/{f}.mp4" aria-label="{nome}"></video>'
+    else:
+        meio = f'<img src="midia/{arquivo}.webp" alt="{nome}" loading="lazy">'
+    return f'<button data-foto>{meio}<span>{nome}</span></button>'
+
 for m in MODELOS:
     e = html.escape
     t = {
         'TITULO': m['titulo'], 'RAMO': m['ramo'], 'NOME': m['nome'], 'MENU': m['menu'], 'CTA': m['cta'], 'CTA_CURTO': m['cta_curto'],
         'FONTES': m['fontes'], 'ICONE': quote(m['icone']), 'CSS': m['css'], 'JS': m.get('js', ''), 'HERO': m['hero'], 'SERVICOS': m['servicos'],
         'H_VALORES': m['h_valores'], 'VALORES': ''.join(f'<li><b>{e(v)}</b><span>a combinar</span></li>' for v in m['valores']),
-        'H_GALERIA': m['h_galeria'], 'TRES': 'fotos tres' if len(m['fotos']) == 3 else 'fotos', 'FOTOS': ''.join(f'<button data-foto><img src="midia/{a}.webp" alt="{e(b)}" loading="lazy"><span>{e(b)}</span></button>' for a, b in m['fotos']),
-        'VIVO': '<section class="vivo" id="vivo"><div class="quadro"><video muted loop playsinline preload="none" poster="midia/{0}.jpg" src="midia/{0}.mp4" aria-hidden="true"></video><h2>{1}</h2></div></section>'.format(*m['vivo']),
+        'H_GALERIA': m['h_galeria'], 'TRES': 'fotos tres' if len(m['fotos']) == 3 else 'fotos', 'FOTOS': ''.join(peca_galeria(a, e(b)) for a, b in m['fotos']),
+        'VIVO': '<section class="vivo" id="vivo"><div class="quadro" style="background-image:url(midia/{0}.jpg)"><canvas id="cena" aria-hidden="true"></canvas><h2>{1}</h2></div></section>'.format(*m['vivo']),
         'H_COMO': m['h_como'], 'PASSOS': ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in m['passos']),
         'FAQ': ''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in m['faq']),
         'MAPA': mapa(), 'LETREIRO': ''.join(f'<span aria-hidden="true" style="--i:{i}">{c}</span>' for i, c in enumerate(m['nome'])),
@@ -33,7 +42,7 @@ for m in MODELOS:
 import json
 CENA = {'porta-aberta': ('portas que se abrem e a rolagem leva até a cadeira; botão com brilho de lâmina', 'Cadeira ou salão de frente, cortes e barbas feitos'),
         'prato-do-dia': ('trocar o prato muda a cor do site; botão que se enche como molho', 'Cardápio e três pratos vistos de cima'),
-        'sala-de-luz': ('a luz da sala muda com o turno; botão com claridade que segue o toque', 'Recepção, sala de atendimento e equipe autorizada'),
+        'sala-de-luz': ('bolhas e brilhos sobre o vídeo, e a luz muda com o turno; botão com claridade que segue o toque', 'Procedimentos de perto (mãos e produtos), recepção e equipe autorizada'),
         'arara': ('a arara balança e a peça tocada vira destaque; botão em forma de etiqueta', 'Cinco peças inteiras em fundo liso e a loja por dentro')}
 prompts = {}
 (AQUI / 'prompts').mkdir(exist_ok=True)
