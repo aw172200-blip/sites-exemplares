@@ -1,0 +1,195 @@
+"""Gera a prévia de um restaurante a partir do modelo + config/<slug>.json.
+
+Uso:
+  python3 build.py config/bunker.json              # só aceita fotos em alta qualidade
+  python3 build.py config/bunker.json --rascunho   # revisão interna: aceita foto menor, com aviso no código
+
+Saída: /home/claude/sites-exemplares/<slug>/index.html (+ og.jpg)
+Não publica nada: só escreve os arquivos.
+
+Padrão de imagem (regra do projeto, CLAUDE.md seção 2):
+  capa, galeria, cardápio e "Onde fica": lado menor de pelo menos 1080 px
+  logo: pelo menos 512 px
+"""
+import base64
+import html
+import io
+import json
+import pathlib
+import sys
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent
+REPO = pathlib.Path('/home/claude/sites-exemplares')
+
+MIN_FOTO = 1080   # lado menor, px: capa, galeria, cardápio, onde fica
+MIN_LOGO = 512    # lado menor, px: logo
+
+
+def uri_webp(caminho, tamanho=None, qualidade=78):
+    im = Image.open(ROOT / caminho).convert('RGB')
+    if tamanho:
+        im = im.resize(tamanho, Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, 'WEBP', quality=qualidade, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
+
+
+ICONES = {
+    'hamburguer': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5a8.5 6.5 0 0 1 17 0z"/><path d="M3 13h18"/><path d="M4 15.5c0 1 .6 1.5 1.5 1.5h13c.9 0 1.5-.5 1.5-1.5"/><path d="M3.5 18.5h17a1 1 0 0 1 0 2h-17a1 1 0 0 1 0-2z"/></svg>',
+    'batata': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10.5l1.4-5.5M10.5 10.5V3.5M14 10.5l-.3-6.2M17 10.5l1.3-4.6"/><path d="M4.5 10.5h15l-1.8 10a1.2 1.2 0 0 1-1.2 1H7.5a1.2 1.2 0 0 1-1.2-1z"/><path d="M8.5 14.5h7"/></svg>',
+    'garrafa': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h5v3.2c0 .7.4 1.3 1 1.8 1.2 1 1.9 2.4 1.9 3.9V19a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 19V11.4c0-1.5.7-2.9 1.9-3.9.6-.5 1-1.1 1-1.8z"/><path d="M7 13h10M7 16.5h10"/></svg>',
+    'menu': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c2.6-.9 5.4-.7 9 1.3 3.6-2 6.4-2.2 9-1.3v13c-2.6-.9-5.4-.7-9 1.3-3.6-2-6.4-2.2-9-1.3z"/><path d="M11.5 6.8v13"/></svg>',
+    'zap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.2l1.2-3.7A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4 4.3 4.6l1.1-1.2 1.6.9-.6 1.4c-2.9.3-6.8-3.4-6.6-6.2z"/></svg>',
+    'ig': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+}
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+def conferir_fotos(cfg):
+    """Devolve a lista de fotos abaixo do padrão, com o tamanho de cada uma."""
+    problemas = []
+    exigencias = [('logo', cfg['fotos']['logo'], MIN_LOGO)]
+    exigencias += [('capa', cfg['fotos']['capa'], MIN_FOTO)]
+    exigencias += [('galeria', f, MIN_FOTO) for f in cfg['fotos']['galeria']]
+    exigencias += [('onde fica', f, MIN_FOTO) for f in cfg['fotos']['onde_fica']]
+    for cat in cfg['cardapio']:
+        if cat.get('foto'):
+            exigencias.append(('cardápio', cfg['fotos'][cat['foto']], MIN_FOTO))
+    vistos = set()
+    for papel, caminho, minimo in exigencias:
+        if caminho in vistos:
+            continue
+        vistos.add(caminho)
+        w, h = Image.open(ROOT / caminho).size
+        if min(w, h) < minimo:
+            problemas.append(f'{papel}: {caminho} tem {w}x{h} px (mínimo {minimo} no lado menor)')
+    return problemas
+
+
+def main(caminho_cfg, rascunho=False):
+    cfg = json.loads((ROOT / caminho_cfg).read_text(encoding='utf-8'))
+    slug = cfg['slug']
+    cores = cfg['cores']
+
+    problemas = conferir_fotos(cfg)
+    if problemas and not rascunho:
+        print('FOTOS ABAIXO DO PADRÃO. Pedir o original ao dono antes de montar o site:')
+        for p in problemas:
+            print('  - ' + p)
+        print('Para só revisar o layout, rodar de novo com --rascunho.')
+        sys.exit(1)
+
+    logo = uri_webp(cfg['fotos']['logo'], qualidade=90)
+    capa = uri_webp(cfg['fotos']['capa'], (540, 960))
+
+    # cardápio: preço grande quando público, "a combinar" quando não
+    blocos = []
+    for cat in cfg['cardapio']:
+        foto = ''
+        if cat.get('foto'):
+            foto_uri = uri_webp(cfg['fotos'][cat['foto']], (540, 340))
+            foto = f'<img class="cat-foto" src="{foto_uri}" alt="Foto real da cozinha da {esc(cfg["nome"])}" loading="lazy">'
+        desc = f'<p class="desc">{esc(cat["descricao"])}</p>' if cat.get('descricao') else ''
+        itens = []
+        for it in cat['itens']:
+            if it.get('preco'):
+                preco = f'<span class="preco">{esc(it["preco"])}</span>'
+            else:
+                preco = '<span class="preco a-combinar">a combinar</span>'
+            itens.append(f'<li><span class="item-nome">{esc(it["nome"])}</span>{preco}</li>')
+        icone = f'<span class="icone">{ICONES[cat["icone"]]}</span>' if cat.get('icone') in ICONES else ''
+        blocos.append(
+            f'<article class="cat">{foto}<h3>{esc(cat["categoria"])}{icone}</h3>{desc}'
+            f'<ul class="itens">{"".join(itens)}</ul></article>'
+        )
+
+    galeria = []
+    for i, f in enumerate(cfg['fotos']['galeria'], 1):
+        uri = uri_webp(f, (540, 960))
+        galeria.append(
+            f'<figure><img src="{uri}" alt="Foto real da cozinha da {esc(cfg["nome"])}, {i} de {len(cfg["fotos"]["galeria"])}" loading="lazy">'
+            f'<figcaption>Foto real da cozinha</figcaption></figure>'
+        )
+
+    onde = []
+    for f in cfg['fotos']['onde_fica']:
+        uri = uri_webp(f, (540, 960))
+        onde.append(f'<img src="{uri}" alt="Foto real da {esc(cfg["nome"])}" loading="lazy">')
+
+    faq = ''.join(
+        f'<details><summary>{esc(item["p"])}</summary><p>{esc(item["r"])}</p></details>'
+        for item in cfg['faq']
+    )
+
+    cores_css = ' '.join(f'--{k}: {v};' for k, v in cores.items())
+
+    pendencias = (
+        'Pendências: ' + cfg['horario']['fontes'] +
+        ' Preços não públicos. Foto de fachada não encontrada.'
+    )
+    if problemas:
+        pendencias += ' RASCUNHO, fotos abaixo do padrão: ' + '; '.join(problemas) + '.'
+
+    trocas = {
+        '{{TITULO}}': esc(f'{cfg["nome"]} · {cfg["local"]} · Prévia demonstrativa'),
+        '{{DESCRICAO}}': esc(f'Prévia demonstrativa de site para {cfg["nome"]}, {cfg["local"]}. Cardápio, endereço e pedido pelo WhatsApp.'),
+        '{{LOGO}}': logo,
+        '{{CAPA}}': capa,
+        '{{NOME}}': esc(cfg['nome']),
+        '{{TAGLINE}}': esc(cfg['tagline']),
+        '{{LOCAL}}': esc(cfg['local']),
+        '{{NOTA}}': esc(cfg['nota']),
+        '{{AVALIACOES}}': str(cfg['avaliacoes']),
+        '{{HORARIO}}': esc(cfg['horario']['texto_site']),
+        '{{ENDERECO}}': esc(cfg['endereco']),
+        '{{MAPS_URL}}': esc(cfg['maps_url']),
+        '{{INSTAGRAM}}': esc(cfg['instagram']),
+        '{{INSTAGRAM_URL}}': esc(cfg['instagram_url']),
+        '{{CORES_CSS}}': cores_css,
+        '{{CARDAPIO}}': ''.join(blocos),
+        '{{GALERIA}}': ''.join(galeria),
+        '{{ONDE_FOTOS}}': ''.join(onde),
+        '{{FAQ}}': faq,
+        '{{ICON_HAMB}}': ICONES['hamburguer'],
+        '{{ICON_MENU}}': ICONES['menu'],
+        '{{ICON_ZAP}}': ICONES['zap'],
+        '{{ICON_IG}}': ICONES['ig'],
+    }
+
+    modelo = (ROOT / 'template.html').read_text(encoding='utf-8')
+    saida = modelo
+    for k, v in trocas.items():
+        saida = saida.replace(k, v)
+    # pendências aparecem só no comentário do código, como combinado
+    saida = saida.replace('<!--\n  MODELO DE RESTAURANTE', '<!--\n  ' + esc(pendencias) + '\n  MODELO DE RESTAURANTE', 1)
+
+    if '{{' in saida:
+        sobras = sorted(set(part.split('}}')[0] for part in saida.split('{{')[1:]))
+        raise SystemExit(f'Marcadores sem preencher: {sobras}')
+
+    destino = REPO / slug
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino / 'index.html').write_text(saida, encoding='utf-8')
+
+    # imagem de compartilhamento: recorte da capa, 1200x630, real e existente no repositório
+    og = Image.open(ROOT / cfg['fotos']['capa']).convert('RGB')
+    w, h = og.size
+    altura = int(w * 630 / 1200)
+    topo = max(0, int(h * 0.30))
+    og = og.crop((0, topo, w, min(h, topo + altura))).resize((1200, 630), Image.LANCZOS)
+    og.save(destino / 'og.jpg', 'JPEG', quality=85)
+
+    aviso = ' (RASCUNHO: fotos abaixo do padrão)' if problemas else ''
+    print(f'OK{aviso}: {destino / "index.html"} ({(destino / "index.html").stat().st_size // 1024} KB)')
+
+
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    rascunho = '--rascunho' in args
+    arquivos = [a for a in args if not a.startswith('--')]
+    main(arquivos[0] if arquivos else 'config/bunker.json', rascunho=rascunho)

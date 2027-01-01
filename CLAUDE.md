@@ -12,6 +12,18 @@ Prévias de site para empresas de Natal/RN. Cada site fica em `<slug>/index.html
 | 3. Detalhe animado | **Hairline** (`/hairline-create`, `/hairline-adopt`) | No máximo uma figura de linha por site, ligada ao negócio (navalha, poste de barbeiro, buggy), nas cores da marca. |
 | 4. Revisão final | **Unslop** (`/unslop:unslop`) | Auditoria com o site pronto, antes dos screenshots finais. |
 
+### Skills web designer (`SKILLS-WEB-DESIGNER.md`)
+
+Usar junto com o modelo oficial da seção 2, na mesma ordem das etapas acima:
+
+| Etapa | Ferramenta | Onde fica | Como usar aqui |
+| --- | --- | --- | --- |
+| 1. Criação | **frontend-design** (Anthropic, Apache-2.0) | `.claude/skills/frontend-design` | Direção estética e tipografia, sem cara de template. Vale junto com a paleta 60/30/10 da seção 4. |
+| 1. Criação | **shadcn MCP** (MIT) | `.mcp.json` | Consulta de componentes prontos. Nos sites em HTML puro, só como referência, sem converter para React. |
+| 2. Componentes | **Magic MCP / 21st.dev** | ainda não instalado | **PENDENTE: exige chave do Everton.** Até lá, pular e avisar. Os componentes são React: adaptar para HTML/CSS. |
+| 4. Revisão | **web-design-guidelines** (Vercel) | `.claude/skills/web-design-guidelines` | Auditoria de acessibilidade e UX, em `file:line`. Roda antes do Unslop. |
+| 4. Teste final | **Chrome DevTools MCP** (Apache-2.0) | `.mcp.json` | Abre o site, vê erro de console e rede e confere o resultado antes dos screenshots. |
+
 - Se um plugin pedir login ou chave, parar e chamar o Everton. Nunca inventar chave nem gravar chave no repositório.
 - Fontes oficiais e comandos: `PLUGINS-DESIGN.md`.
 
@@ -46,7 +58,7 @@ Sempre: WhatsApp flutuante, marca d'água DEMONSTRAÇÃO, número de WhatsApp ma
 - Usar só dados públicos do Instagram/Google ou passados pelo Everton. Nunca inventar avaliação, nota, preço, horário, endereço, equipe ou número.
 - O que não for público fica "a combinar".
 - Avaliação só com texto e nome reais. Sem nota confirmada, as estrelas são decorativas: não escrever nota nem quantidade.
-- Foto que não é da empresa leva a legenda "foto ilustrativa".
+- **Imagens em alta qualidade, sempre:** capa, galeria, cardápio e "Onde fica" com o lado menor de pelo menos 1080 px; logo com pelo menos 512 px. Foto menor não vai para site publicado: pedir o original ao dono. Não aumentar imagem pequena para fingir qualidade. O `build.py` recusa foto abaixo desse padrão; só um rascunho de revisão pode passar com `--rascunho`, e nesse caso o aviso fica no topo do código.
 
 ## 3. Checklist de detalhes
 
@@ -178,3 +190,14 @@ Referência: `barbearia-do-vaqueiro-v2/`. Usar em todo site novo de barbearia e 
 Tudo cabe em 390x844 até o link "Ver serviços". Versões novas vão para `<slug>-v2/` até o Everton mandar trocar.
 
 **Botão "Quero este site":** toda prévia leva o dono ao WhatsApp da Sites Natal (`https://wa.me/message/C3MITHGCVMEXD1`), na faixa do topo, no aviso de demonstração e no rodapé. É o único link real de WhatsApp permitido; o número da empresa retratada continua mascarado.
+
+## 12. Bordas, vidro e contraste (aprovado pelo Everton, 01/01/2027)
+
+Vale para todo site novo e alterado, restaurante ou barbearia.
+
+- **Sem bordas nem linhas retas.** Nada de `border`, separador de lista ou linha de destaque. Separe blocos com espaço e com fundo um pouco diferente.
+- **Cantos arredondados em tudo.** Botões 20px, cartões 24 a 28px, imagens 22 a 26px, dialog 30px, rodapé com cantos de cima arredondados. Nada com canto vivo.
+- **Cabeçalho em vidro fosco.** Barra fixa flutuante, com margem dos lados, `backdrop-filter: blur(24px) saturate(170%)`, fundo translúcido com leve brilho no topo, sem contorno.
+- **Botões em vidro.** O botão secundário usa fundo translúcido com blur, sem contorno. O botão de ação continua verde (`--cta`).
+- **Contraste alto.** Texto principal quase branco (`#f4eeee`) e texto secundário não mais escuro que `#efe8ea`. O rótulo pequeno (kicker) usa `#c4b5fd`, não o roxo puro. Texto sobre foto leva sombra.
+- **Modelo de referência:** `modelo-restaurante/template.html`. Copiar dali antes de montar outro site.

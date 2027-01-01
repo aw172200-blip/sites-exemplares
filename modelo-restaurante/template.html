@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ESTILO APROVADO (Everton, 01/01/2027), para todos os sites: sem bordas nem linhas retas; cantos arredondados em tudo;
+  cabeçalho e botões em vidro fosco (blur + fundo translúcido); textos claros com contraste alto.
+  MODELO DE RESTAURANTE (Sites Natal). Os dados ficam em config/<slug>.json; este arquivo só muda a identidade.
+  PENDÊNCIAS desta prévia (não aparecem no site):
+  - Horário: bio do Instagram diz todos os dias 17h45–03h; Google Maps diz sexta e sábado 18h–1h. Confirmar com a loja.
+  - Preços: não públicos. Todos os itens ficam "a combinar" até a loja informar.
+  - Logo: só 150x150 na fonte. Pedir versão em alta.
+  - Foto de fachada/salão: não encontrada (a loja é só delivery).
+  - Nota 4,9 (61 avaliações): informada, confirmar no Google Maps antes de publicar.
+  - Botão "Pedir pelo WhatsApp" mostra só o aviso de demonstração; o número real não aparece em lugar nenhum.
+-->
+<title>{{TITULO}}</title>
+<meta name="description" content="{{DESCRICAO}}">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="{{DESCRICAO}}">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="{{LOGO}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  {{CORES_CSS}}
+  --hero-img: url("{{CAPA}}");
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scrollbar-color: var(--acento) var(--fundo); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--fundo); }
+::-webkit-scrollbar-thumb { background: var(--acento); border-radius: 8px; border: 2px solid var(--fundo); }
+body { background: var(--fundo); color: var(--texto); font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* grão de filme e fundo temático discreto, fixos em toda a rolagem */
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.fundo-tematico { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background-image: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.75) 100%), radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 100% 100%, 26px 26px; }
+.fundo-tematico::after { content: ""; position: absolute; left: -60%; right: -60%; bottom: -12%; height: 70%; transform: perspective(520px) rotateX(62deg); transform-origin: 50% 100%;
+  background-image: linear-gradient(rgba(139,92,246,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,.22) 1px, transparent 1px); background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%); mask-image: linear-gradient(to top, #000 10%, transparent 85%); }
+.fundo-tematico span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .16; }
+.glow-a { width: 70vmax; height: 70vmax; background: var(--acento); top: -25vmax; right: -25vmax; }
+.glow-b { width: 55vmax; height: 55vmax; background: var(--vermelho); bottom: -20vmax; left: -20vmax; opacity: .10 !important; }
+
+/* selo de demonstração */
+.demo { position: fixed; top: 0; left: 0; right: 0; z-index: 70; background: rgba(20,16,19,.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--texto); font-size: 11px; text-align: center; padding: 6px 10px; letter-spacing: .12em; text-transform: uppercase; }
+.demo a { color: var(--cta); font-weight: 700; text-decoration: none; letter-spacing: .04em; text-transform: none; margin-left: 6px; }
+
+/* abertura: logo voa para a barra de navegação */
+#intro { position: fixed; inset: 0; z-index: 100; background: var(--fundo); display: grid; place-items: center; }
+#intro .intro-logo { width: min(46vw, 200px); height: auto; border-radius: 50%; box-shadow: 0 0 60px rgba(139,92,246,.45); }
+#intro.fim { pointer-events: none; }
+
+/* barra de navegação: some ao descer, volta ao subir */
+.nav { position: fixed; top: 40px; left: 12px; right: 12px; z-index: 60; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 26px; background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.05)), rgba(20,16,19,.45); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); box-shadow: 0 10px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.nav.oculta { transform: translateY(-170%); }
+.nav .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Anton', sans-serif; font-size: 26px; letter-spacing: .03em; }
+.nav .marca img { width: 40px; height: 40px; border-radius: 50%; }
+.nav .links { display: none; gap: 22px; }
+.nav .links a { text-decoration: none; font-size: 14px; font-weight: 500; opacity: .85; transition: opacity .3s, color .3s; }
+.nav .links a:hover { opacity: 1; color: var(--acento); }
+.nav .pedir { padding: 9px 14px; font-size: 14px; }
+
+/* botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 15px 20px; border-radius: 20px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; font-family: inherit; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, background-color .35s, border-color .35s; }
+.btn:hover { transform: translateY(-3px); }
+.btn:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+.btn-cta { background: var(--cta); color: #04140a; border-radius: 20px; }
+.btn-cta:hover { box-shadow: 0 12px 30px rgba(37,211,102,.35); }
+.btn-ig { background: rgba(139,92,246,.22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--texto); }
+.btn-ig:hover { box-shadow: 0 12px 30px rgba(139,92,246,.35); background: rgba(139,92,246,.12); }
+.btn-ghost { background: rgba(255,255,255,.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--texto); }
+.btn-ghost:hover { background: rgba(255,255,255,.2); color: var(--texto); }
+
+/* capa */
+.hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 116px 20px 40px; overflow: hidden; }
+.hero-foto { position: absolute; inset: 0; overflow: hidden; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.8) brightness(.5); }
+.hero-foto::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(13,11,12,.25) 0%, rgba(13,11,12,.9) 72%), linear-gradient(to bottom, rgba(13,11,12,0) 50%, var(--fundo) 100%); }
+.hero-texto { position: relative; z-index: 2; text-shadow: 0 2px 14px rgba(0,0,0,.7); width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
+.marca-hero { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+.logo-disco { display: inline-block; flex: 0 0 auto; padding: 0; border-radius: 50%; background: none; box-shadow: 0 12px 28px rgba(0,0,0,.5); }
+.logo-big { display: block; width: 92px; height: 92px; border-radius: 50%; }
+.marca-hero .titulo { font-size: clamp(44px, 12vw, 64px); line-height: .92; margin-top: 0; text-align: left; max-width: 190px; -webkit-box-reflect: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+.marca-hero .titulo .matte { text-shadow: 0 1px 0 #a78bfa, 0 2px 0 #8b5cf6, 0 3px 0 #6d28d9, 0 4px 0 #4c1d95, 0 8px 14px rgba(0,0,0,.5); }
+.avaliacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
+.stars { color: var(--estrela); font-size: 22px; letter-spacing: 3px; line-height: 1; }
+.nota { color: var(--texto); font-size: 16px; font-weight: 600; }
+.ico { display: inline-flex; flex: 0 0 22px; width: 22px; height: 22px; }
+.ico svg { width: 100%; height: 100%; display: block; }
+.ico-hamb { width: 30px; height: 30px; color: var(--acento); }
+.titulo { font-family: 'Anton', sans-serif; font-size: clamp(84px, 24vw, 190px); line-height: .95; letter-spacing: .02em; margin-top: 16px; filter: drop-shadow(0 8px 24px rgba(0,0,0,.6)); -webkit-box-reflect: below 6px linear-gradient(transparent 58%, rgba(255,255,255,.32)); }
+/* nome com profundidade: do branco para o roxo */
+.titulo .matte, .rodape-marca .matte { color: #f5f3ff; text-shadow: 0 1px 0 #c4b5fd, 0 2px 0 #a78bfa, 0 3px 0 #8b5cf6, 0 4px 0 #7c3aed, 0 5px 0 #6d28d9, 0 6px 0 #5b21b6, 0 7px 0 #4c1d95, 0 8px 10px rgba(0,0,0,.55), 0 20px 30px rgba(0,0,0,.5); }
+.tagline { margin-top: 12px; font-size: 17px; font-weight: 700; }
+.local { color: #f4eeee; font-size: 16px; margin-top: 4px; }
+.status { display: inline-block; margin-top: 14px; background: rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #f4eeee; font-weight: 600; }
+.ctas { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; width: 100%; }
+.tagline { margin-top: 18px !important; }
+
+/* seções */
+section.bloco { position: relative; padding: 72px 20px; }
+.kicker { color: #c4b5fd; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
+.sec-titulo { font-family: 'Anton', sans-serif; font-size: clamp(52px, 12vw, 96px); line-height: .92; margin: 6px 0 24px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+
+/* cardápio */
+.cardapio { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.cat { background: var(--superficie); border-radius: 28px; padding: 20px; transition: box-shadow .35s, transform .35s cubic-bezier(.22,1,.36,1); }
+.cat:hover { box-shadow: 0 14px 34px rgba(139,92,246,.28); transform: translateY(-3px); }
+.cat-foto { width: 100%; height: 170px; object-fit: cover; border-radius: 22px; margin-bottom: 14px; }
+.cat h3 { font-family: 'Anton', sans-serif; font-size: clamp(24px, 7vw, 34px); letter-spacing: .02em; line-height: 1; }
+.cat h3 { display: flex; align-items: center; gap: 12px; }
+.icone { flex: 0 0 34px; width: 34px; height: 34px; color: var(--acento); }
+.icone svg { width: 100%; height: 100%; display: block; }
+.cat .desc { color: #efe8ea; font-size: 14px; margin: 6px 0 4px; }
+.itens { list-style: none; margin-top: 8px; }
+.itens li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; }
+.item-nome { font-weight: 500; }
+.preco { font-family: 'Anton', sans-serif; font-size: 28px; white-space: nowrap; }
+.preco.a-combinar { font-family: Inter, sans-serif; font-size: 13px; font-weight: 700; color: #f4eeee; }
+
+/* galeria */
+.galeria { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 20px; scrollbar-width: thin; }
+.galeria figure { flex: 0 0 74%; scroll-snap-align: center; border-radius: 28px; overflow: hidden; background: var(--superficie); }
+.galeria img { width: 100%; height: 100%; aspect-ratio: 9/14; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.galeria figure:hover img { transform: scale(1.04); }
+.galeria figcaption { padding: 10px 16px; font-size: 13px; color: #f4eeee; }
+
+/* como pedir */
+.passos { display: grid; gap: 14px; }
+.passo { display: flex; gap: 16px; align-items: flex-start; background: var(--superficie); padding: 20px; border-radius: 26px; transition: background-color .35s; }
+.passo:hover { background: #241c21; }
+.passo b { font-family: 'Anton', sans-serif; font-size: 46px; line-height: 1; color: var(--acento); }
+.passo p { color: #e6dfe1; }
+
+/* dúvidas */
+details { background: var(--superficie); border-radius: 24px; padding: 18px 22px; margin-bottom: 12px; }
+details[open] { background: #241c21; }
+summary { cursor: pointer; font-weight: 700; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details p { margin-top: 10px; color: #efe8ea; }
+
+/* onde fica */
+.onde { display: grid; gap: 18px; }
+.onde .info { background: var(--superficie); border-radius: 28px; padding: 24px; }
+.onde .info p { margin-top: 8px; color: #f4eeee; }
+.carrossel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.carrossel img { flex: 0 0 78%; scroll-snap-align: center; border-radius: 26px; aspect-ratio: 9/14; object-fit: cover; }
+
+/* rodapé */
+footer { padding: 56px 20px 48px; border-radius: 36px 36px 0 0; background: linear-gradient(180deg, var(--superficie), var(--fundo)); text-align: center; }
+.rodape-marca { font-family: 'Anton', sans-serif; font-size: clamp(64px, 18vw, 150px); line-height: .9; }
+.credito { margin-top: 18px; font-size: 13px; color: #efe8ea; }
+.rodape-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+.rodape-links .btn { padding: 12px 16px; font-size: 14px; }
+
+/* WhatsApp flutuante: aparece depois de rolar */
+.zap { position: fixed; right: 16px; bottom: 16px; z-index: 65; width: 58px; height: 58px; border-radius: 50%; background: var(--cta); border: 0; cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .4s cubic-bezier(.22,1,.36,1); }
+.zap.show { opacity: 1; transform: none; }
+.zap svg { width: 30px; height: 30px; fill: #06190d; }
+
+/* aviso de demonstração */
+dialog { background: var(--superficie); color: var(--texto); border-radius: 30px; padding: 24px; max-width: min(92vw, 420px); }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+dialog h3 { font-family: 'Anton', sans-serif; font-size: 36px; line-height: 1; }
+dialog p { margin: 10px 0 18px; color: #f4eeee; }
+dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
+
+@media (min-width: 900px) {
+  .nav .links { display: flex; }
+  .hero { padding-top: 130px; }
+  .logo-big { width: 120px; height: 120px; }
+  .marca-hero .titulo { font-size: 84px; max-width: 280px; }
+  .hero-texto { max-width: 640px; }
+  .ctas { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .ctas .btn { min-width: 200px; }
+  .cardapio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .galeria figure { flex-basis: 30%; }
+  .onde { grid-template-columns: 1fr 1fr; align-items: center; }
+  .carrossel img { flex-basis: 48%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="fundo-tematico" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span></div>
+
+<div id="intro" aria-hidden="true"><img class="intro-logo" id="introLogo" src="{{LOGO}}" alt=""></div>
+
+<div class="demo" role="note">Exemplar demonstrativo <a href="https://wa.me/message/C3MITHGCVMEXD1" target="_blank" rel="noopener">Quero este site</a></div>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#top" id="topoLink" aria-label="Voltar ao topo"><img id="navLogo" src="{{LOGO}}" alt="{{NOME}}">{{NOME}}</a>
+  <nav class="links" aria-label="Seções">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#como-pedir">Como pedir</a>
+    <a href="#onde-fica">Onde fica</a>
+  </nav>
+  <button class="btn btn-cta pedir" data-demo>Pedir</button>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-foto"><img id="capa" src="{{CAPA}}" alt="Montagem de cheeseburger na cozinha da {{NOME}}"></div>
+  <div class="hero-texto">
+    <div class="marca-hero">
+      <div class="logo-disco"><img class="logo-big" src="{{LOGO}}" alt="Logo {{NOME}}"></div>
+      <h1 class="titulo"><span class="matte">{{NOME}}</span></h1>
+    </div>
+    <div class="avaliacao" aria-label="Nota {{NOTA}} de 5">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span class="nota">{{NOTA}} · {{AVALIACOES}} avaliações no Google</span>
+      <span class="ico ico-hamb" aria-hidden="true">{{ICON_HAMB}}</span>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-ghost" href="#cardapio"><span class="ico" aria-hidden="true">{{ICON_MENU}}</span>Ver cardápio</a>
+      <button class="btn btn-cta" data-demo><span class="ico" aria-hidden="true">{{ICON_ZAP}}</span>Pedir pelo WhatsApp</button>
+      <a class="btn btn-ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">{{ICON_IG}}</span>Instagram {{INSTAGRAM}}</a>
+    </div>
+    <p class="tagline split">{{TAGLINE}}</p>
+    <p class="local">{{LOCAL}}</p>
+    <span class="status">{{HORARIO}}</span>
+  </div>
+</section>
+
+<section class="bloco" id="cardapio">
+  <div class="wrap">
+    <p class="kicker">Cardápio</p>
+    <h2 class="sec-titulo wipe">O que sai da chapa</h2>
+    <div class="cardapio">{{CARDAPIO}}</div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <p class="kicker">Galeria</p>
+    <h2 class="sec-titulo wipe">Direto da cozinha</h2>
+    <div class="galeria">{{GALERIA}}</div>
+  </div>
+</section>
+
+<section class="bloco" id="como-pedir">
+  <div class="wrap">
+    <p class="kicker">Como pedir</p>
+    <h2 class="sec-titulo wipe">Três passos</h2>
+    <div class="passos">
+      <div class="passo reveal"><b>1</b><p>Escolha no cardápio o que você quer.</p></div>
+      <div class="passo reveal"><b>2</b><p>Peça pelo WhatsApp da loja ou pelo iFood.</p></div>
+      <div class="passo reveal"><b>3</b><p>Receba em casa. Atendimento somente por delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <p class="kicker">Dúvidas</p>
+    <h2 class="sec-titulo wipe">Perguntas frequentes</h2>
+    {{FAQ}}
+  </div>
+</section>
+
+<section class="bloco" id="onde-fica">
+  <div class="wrap onde">
+    <div class="info reveal">
+      <p class="kicker">Onde fica</p>
+      <h2 class="sec-titulo wipe">Redinha</h2>
+      <p>{{ENDERECO}}</p>
+      <p>{{HORARIO}}</p>
+      <div style="margin-top:18px"><a class="btn btn-ghost" href="{{MAPS_URL}}" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+    </div>
+    <div class="carrossel reveal">{{ONDE_FOTOS}}</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="rodape-marca"><span class="matte">{{NOME}}</span></div>
+  <p class="credito">Site demonstrativo criado por Everton — Sites Natal</p>
+  <div class="rodape-links">
+    <a class="btn btn-cta" href="https://wa.me/message/C3MITHGCVMEXD1" target="_blank" rel="noopener">Quero este site</a>
+    <a class="btn btn-ghost" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<button class="zap" id="zap" data-demo aria-label="Pedir pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</button>
+
+<dialog id="demo">
+  <h3>Prévia demonstrativa</h3>
+  <p>Este é um exemplo de site. Os pedidos reais são feitos direto com a loja, e o número de WhatsApp foi mascarado nesta prévia.</p>
+  <div class="acoes">
+    <a class="btn btn-cta" href="https://wa.me/message/C3MITHGCVMEXD1" target="_blank" rel="noopener">Quero este site</a>
+    <button class="btn btn-ghost" data-fechar>Fechar</button>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var temGsap = typeof window.gsap !== 'undefined';
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var demo = document.getElementById('demo');
+
+  // aviso de demonstração nos botões de pedido
+  document.querySelectorAll('[data-demo]').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.preventDefault(); demo.showModal(); });
+  });
+  demo.querySelector('[data-fechar]').addEventListener('click', function () { demo.close(); });
+  demo.addEventListener('click', function (e) { if (e.target === demo) demo.close(); });
+
+  // barra que some ao descer e volta ao subir
+  var nav = document.getElementById('nav');
+  var zap = document.getElementById('zap');
+  var ultimo = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    nav.classList.toggle('oculta', y > ultimo && y > 160);
+    ultimo = y;
+    zap.classList.toggle('show', y > 300);
+  }, { passive: true });
+
+  // palavras do slogan entram uma a uma
+  var tag = document.querySelector('.split');
+  if (tag) {
+    tag.innerHTML = tag.textContent.split(' ').map(function (w) { return '<span class="w" style="display:inline-block">' + w + '</span>'; }).join(' ');
+  }
+
+  function fimAbertura() {
+    document.getElementById('intro').classList.add('fim');
+    document.getElementById('intro').style.display = 'none';
+  }
+
+  function iniciarMovimento() {
+    if (!temGsap || reduz) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero-foto img', { scale: 1.15, duration: 2.2, ease: 'power3.out' });
+    gsap.from('.split .w', { opacity: 0, y: 18, stagger: 0.08, duration: 0.8, ease: 'power3.out', delay: 0.3 });
+    gsap.to('.hero-foto img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.glow-a', { yPercent: 30, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+    gsap.to('.glow-b', { yPercent: -20, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+    gsap.utils.toArray('.wipe').forEach(function (el) {
+      gsap.from(el, { clipPath: 'inset(0 100% 0 0)', duration: 0.9, ease: 'power3.inOut', scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    gsap.utils.toArray('.reveal, .cat, .passo').forEach(function (el) {
+      gsap.from(el, { opacity: 0, y: 40, filter: 'blur(6px)', duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    gsap.utils.toArray('.galeria figure').forEach(function (el) {
+      gsap.from(el, { clipPath: 'inset(0 0 100% 0 round 18px)', duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+    });
+  }
+
+  // abertura: o logo cresce no centro e voa para a barra
+  function abertura() {
+    var intro = document.getElementById('intro');
+    var jaViu = sessionStorage.getItem('bunker-intro');
+    if (reduz || jaViu || !temGsap) { fimAbertura(); iniciarMovimento(); return; }
+    sessionStorage.setItem('bunker-intro', '1');
+    var logo = document.getElementById('introLogo');
+    var alvo = document.getElementById('navLogo');
+    var tl = gsap.timeline({ onComplete: function () { fimAbertura(); iniciarMovimento(); } });
+    tl.from(logo, { scale: 0.4, opacity: 0, duration: 0.7, ease: 'back.out(1.6)' })
+      .to(logo, { boxShadow: '0 0 0 2px #8b5cf6, 0 0 90px rgba(139,92,246,.8)', duration: 0.3, yoyo: true, repeat: 1 }, '-=0.1')
+      .add(function () {
+        var a = logo.getBoundingClientRect();
+        var b = alvo.getBoundingClientRect();
+        var escala = b.width / a.width;
+        var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+        var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+        gsap.to(logo, { x: dx, y: dy, scale: escala, duration: 0.9, ease: 'power3.inOut' });
+        gsap.to(intro, { backgroundColor: 'rgba(13,11,12,0)', duration: 0.9, ease: 'power2.inOut' });
+      }, '+=0.2')
+      .add(function () { intro.style.pointerEvents = 'none'; }, '+=0.9');
+    // segurança: se a animação travar, a página abre mesmo assim
+    setTimeout(function () { if (intro.style.display !== 'none') { fimAbertura(); iniciarMovimento(); } }, 4000);
+  }
+
+  abertura();
+})();
+</script>
+</body>
+</html>
