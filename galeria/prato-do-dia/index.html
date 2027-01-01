@@ -188,13 +188,15 @@ const ver=$('#ver');$$('[data-foto]').forEach(b=>b.onclick=()=>{const novo=$('im
 const filmes=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting&&!calmo)x.target.play().catch(()=>{});else x.target.pause()}),{threshold:.08});$$('video').forEach(v=>filmes.observe(v));
 // Cena da rolagem: desce e o filme anda, sobe e o filme volta. Entre dois quadros, um se mistura no outro.
 const quadro=$('.quadro'),cena=$('#cena'),TOTAL=48,quadros=[],FOCO=+(getComputedStyle(quadro).getPropertyValue('--fy')||.5);let alvo=0,ponto=0,andando=false;
-const pronto=n=>{for(let d=0;d<TOTAL;d++)for(const k of[n-d,n+d])if(quadros[k]&&quadros[k].complete&&quadros[k].naturalWidth)return quadros[k]};
-const poeQuadro=(n,forca)=>{const i=pronto(n);if(!i)return;const c=cena.getContext('2d'),L=cena.width,A=cena.height,e=Math.max(L/i.naturalWidth,A/i.naturalHeight),l=i.naturalWidth*e,a=i.naturalHeight*e;c.globalAlpha=forca;c.drawImage(i,(L-l)/2,(A-a)*FOCO,l,a)};
+const pronto=n=>{for(let d=0;d<4;d++){if(quadros[n-d])return quadros[n-d];if(quadros[n+d])return quadros[n+d]}};
+const poeQuadro=(n,forca)=>{const q=pronto(n);if(!q)return;const c=cena.getContext('2d'),L=cena.width,A=cena.height,e=Math.max(L/q.width,A/q.height),l=q.width*e,a=q.height*e;c.globalAlpha=forca;c.drawImage(q,(L-l)/2,(A-a)*FOCO,l,a)};
 const desenhaCena=()=>{const n=Math.min(TOTAL-1,Math.floor(ponto)),f=ponto-n;poeQuadro(n,1);if(f>.02&&n<TOTAL-1)poeQuadro(n+1,f);cena.dataset.ponto=ponto.toFixed(1)};
 const passo=()=>{const d=alvo-ponto;ponto=Math.abs(d)<.03?alvo:ponto+d*.16;desenhaCena();if(ponto!==alvo)requestAnimationFrame(passo);else andando=false};
 const medeCena=()=>{const k=Math.min(devicePixelRatio||1,1.5);cena.width=quadro.clientWidth*k;cena.height=quadro.clientHeight*k;desenhaCena()};
-const carrega=()=>{medeCena();const ordem=[...Array(TOTAL).keys()].sort((a,b)=>(a%8?a%4?a%2?3:2:1:0)-(b%8?b%4?b%2?3:2:1:0)||a-b);
-  let i=0;const proximo=()=>{if(i>=ordem.length)return;const n=ordem[i++],q=new Image();q.onload=()=>{if(!andando)desenhaCena();proximo()};q.onerror=proximo;q.src=`midia/quadros/${String(n+1).padStart(2,'0')}.webp`;quadros[n]=q};for(let k=0;k<6;k++)proximo()};
+// Cada folha traz 12 quadros. Recorta cada um uma vez só, menor no celular para não pesar.
+const recorta=(f,k)=>new Promise(fim=>{const w=f.naturalWidth/4,h=f.naturalHeight/3,z=Math.min(1,(innerWidth<821?900:1280)/Math.max(w,h));let casa=0;
+  const vai=()=>{for(let i=0;i<3;i++,casa++){const q=document.createElement('canvas');q.width=w*z;q.height=h*z;q.getContext('2d').drawImage(f,casa%4*w+1,(casa>>2)*h+1,w-2,h-2,0,0,q.width,q.height);quadros[casa*4+k]=q}if(!andando)desenhaCena();if(casa<12)requestAnimationFrame(vai);else fim()};vai()});
+const carrega=async()=>{medeCena();for(let k=0;k<4;k++){const f=new Image();f.src=`midia/quadros/${k+1}.webp`;try{await f.decode();await recorta(f,k)}catch{/* sem a folha, ficam os quadros vizinhos */}}cena.dataset.pronta=quadros.filter(Boolean).length};
 if(!calmo){new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();carrega()}},{rootMargin:'150% 0px'}).observe(quadro);addEventListener('resize',medeCena)}
 const comuns=$$('.serv img,.ft img,.fotos img,.menu img');
 const cresce=()=>{if(calmo)return;const r=quadro.parentElement.getBoundingClientRect(),H=innerHeight;quadro.style.setProperty('--v',Math.max(0,Math.min(1,(H-r.top)/(H*.95))).toFixed(3));
