@@ -228,7 +228,7 @@ Parar de produzir sites em escala. Cada empresa recebe um site montado com calma
 - **Melhoria volta para o modelo.** O que ficar melhor no site de um cliente entra também em `galeria/fonte/`, para o próximo já sair melhor.
 - Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.
 - Modelo novo só entra depois de aprovado. Fila: passeios e buggy, hamburgueria, salão feminino, academia, pousada.
-- **Situação:** os quatro modelos aguardam aprovação do Everton. Até lá, as seções 11 e 12 seguem como referência aprovada.
+- **Situação:** estilo da galeria **aprovado pelo Everton em 01/01/2027** (versão com fotos e vídeos reais). Todo site novo parte de um destes quatro modelos. As seções 11 e 12 continuam valendo.
 
 ## 14. O que as galerias ensinaram (estudo de 01/01/2027)
 
