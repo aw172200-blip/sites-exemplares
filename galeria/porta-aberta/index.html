@@ -256,7 +256,7 @@ $('.poste').classList.add('tres');mede();pinta(0);addEventListener('resize',()=>
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 new IntersectionObserver(v=>{const a=v[v.length-1].isIntersecting;if(a&&!vendo){vendo=true;requestAnimationFrame(anda)}else if(!a)vendo=false}).observe(hero)})();
 // Ícones em botões, categorias e endereço. Voltam sozinhos se o texto for trocado.
-const DES={zap:'M4 20.2l1.2-3.7A8.5 8.5 0 1 1 8 19zM9 9.5c.3 2 2.2 4 4.3 4.6l1.1-1.2 1.6.9-.6 1.4c-2.9.3-6.8-3.4-6.6-6.2z',
+const DES={copo:'M6 3h12l-1.6 18.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8zM6.4 8h11.2',zap:'M4 20.2l1.2-3.7A8.5 8.5 0 1 1 8 19zM9 9.5c.3 2 2.2 4 4.3 4.6l1.1-1.2 1.6.9-.6 1.4c-2.9.3-6.8-3.4-6.6-6.2z',
  pin:'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',relogio:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
  lista:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',insta:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 7h.01',
  agenda:'M4 6h16v14H4zM8 3v5M16 3v5M4 11h16',tesoura:'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.5 7.5L20 19M8.5 16.5L20 5',
@@ -283,7 +283,7 @@ if(!calmo){
   const tela=$('#fundo-vivo'),c=tela.getContext('2d'),ramo=ICONE_RAMO;let L=0,A=0,ps=[];
   const desenho=n=>new Path2D(DES[n]);
   const JOGOS={tesoura:['tesoura','navalha','tesoura'],agenda:['pote','gota','esmalte','brilho'],camisa:['camisa','sacola','camisa'],estrela:['estrela']};
-  const PRATOS=[['pizza'],['acai'],['camarao']];
+  const PRATOS=[['pizza'],['acai'],['camarao'],['copo']];
   const figuras=()=>{if(ramo!=='pizza')return(JOGOS[ramo]||[]).map(desenho);
     const i=$$('.sabores button').findIndex(b=>b.getAttribute('aria-pressed')==='true');return PRATOS[Math.max(0,i)].map(desenho)};
   const nova=(_,i)=>({x:(i*.618%1)*L,y:Math.random()*A,r:Math.random(),f:Math.random()*6.28,i});
