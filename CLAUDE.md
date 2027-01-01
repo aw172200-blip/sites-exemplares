@@ -209,19 +209,23 @@ Vale para todo site novo e alterado, restaurante ou barbearia.
 Parar de produzir sites em escala. Cada empresa recebe um site montado com calma, a partir da nossa galeria em `galeria/`.
 
 1. Abrir `galeria/index.html` e escolher o modelo pelo ramo e pelas fotos que a empresa tem.
-2. Juntar os dados reais e as fotos (seção 2). Sem a foto da cena principal, pedir antes de montar.
-3. Copiar `galeria/<modelo>/index.html` para `<slug>/index.html` e trocar nome, cores, fotos, textos e mapa. Tirar o `noindex` só se o Everton pedir.
+2. Buscar as fotos **da empresa** antes de montar, nesta ordem: cardápio ou tabela de preços, ambiente, fachada, trabalho feito, equipe com autorização. Fontes: Instagram, Google e o próprio dono.
+   - Só quando não achar, usar a foto de exemplo do modelo, com o aviso "Imagem ilustrativa" perto dela. Nunca apresentar foto de exemplo como sendo o salão, a equipe, a fachada ou o prato daquela empresa. Avisar o Everton quais ficaram de exemplo.
+   - Lista do que trocar, arquivo por arquivo: `galeria/FOTOS.md`.
+3. Copiar a pasta `galeria/<modelo>/` inteira (com `midia/`) para `<slug>/` e trocar nome, cores, fotos, textos e mapa. Tirar o `noindex` só se o Everton pedir.
 4. Mudar pelo menos a cor, a letra do título e a cena, para dois clientes do mesmo ramo não saírem iguais.
 5. Auditar (seção 7), mostrar ao Everton e só então começar o próximo.
 
 | Modelo | Ramo | Cena da primeira tela | Foto que precisa pedir |
 | --- | --- | --- | --- |
 | `porta-aberta` | barbearia, salão, tatuagem | portas se abrem e a rolagem leva até a cadeira | cadeira ou salão, de frente |
-| `prato-do-dia` | restaurante, pizzaria, açaí | trocar o prato muda a cor do site inteiro | três pratos vistos de cima |
+| `prato-do-dia` | restaurante, pizzaria, açaí | trocar o prato muda a cor do site inteiro | cardápio e três pratos vistos de cima |
 | `sala-de-luz` | clínica, dentista, estética, pet | a luz da sala muda com o turno escolhido | recepção e equipe autorizada |
 | `arara` | roupa, calçado, presente | a arara balança e a peça tocada vira destaque | cinco peças inteiras, fundo liso |
 
-- Os desenhos são nossos e servem de molde. No site do cliente, a foto real entra no lugar do desenho.
+- **Modelo tem que ter vida** (pedido do Everton, 01/01/2027): foto em toda seção que mostra serviço, produto ou lugar; pelo menos um vídeo curto, mudo e leve (até 2 MB); algo que se mexe sozinho na primeira tela. Desenho no lugar de foto foi reprovado.
+- Foto de banco grátis: Pexels, sem rosto reconhecível e sem marca. Conferir a licença e anotar em `galeria/FOTOS.md`.
+- **Melhoria volta para o modelo.** O que ficar melhor no site de um cliente entra também em `galeria/fonte/`, para o próximo já sair melhor.
 - Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.
 - Modelo novo só entra depois de aprovado. Fila: passeios e buggy, hamburgueria, salão feminino, academia, pousada.
 - **Situação:** os quatro modelos aguardam aprovação do Everton. Até lá, as seções 11 e 12 seguem como referência aprovada.
