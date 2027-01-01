@@ -202,14 +202,11 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
 /* a logo ganha espessura e brilho como objeto 3D; a arte da logo não muda */
 .marca-hero .logo-big { box-shadow: 0 1px 0 #2a1456, 0 2px 0 #24114c, 0 3px 0 #1e0e40, 0 4px 0 #180a33, 0 5px 0 #120727, 0 6px 0 #0d051d, 0 24px 30px rgba(0,0,0,.6); }
 .marca-hero .logo-disco::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 34%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%); opacity: .8; }
-/* espelho de verdade: o nome reflete no chão, virado e se apagando */
-.marca-hero .titulo { position: relative; }
-.marca-hero .titulo::after { content: attr(data-texto); position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleY(-1); transform-origin: 50% 100%; font: inherit; line-height: inherit; letter-spacing: inherit; text-align: left; color: transparent; background: linear-gradient(180deg, #ffffff 0%, #ede9fe 50%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 36%); mask-image: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 36%); pointer-events: none; }
-.marca-hero + .avaliacao { margin-top: 56px; }
+.marca-hero + .avaliacao { margin-top: 26px; }
 /* brilho: um reflexo de luz que passa devagar pelo nome, como em vidro polido */
 .marca-hero .titulo::before { content: attr(data-texto); position: absolute; left: 0; top: 0; width: 100%; height: 100%; color: transparent; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.95) 48%, rgba(255,255,255,0) 56%) no-repeat; background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; pointer-events: none; will-change: background-position; animation: brilho 8s ease-in-out infinite; }
 @keyframes brilho { 0% { background-position: 120% 0; } 55%, 100% { background-position: -40% 0; } }
-.marca-hero .titulo { transform: translateZ(30px); text-shadow: none; filter: drop-shadow(0 2px 0 #8b5cf6) drop-shadow(0 4px 0 #4c1d95) drop-shadow(0 12px 12px rgba(0,0,0,.5)); }
+.marca-hero .titulo { transform: translateZ(30px); text-shadow: none; filter: drop-shadow(0 2px 0 #8b5cf6) drop-shadow(0 4px 0 #4c1d95) drop-shadow(0 14px 14px rgba(0,0,0,.55)) drop-shadow(0 26px 30px rgba(0,0,0,.35)); }
 .marca-hero .titulo .matte { color: transparent; background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #ede9fe 62%, #c4b5fd 80%, #8b5cf6 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
 
 /* cartões com profundidade: saem da tela */
@@ -281,7 +278,7 @@ dialog.mapa-card { width: min(94vw, 520px); max-width: min(94vw, 520px); padding
     <div class="ctas">
       <a class="btn btn-ghost" href="#cardapio"><span class="ico" aria-hidden="true">{{ICON_MENU}}</span>Ver cardápio</a>
       <button class="btn btn-cta" data-demo><span class="ico" aria-hidden="true">{{ICON_ZAP}}</span>Pedir pelo WhatsApp</button>
-      <a class="btn btn-ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram {{INSTAGRAM}}"><span class="ico" aria-hidden="true">{{ICON_IG}}</span>IG:</a>
+      <a class="btn btn-ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram {{INSTAGRAM}}"><span class="ico" aria-hidden="true">{{ICON_IG}}</span>IG: {{INSTAGRAM}}</a>
     </div>
     <p class="tagline split">{{TAGLINE}}</p>
     <p class="local">{{LOCAL}}</p>

@@ -198,7 +198,7 @@ Vale para todo site novo e alterado, restaurante ou barbearia.
 - **Sem bordas nem linhas retas.** Nada de `border`, separador de lista ou linha de destaque. Separe blocos com espaço e com fundo um pouco diferente.
 - **Cantos arredondados em tudo.** Botões 20px, cartões 24 a 28px, imagens 22 a 26px, dialog 30px, rodapé com cantos de cima arredondados. Nada com canto vivo.
 - **Cabeçalho em vidro de verdade.** Barra fixa flutuante, com margem dos lados. Transparente: `backdrop-filter: blur(3px) saturate(150%)`, com degradê leve e luz na borda de cima (`inset 0 1px 0 rgba(255,255,255,.45)`). Tem que dar para ver a foto por trás. Sem contorno.
-- **Botões em vidro.** Botão secundário e Instagram: mesmo vidro da barra (blur de 3px, degradê, luz em cima). O botão de ação continua verde (`--cta`). O Instagram aparece como `IG:` (dois pontos na vertical), sem o nome da conta.
+- **Botões em vidro.** Botão secundário e Instagram: mesmo vidro da barra (blur de 3px, degradê, luz em cima). O botão de ação continua verde (`--cta`). O Instagram aparece como `IG: @conta` (dois pontos na vertical, com o arroba escrito).
 - **Nome em 3D nítido.** Rosto em degradê branco para roxo e extrusão feita com `drop-shadow` em camadas, sem desfoque.
 - **Profundidade.** Cartões com sombra em camadas que os fazem saltar da tela. A logo e o nome acompanham o mouse no celular e no computador.
 - **Contraste alto.** Texto principal quase branco (`#f4eeee`) e texto secundário não mais escuro que `#efe8ea`. O rótulo pequeno (kicker) usa `#c4b5fd`, não o roxo puro. Texto sobre foto leva sombra.
