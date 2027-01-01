@@ -1,0 +1,139 @@
+{
+  "slug": "bunker-hamburgueria-redinha",
+  "nome": "Bunker Burger",
+  "nome_legal": "Bunker Hamburgueria (antiga Caboré)",
+  "tagline": "Pediu → Chegou → Apaixonou",
+  "local": "Hamburgueria delivery · Redinha, Natal/RN",
+  "modalidade": "Somente delivery",
+  "endereco": "Av. Dr. João Medeiros Filho, 4660, Redinha, Natal/RN",
+  "maps_url": "https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Jo%C3%A3o+Medeiros+Filho,+4660,+Redinha,+Natal,+RN",
+  "whatsapp_mascarado": "(84) 9****-****",
+  "instagram": "@bunkerburguernatal",
+  "instagram_url": "https://www.instagram.com/bunkerburguernatal",
+  "ifood_url": "https://www.ifood.com.br/delivery/natal-rn/hamburgueria---bunker-redinha",
+  "nota": "4,9",
+  "avaliacoes": 61,
+  "horario": {
+    "confirmado": false,
+    "texto_site": "Horário a confirmar com a loja",
+    "fontes": "Bio do Instagram (01/01/2027): todos os dias, das 17h45 às 03h. Google Maps (01/01/2027): sexta e sábado, das 18h à 1h. Divergente."
+  },
+  "fotos": {
+    "logo": "assets/bunker/img-01.jpg",
+    "capa": "assets/bunker/img-02.jpg",
+    "categoria_hamburgueres": "assets/bunker/img-03.jpg",
+    "galeria": [
+      "assets/bunker/img-02.jpg",
+      "assets/bunker/img-03.jpg",
+      "assets/bunker/img-04.jpg",
+      "assets/bunker/img-05.jpg"
+    ],
+    "onde_fica": [
+      "assets/bunker/img-04.jpg",
+      "assets/bunker/img-05.jpg"
+    ]
+  },
+  "cores": {
+    "fundo": "#0d0b0c",
+    "superficie": "#1c1719",
+    "texto": "#f4eeee",
+    "acento": "#8b5cf6",
+    "vermelho": "#5b21b6",
+    "cta": "#1ea855",
+    "estrela": "#f5c542"
+  },
+  "cardapio": [
+    {
+      "categoria": "Hambúrgueres",
+      "descricao": "Pão brioche macio, hambúrguer de 100g e cheddar derretido.",
+      "foto": "categoria_hamburgueres",
+      "itens": [
+        {
+          "nome": "Bunker Cheddar Bacon",
+          "preco": null
+        },
+        {
+          "nome": "Bunker Cheddar Cebola Caramelizada",
+          "preco": null
+        },
+        {
+          "nome": "Bunker Cheddar Bacon Hot",
+          "preco": null
+        },
+        {
+          "nome": "Bunker Cheeseburger",
+          "preco": null
+        },
+        {
+          "nome": "Bunker Bacon, Onion Rings e Barbecue",
+          "preco": null
+        },
+        {
+          "nome": "Bunker Cream Cheese",
+          "preco": null
+        }
+      ],
+      "icone": "hamburguer"
+    },
+    {
+      "categoria": "Acompanhamentos",
+      "descricao": "",
+      "itens": [
+        {
+          "nome": "Anéis de cebola",
+          "preco": null
+        },
+        {
+          "nome": "Batata grande clássica",
+          "preco": null
+        },
+        {
+          "nome": "Açaí e cremes",
+          "preco": null
+        }
+      ],
+      "icone": "batata"
+    },
+    {
+      "categoria": "Bebidas",
+      "descricao": "",
+      "itens": [
+        {
+          "nome": "Refrigerante",
+          "preco": null
+        },
+        {
+          "nome": "Suco",
+          "preco": null
+        },
+        {
+          "nome": "Água",
+          "preco": null
+        }
+      ],
+      "icone": "copo"
+    }
+  ],
+  "faq": [
+    {
+      "p": "A Bunker atende só por delivery?",
+      "r": "Sim. Segundo o Instagram da loja, o atendimento é somente por entrega."
+    },
+    {
+      "p": "Qual o horário de funcionamento?",
+      "r": "Ainda estamos confirmando com a loja. Pergunte pelo WhatsApp antes de pedir."
+    },
+    {
+      "p": "Onde pedir?",
+      "r": "Pelo WhatsApp da loja ou pelo iFood, pelo link da bio do Instagram."
+    },
+    {
+      "p": "Qual a área de entrega e a taxa?",
+      "r": "A combinar com a loja."
+    },
+    {
+      "p": "Quais formas de pagamento?",
+      "r": "A combinar com a loja."
+    }
+  ]
+}

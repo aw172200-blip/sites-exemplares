@@ -136,7 +136,7 @@ section.bloco { position: relative; padding: 72px 20px; }
 .cat h3 { font-family: 'Anton', sans-serif; font-size: clamp(24px, 7vw, 34px); letter-spacing: .02em; line-height: 1; }
 .cat h3 { display: flex; align-items: center; gap: 12px; }
 .icone { flex: 0 0 34px; width: 34px; height: 34px; color: var(--acento); }
-.icone svg { width: 100%; height: 100%; display: block; }
+.icone svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .cat .desc { color: #efe8ea; font-size: 14px; margin: 6px 0 4px; }
 .itens { list-style: none; margin-top: 8px; }
 .itens li { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: baseline; padding: 12px 0; }
@@ -220,6 +220,24 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
 .cat, .passo, .onde .info, details, .galeria figure { box-shadow: 0 28px 50px -20px rgba(0,0,0,.8), 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07); }
 .sec-titulo { filter: drop-shadow(0 2px 0 #4c1d95) drop-shadow(0 4px 0 #3b0764) drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
 
+/* efeitos dos ícones: tocam quando o dedo passa ou o cartão é clicado, uma vez de cada vez */
+.hb-topo, .hb-tomate, .hb-carne, .hb-base, .bt-fritas, .bb-liquido, .bb-gota, .bb-gelo { transform-box: fill-box; transform-origin: 50% 50%; }
+.bt-fritas, .bb-liquido { transform-origin: 50% 100%; }
+.cat.animar .hb-topo { animation: hb-topo 1s cubic-bezier(.22,1,.36,1); }
+.cat.animar .hb-base { animation: hb-base 1s cubic-bezier(.22,1,.36,1); }
+.cat.animar .hb-tomate, .cat.animar .hb-carne { animation: hb-meio 1s ease; }
+.cat.animar .bt-fritas { animation: bt-cair 1s cubic-bezier(.22,1,.36,1); }
+.cat.animar .bb-gota { animation: bb-gota .8s ease-in both; }
+.cat.animar .bb-liquido { animation: bb-encher .9s ease-out .45s both; }
+.cat.animar .bb-gelo { animation: bb-gelo .9s ease .6s; }
+@keyframes hb-topo { 0%, 100% { transform: translateY(0); } 40%, 60% { transform: translateY(-4px); } }
+@keyframes hb-base { 0%, 100% { transform: translateY(0); } 40%, 60% { transform: translateY(4px); } }
+@keyframes hb-meio { 0%, 100% { transform: scaleX(1); } 40%, 60% { transform: scaleX(1.12); } }
+@keyframes bt-cair { 0%, 100% { transform: rotate(0); } 45%, 60% { transform: rotate(22deg) translateX(2px); } }
+@keyframes bb-gota { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(9px); opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+@keyframes bb-encher { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes bb-gelo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px) rotate(-6deg); } }
+
 
 /* cartão do mapa: clicar no mapa abre o Google Maps */
 dialog.mapa-card { width: min(94vw, 520px); max-width: min(94vw, 520px); padding: 18px; border-radius: 30px; }
@@ -249,6 +267,7 @@ dialog.mapa-card { width: min(94vw, 520px); max-width: min(94vw, 520px); padding
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
   .cat:hover, .cat.ativo { --h: 1; }
+  .cat.animar * { animation: none !important; }
 }
 </style>
 </head>
@@ -501,6 +520,15 @@ dialog.mapa-card { width: min(94vw, 520px); max-width: min(94vw, 520px); padding
 (function () {
   document.querySelectorAll('.cat').forEach(function (cartao) {
     cartao.addEventListener('touchstart', function () { cartao.classList.add('ativo'); }, { passive: true });
+    function tocarIcones() {
+      cartao.classList.remove('animar');
+      void cartao.offsetWidth;
+      cartao.classList.add('animar');
+      clearTimeout(cartao._fim);
+      cartao._fim = setTimeout(function () { cartao.classList.remove('animar'); }, 1800);
+    }
+    cartao.addEventListener('pointerenter', tocarIcones);
+    cartao.addEventListener('click', tocarIcones);
     ['touchend', 'touchcancel'].forEach(function (ev) {
       cartao.addEventListener(ev, function () { cartao.classList.remove('ativo'); });
     });
