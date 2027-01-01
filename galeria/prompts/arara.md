@@ -27,7 +27,8 @@ Diferenciais que a empresa confirma:
 
 ## Regras
 - Não inventar dado. O que faltar fica "a combinar".
-- Avaliação só com texto e nome reais.
+- Avaliação só com texto e nome reais. Sem ela, tirar a linha abaixo das estrelas.
+- Botões, categorias e endereço com ícone, e fundo em movimento.
 - Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
 - Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.
 - Conferir no celular e no computador antes de mostrar. Publicar só com o sim do Everton.

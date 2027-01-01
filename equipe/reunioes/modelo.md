@@ -7,7 +7,6 @@
 ## Respostas
 - Claude:
 - Gemini:
-- ChatGPT:
 - Muse:
 
 ## O que fazer hoje (e quem)

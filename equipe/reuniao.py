@@ -1,4 +1,4 @@
-"""Reunião da equipe: envia a mesma pergunta ao Gemini e ao ChatGPT e grava as respostas na nota do dia.
+"""Reunião da equipe: envia a mesma pergunta aos agentes conectados e grava as respostas na nota do dia.
 Uso: python3 equipe/reuniao.py "O que vamos fazer hoje?"
 As chaves ficam no ambiente 'sites-natal' (o proxy as acrescenta); nunca gravar chave aqui."""
 import datetime, json, pathlib, sys, urllib.request
@@ -7,9 +7,7 @@ from zoneinfo import ZoneInfo
 AQUI = pathlib.Path(__file__).resolve().parent
 AGENTES = {
     'Gemini': ('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', 'gemini-3.5-flash',
-               'Você cuida de imagens e vídeos ilustrativos.'),
-    'ChatGPT': ('https://api.openai.com/v1/chat/completions', 'gpt-6-luna',
-                'Você cuida dos textos dos sites e de ideias de oferta.'),
+               'Você cuida de imagens, vídeos, textos dos sites e cardápio.'),
 }
 
 def perguntar(url, modelo, sistema, pergunta):

@@ -109,8 +109,19 @@ function montarFicha() {
   for (const c of campos) {
     if (c.grupo !== grupo) { grupo = c.grupo; const h = document.createElement("h3"); h.textContent = grupo; form.append(h); }
     const l = document.createElement("label"), i = document.createElement("input");
-    l.textContent = c.rotulo; i.id = "c-" + c.id; i.placeholder = c.padrao || "a combinar"; i.value = dados[c.id] || ""; i.autocomplete = "off";
+    l.textContent = c.rotulo; i.id = "c-" + c.id; i.placeholder = c.padrao || "a combinar"; if (c.tipo !== "imagem") i.value = dados[c.id] || ""; i.autocomplete = "off";
     i.oninput = () => { dados[c.id] = i.value; gravar(); montarPrompt(); enviar({ tipo: "dados", dados }); };
+    if (c.tipo === "imagem") {
+      i.type = "file"; i.accept = "image/*"; i.removeAttribute("value"); i.oninput = null;
+      i.onchange = async () => {
+        try {
+          const img = await createImageBitmap(i.files[0]), k = Math.min(1, 256 / Math.max(img.width, img.height));
+          const quadro = document.createElement("canvas"); quadro.width = img.width * k; quadro.height = img.height * k;
+          quadro.getContext("2d").drawImage(img, 0, 0, quadro.width, quadro.height);
+          dados[c.id] = quadro.toDataURL("image/png"); gravar(); enviar({ tipo: "dados", dados });
+        } catch { $("status").textContent = "Não consegui abrir essa imagem. Tente PNG ou JPG."; }
+      };
+    }
     l.append(i); form.append(l);
   }
 }
@@ -124,7 +135,7 @@ addEventListener("message", (e) => {
   if (e.data.tipo === "clicou") { const i = $("c-" + e.data.id); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } }
 });
 $("copiar").onclick = async () => {
-  const linhas = campos.filter(c => (dados[c.id] || "").trim()).map(c => c.grupo + " | " + c.rotulo + ": " + dados[c.id].trim());
+  const linhas = campos.filter(c => c.tipo !== "imagem" && (dados[c.id] || "").trim()).map(c => c.grupo + " | " + c.rotulo + ": " + dados[c.id].trim());
   if (!linhas.length) { $("status").textContent = "Nada preenchido ainda."; return; }
   const texto = "Ficha do modelo " + MODELOS.find(m => m[0] === modelo)[1] + "\n" + linhas.join("\n");
   try { await navigator.clipboard.writeText(texto); $("status").textContent = "Copiado. Cole no chat para o Claude montar o site."; }

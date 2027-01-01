@@ -1,30 +1,26 @@
-# Equipe Sites Natal
+# Equipe (uma só, para os dois serviços)
 
-Pasta da reunião diária. Toda conversa de equipe começa lendo este arquivo e a última nota em `reunioes/`.
+Serviços: **Sites** (Sites Natal) e **Vídeos**. Tarefas e registros de cada serviço ficam separados.
 
 **Este repositório é público.** Não escrever aqui chave, telefone, e-mail, nome de cliente sem autorização nem dado particular.
 
-## Quem faz o quê (proposta, o Everton ajusta)
+## Funções (o diretor define antes de qualquer trabalho)
 
-| Agente | Área | Situação |
-| --- | --- | --- |
-| Claude | coordena a reunião, programa os sites, revisa o trabalho dos outros | ativo |
-| Gemini | imagens e vídeos ilustrativos | ativo |
-| ChatGPT | textos do site e ideias de oferta | chave cadastrada, falta crédito na conta |
-| Muse | a definir | aguardando o Everton dizer qual serviço é e a chave |
+| Agente | Em Sites | Em Vídeos | Situação |
+| --- | --- | --- | --- |
+| Claude (diretor) | distribui as tarefas, programa o site e o modelo, confere e junta tudo | distribui as tarefas, edita por código, confere | ativo |
+| Gemini | imagens, textos do site, cardápio e ofertas | roteiro, cenas e capa | texto ativo; imagem recusada por cota |
+| Muse | criação; apoio em WhatsApp e Instagram (só com o sim do Everton) | narração dos vídeos e edição | falta o link para conectar |
 
-## Regras
+## Rotina
 
-1. Todos recebem as mesmas informações: este arquivo, o `CLAUDE.md` e a nota do dia anterior.
-2. Cada um responde só pela sua área.
-3. Nada inventado sobre uma empresa. Imagem gerada leva o aviso "Imagem ilustrativa".
-4. Publicar, enviar mensagem ou gastar dinheiro só com o sim do Everton.
+1. Ler este arquivo, o `CLAUDE.md` e o diário anterior.
+2. O diretor dá uma tarefa por agente, para cada serviço em andamento, antes de criar site ou modelo.
+3. No fim do dia, cada tarefa é registrada em `diario/AAAA-MM-DD.json` com prova (imagem, texto ou commit).
+4. Sem prova, conta como "não entregou": o diretor anota o motivo e dá a próxima tarefa.
+5. `python3 equipe/escritorio.py` atualiza o escritório (`escritorio.html`).
 
-## Reunião do dia
+Regras: nada inventado sobre empresa; imagem gerada leva "Imagem ilustrativa"; publicar, enviar ou gastar só com o sim do Everton.
+Perguntar à equipe: `python3 equipe/reuniao.py "sua pergunta"` (sessão no ambiente `sites-natal`).
 
-1. Copiar `reunioes/modelo.md` para `reunioes/AAAA-MM-DD.md`.
-2. Ver o que ficou pendente na última nota.
-3. O Everton faz as perguntas; cada agente responde na sua área.
-4. Fechar com o que será feito hoje e quem faz.
-
-Para perguntar à equipe: `python3 equipe/reuniao.py "sua pergunta"` (sessão no ambiente `sites-natal`).
+O ChatGPT saiu da programação em 01/01/2027 (conta sem crédito). Grok é uma opção a avaliar.

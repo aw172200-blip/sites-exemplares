@@ -18,7 +18,7 @@ def mapa():
 def acoes(ver):
     return f'<div class="acoes"><button class="btn btn-cta" data-demo>{{{{CTA}}}}</button><a class="btn vidro" href="#servicos">{ver}</a><a class="btn vidro ig" href="#topo">IG: @conta</a></div>'
 
-ESTR = '<div class="estrelas" aria-hidden="true">★★★★★</div>'
+ESTR = '<div class="estrelas" aria-hidden="true">★★★★★</div><p class="aval">Avaliação real de um cliente entra aqui</p>'
 
 # ---------- 1. BARBEARIA ----------
 def serv_foto(itens):
@@ -79,7 +79,7 @@ h2{letter-spacing:-.01em;line-height:1.02;font-size:clamp(1.9rem,4.6vw,3.5rem)}
 .lado .acoes{justify-content:flex-end}#frase{font-size:20px;font-weight:600}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:120px}.menu article{padding:0 24px 26px;border-radius:28px;background:var(--superficie);text-align:center}.menu img{width:min(260px,84%);height:auto;margin:-84px auto 18px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.36));transition:transform .6s var(--entra)}.menu h3{font-size:25px}.menu p{color:var(--texto2);margin:8px 0 14px}.val{font-weight:800;color:var(--acento);font-size:19px}
 @media(hover:hover){.menu article:hover img{transform:rotate(24deg) scale(1.04)}}
-@media(max-width:820px){.hero{padding-top:84px;min-height:max(calc(100svh - 36px),770px)}.gigante{top:96px;font-size:24vw}.mesa{width:min(80vw,42vh);top:37%}.fumo{width:70vw;height:38vh;top:38%}.hero .wrap{flex-direction:column;align-items:stretch;gap:14px}.quem,.lado{max-width:none}.lado{justify-items:start;text-align:left;gap:12px}.lado .acoes{justify-content:flex-start}.sabores{order:-1}#frase{display:none}.menu{grid-template-columns:1fr;gap:100px}}
+@media(max-width:820px){.hero{padding-top:84px;min-height:max(calc(100svh - 36px),770px)}.gigante{top:96px;font-size:24vw}.mesa{width:min(76vw,39vh);top:34.5%}.fumo{width:70vw;height:38vh;top:38%}.hero .wrap{flex-direction:column;align-items:stretch;gap:14px}.quem,.lado{max-width:none}.lado{justify-items:start;text-align:left;gap:12px}.lado .acoes{justify-content:flex-start}.sabores{order:-1}#frase{display:none}.menu{grid-template-columns:1fr;gap:100px}}
 /* botão de molho: pílula que se enche a partir de onde o dedo está */
 .btn{position:relative;overflow:hidden;isolation:isolate;border-radius:999px}
 .btn::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--acento);transform:scale(.2);opacity:0;transition:transform .55s var(--entra),opacity .25s ease;pointer-events:none}
@@ -143,9 +143,8 @@ h2{font-size:clamp(1.8rem,4.2vw,3.2rem);letter-spacing:-.04em;line-height:1.06}
 .vitrine{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}.vitrine article{grid-column:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-radius:28px;background:var(--superficie)}.vitrine article:nth-child(-n+2){grid-column:span 3}.vitrine img{height:330px;width:auto;object-fit:contain;margin:0 auto 18px;transform-origin:50% 5%;transition:transform .5s var(--entra)}.vitrine div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.vitrine h3{font-size:20px;letter-spacing:-.03em}.val{font-weight:800;color:var(--acento)}
 @media(hover:hover){.vitrine article:hover img{transform:rotate(4deg)}}
 @media(max-width:820px){.hero{padding-top:96px}.pecas{justify-content:flex-start}.pecas button{width:min(42vw,18.5vh)}.pe{grid-template-columns:1fr;gap:14px}.etq{order:-1;justify-self:stretch;width:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px 20px}.etq strong{font-size:15.5px}.etq small{font-size:14px}.etq p{display:none}.hero h1{font-size:12.4vw}.vitrine article,.vitrine article:nth-child(-n+2){grid-column:span 3;padding:16px}.vitrine article:last-child{grid-column:span 6}.vitrine img{height:200px}.vitrine h3{font-size:16px}}
-/* botão de etiqueta: furo do barbante e balanço de etiqueta pendurada */
-.btn{position:relative;border-radius:20px 28px 28px 20px}.btn.btn.btn{padding-left:38px}.nav .btn.btn.btn{padding-left:34px}@media(max-width:820px){.hero .acoes .btn.btn.btn{padding-left:30px;padding-right:11px}.hero .acoes .btn::before{left:12px}}
-.btn::before{content:"";position:absolute;left:15px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--fundo);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+/* botão de etiqueta: canto de etiqueta e balanço de etiqueta pendurada */
+.btn{position:relative;border-radius:20px 28px 28px 20px}
 .btn.puxado{animation:etiqueta .7s var(--entra);transform-origin:20px 50%}@keyframes etiqueta{25%{rotate:-6deg}55%{rotate:4deg}80%{rotate:-2deg}}''',
   js='''const tr=$('#trilho'),ps=$$('.pecas button');let x0=null,s0=0,andou=false,ang=0,vel=0,ult=0,roda=false;
 const balanca=()=>{vel+=-ang*.045;vel*=.93;ang+=vel;ps.forEach((p,i)=>p.style.setProperty('--r',(ang*(1-.07*(i%3))).toFixed(2)+'deg'));if(Math.abs(ang)+Math.abs(vel)>.03)requestAnimationFrame(balanca);else{roda=false;ps.forEach(p=>p.style.setProperty('--r','0deg'))}};
