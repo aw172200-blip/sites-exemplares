@@ -23,7 +23,7 @@
 html{scroll-behavior:smooth;scrollbar-color:var(--acento) var(--fundo);background:var(--fundo)}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--fundo)}::-webkit-scrollbar-thumb{background:var(--acento);border-radius:10px}
 ::selection{background:var(--acento);color:var(--fundo)}
-body{font-family:var(--f-texto);font-size:17px;line-height:1.55;color:var(--texto);background:var(--fundo);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font-family:var(--f-texto);font-size:17px;line-height:1.55;color:var(--texto);background:transparent;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:12px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -101,11 +101,25 @@ dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;tran
 .sabores button,.turno button,.escolha button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 @media(max-width:420px){.sabores button{padding:8px 12px}.turno button{padding:6px 11px}}
-#fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:24;pointer-events:none}
+#fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .fotos img,.serv img,.atende .ft img{animation:vivo 11s ease-in-out infinite alternate}@keyframes vivo{to{scale:1.12}}
 /* celular: o WhatsApp flutuante não pode cobrir botão da primeira tela */
 .aval{text-shadow:0 1px 6px #000,0 0 14px #000}
 @media(max-width:520px){.hero .acoes .btn.btn.btn{padding-left:13px;padding-right:13px;gap:7px;font-size:15px;min-height:46px}.zap{width:52px;height:52px;right:10px;bottom:12px}}
+/* nome e logo em destaque */
+.nav.vidro{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--fundo) 88%,#000)}
+.nav .marca-logo{width:48px;height:48px;background:var(--acento);color:#1a100a;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.nav .logo{font-size:22px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.8)}
+.hero .nome{color:#fff;filter:drop-shadow(0 3px 2px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(0,0,0,.55))}
+/* aberto ou fechado, e a tabela da semana */
+.topo-hero{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:14px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#3ee07f;animation:pisca 1.6s ease-in-out infinite}
+.status.fechado::before{background:#ff7b6b;animation:none}@keyframes pisca{50%{opacity:.3;transform:scale(1.5)}}
+.semana{list-style:none;display:grid;gap:8px;margin-top:28px;max-width:620px}
+.semana li{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-radius:20px;background:var(--superficie)}
+.semana li.hoje{background:var(--acento);color:#1a100a;font-weight:800}
+#horarios .status{font-size:16px;padding:10px 16px;margin-top:20px}
 /* ímã e edição */
 .ima.ima{transition:translate .22s var(--entra),scale .16s var(--entra),transform .16s var(--entra),filter .2s ease,background-color .2s ease,color .2s ease}
 .marcar [data-ed]{outline:2px dashed var(--estrela);outline-offset:3px;border-radius:10px;cursor:text}.marcar .marca-dagua{display:none}
@@ -131,7 +145,8 @@ h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 <section class="bloco" id="galeria"><div class="wrap"><h2>{{H_GALERIA}}</h2><div class="{{TRES}}">{{FOTOS}}</div></div></section>
 <section class="bloco" id="como"><div class="wrap"><h2>{{H_COMO}}</h2><ol class="passos">{{PASSOS}}</ol></div></section>
 <section class="bloco" id="duvidas"><div class="wrap"><h2>Dúvidas frequentes</h2><div class="faq">{{FAQ}}</div></div></section>
-<section class="bloco" id="onde"><div class="wrap onde"><div><h2>Onde fica</h2><dl><div><dt>Endereço</dt><dd>Endereço real da empresa</dd></div><div><dt>Horário</dt><dd>A combinar, até a empresa confirmar</dd></div></dl><button class="btn vidro" data-demo>Traçar rota</button></div>
+<section class="bloco" id="horarios"><div class="wrap"><h2>Horários</h2><p class="lede" id="nota-horas">Horário de exemplo. No site pronto entram os dias e as horas da empresa.</p><p class="status" id="status-grande"></p><ul class="semana" id="semana"></ul></div></section>
+<section class="bloco" id="onde"><div class="wrap onde"><div><h2>Onde fica</h2><dl><div><dt>Endereço</dt><dd>Endereço real da empresa</dd></div><div><dt>Horário</dt><dd><a href="#horarios">Veja a tabela da semana</a></dd></div></dl><button class="btn vidro" data-demo>Traçar rota</button></div>
 <div class="mapa" id="mapa">{{MAPA}}<div class="legenda"><span>Mapa ilustrativo</span><button class="btn" id="zoom" aria-pressed="false">Aproximar</button></div></div></div></section>
 </main>
 <footer><div class="wrap"><div class="letreiro" id="letreiro" role="img" aria-label="{{NOME}}">{{LETREIRO}}</div><p>Agora em Natal: <span id="hora">horário local</span></p>
@@ -175,21 +190,53 @@ const poeIcones=()=>$$('.btn,.sabores button,.turno button,.escolha button,#serv
   const nome=(FIXO.find(f=>el.matches(f[0]))||[])[1]||(REGRAS.find(r=>r[0].test(t))||[])[1]||ICONE_RAMO;
   el.insertAdjacentHTML('afterbegin',`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${DES[nome]}"/></svg>`)});
 poeIcones();new MutationObserver(poeIcones).observe(document.body,{childList:true,subtree:true});
-// Fundo vivo: cada ramo tem o seu movimento (cabelo e brilho, brasas, luz, retalhos).
+// Fundo vivo: cada ramo tem os seus desenhos e o seu movimento.
 if(!calmo){
-  const tela=$('#fundo-vivo'),c=tela.getContext('2d'),tipo=ICONE_RAMO;let L=0,A=0,ps=[];
-  const nova=()=>({x:Math.random()*L,y:Math.random()*A,r:Math.random(),f:Math.random()*6.28});
-  const mede=()=>{L=tela.width=innerWidth;A=tela.height=innerHeight;ps=Array.from({length:L<700?34:70},nova)};mede();addEventListener('resize',mede);
-  const pinta=t=>{c.clearRect(0,0,L,A);const s=t/1000;
-    for(const p of ps){const osc=Math.sin(s*.8+p.f);
-      if(tipo==='pizza'){p.y-=.6+p.r*1.4;p.x+=osc*.5;c.fillStyle=`rgba(255,${150+p.r*90|0},60,${.35+.35*Math.sin(s*3+p.f)})`;c.beginPath();c.arc(p.x,p.y,1.2+p.r*2.8,0,6.28);c.fill()}
-      else if(tipo==='agenda'){p.y-=.15+p.r*.25;p.x+=osc*.35;const R=8+p.r*30,g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,R);g.addColorStop(0,'rgba(255,232,190,.22)');g.addColorStop(1,'rgba(255,232,190,0)');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,R,0,6.28);c.fill()}
-      else if(tipo==='camisa'){p.y+=.4+p.r*.8;p.x+=osc*.9;c.save();c.translate(p.x,p.y);c.rotate(s*(p.r-.5)*2+p.f);c.fillStyle=p.r>.5?'rgba(255,180,143,.42)':'rgba(190,210,255,.32)';c.fillRect(-5,-2.5,6+p.r*8,4+p.r*3);c.restore()}
-      else{p.y+=.12+p.r*.35;p.x+=.18+osc*.3;const a=.2+.4*Math.max(0,Math.sin(s*1.6+p.f));c.fillStyle=`rgba(255,214,150,${a})`;c.beginPath();c.arc(p.x,p.y,.8+p.r*2.2,0,6.28);c.fill()}
-      if(p.y<-40)p.y=A+30;if(p.y>A+40)p.y=-30;if(p.x>L+40)p.x=-30;if(p.x<-40)p.x=L+30}
+  const tela=$('#fundo-vivo'),c=tela.getContext('2d'),ramo=ICONE_RAMO;let L=0,A=0,ps=[];
+  const desenho=n=>new Path2D(DES[n]);
+  const JOGOS={tesoura:['tesoura','navalha','tesoura'],agenda:[],camisa:['camisa','sacola','camisa'],estrela:['estrela']};
+  const PRATOS=[['pizza'],['acai'],['camarao']];
+  const figuras=()=>{if(ramo!=='pizza')return(JOGOS[ramo]||[]).map(desenho);
+    const i=$$('.sabores button').findIndex(b=>b.getAttribute('aria-pressed')==='true');return PRATOS[Math.max(0,i)].map(desenho)};
+  const nova=(_,i)=>({x:(i*.618%1)*L,y:Math.random()*A,r:Math.random(),f:Math.random()*6.28,i});
+  const mede=()=>{L=tela.width=innerWidth;A=tela.height=innerHeight;ps=Array.from({length:L<700?14:28},nova)};mede();addEventListener('resize',mede);
+  const traco=(d,p,s,tam,cor,giro)=>{c.save();c.translate(p.x,p.y);c.rotate(giro);c.scale(tam/24,tam/24);c.translate(-12,-12);c.strokeStyle=cor;c.lineWidth=1.8;c.lineCap=c.lineJoin='round';c.stroke(d);c.restore()};
+  const onda=(y,alt,vel,cor,s)=>{c.beginPath();c.moveTo(0,A);for(let x=0;x<=L+20;x+=20)c.lineTo(x,y+Math.sin(x/130+s*vel)*alt+Math.sin(x/57-s*vel*.7)*alt*.4);c.lineTo(L,A);c.fillStyle=cor;c.fill()};
+  const vapor=(x,s,f)=>{for(let k=0;k<9;k++){const t=((s*.09+k/9+f)%1),y=A-t*A*.75,R=24+t*70,cx=x+Math.sin(t*7+f*6+s*.4)*34,g=c.createRadialGradient(cx,y,0,cx,y,R);g.addColorStop(0,`rgba(255,240,225,${.16*(1-t)})`);g.addColorStop(1,'rgba(255,240,225,0)');c.fillStyle=g;c.beginPath();c.arc(cx,y,R,0,6.28);c.fill()}};
+  let figs=[],quando=0;
+  const pinta=t=>{c.clearRect(0,0,L,A);const s=t/1000;if(t-quando>400){figs=figuras();quando=t}
+    if(ramo==='tesoura'){ // luz do poste de barbeiro atravessando
+      c.save();c.globalAlpha=.16;const passo=150,d=(s*38)%(passo*2);for(let x=-A-passo*2+d;x<L+A;x+=passo){c.fillStyle=(Math.round((x-d)/passo)%2)?'#ff4d3d':'#4d8dff';c.beginPath();c.moveTo(x,0);c.lineTo(x+46,0);c.lineTo(x+46-A*.5,A);c.lineTo(x-A*.5,A);c.fill()}c.restore()}
+    if(ramo==='pizza'){vapor(L*.08,s,0);vapor(L*.92,s,.45)}
+    if(ramo==='agenda'){onda(A*.74,22,.7,'rgba(140,225,235,.2)',s);onda(A*.82,28,-.5,'rgba(255,215,160,.07)',s);onda(A*.9,18,.9,'rgba(120,210,225,.1)',s)}
+    for(const p of ps){const osc=Math.sin(s*.7+p.f),d=figs.length&&figs[p.i%figs.length];
+      if(ramo==='tesoura'){p.y-=.25+p.r*.5;p.x+=osc*.35;d&&traco(d,p,s,20+p.r*30,`rgba(255,214,150,${.26+p.r*.26})`,Math.sin(s*.9+p.f)*.7)}
+      else if(ramo==='pizza'){p.y-=.35+p.r*.7;p.x+=osc*.5;d&&traco(d,p,s,22+p.r*28,`rgba(255,215,120,${.3+p.r*.28})`,s*(p.r-.5)+p.f)}
+      else if(ramo==='camisa'){p.x+=.45+p.r*.9;p.y+=osc*.4;d&&traco(d,p,s,24+p.r*34,p.r>.5?'rgba(255,180,143,.5)':'rgba(175,200,255,.46)',Math.sin(s*1.4+p.f)*.35)}
+      else if(ramo==='agenda'){if(p.i%2)continue;p.y-=.15+p.r*.25;const R=6+p.r*18;c.fillStyle='rgba(255,236,200,.13)';c.beginPath();c.arc(p.x,p.y,R,0,6.28);c.fill()}
+      if(p.y<-60)p.y=A+40;if(p.y>A+60)p.y=-40;if(p.x>L+60)p.x=-40;if(p.x<-60)p.x=L+40}
     requestAnimationFrame(pinta)};
   requestAnimationFrame(pinta);
 }
+// Horários: tabela da semana e aviso de aberto ou fechado, no fuso de Natal.
+const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const EXEMPLO={tesoura:['fechado','09h-19h','09h-19h','09h-19h','09h-19h','09h-20h','08h-18h'],pizza:['17h-23h','fechado','17h-23h','17h-23h','17h-23h','17h-00h','17h-00h'],
+  agenda:['fechado','08h-18h','08h-18h','08h-18h','08h-18h','08h-18h','08h-12h'],camisa:['fechado','09h-18h','09h-18h','09h-18h','09h-18h','09h-18h','09h-14h']}[ICONE_RAMO];
+const FALA={tesoura:['Barbearia aberta','Barbearia fechada'],pizza:['Pedidos no forno','Cozinha fechada'],agenda:['Clínica aberta','Clínica fechada'],camisa:['Loja aberta','Loja fechada']}[ICONE_RAMO];
+let horas=EXEMPLO.slice(),exemplo=true;
+const faixa=t=>{const m=/^\s*(\d{1,2})(?:[h:](\d{2})?)?\s*(?:-|às|as|a)\s*(\d{1,2})(?:[h:](\d{2})?)?\s*h?\s*$/i.exec(t||'');if(!m)return null;
+  const i=+m[1]*60+ +(m[2]||0);let f=+m[3]*60+ +(m[4]||0);if(f<=i)f+=1440;return[i,f]};
+const agora=()=>{const q=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Fortaleza',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return{dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(q.weekday),min:+q.hour*60+ +q.minute}};
+const pilula=document.createElement('span');pilula.className='status';
+{const e=$('.hero .estrelas'),linha=document.createElement('div');linha.className='topo-hero';e.before(linha);linha.append(e,pilula)}
+const mostraHoras=()=>{const{dia,min}=agora(),hoje=faixa(horas[dia]),ontem=faixa(horas[(dia+6)%7]),aberto=(hoje&&min>=hoje[0]&&min<hoje[1])||(ontem&&min+1440<ontem[1]);
+  const sabe=horas.some(faixa),txt=(aberto?FALA[0]:FALA[1]+' agora')+(exemplo?' · exemplo':'');
+  for(const el of[pilula,$('#status-grande')]){el.hidden=!sabe;el.textContent=txt;el.classList.toggle('fechado',!aberto)}
+  $('#nota-horas').hidden=!exemplo;
+  $('#semana').replaceChildren(...[1,2,3,4,5,6,0].map(i=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+    a.textContent=DIAS[i]+(i===dia?' (hoje)':'');b.textContent=horas[i]||'a combinar';b.dataset.ed='h'+i;if(i===dia)li.className='hoje';li.append(a,b);return li}))};
+mostraHoras();setInterval(mostraHoras,30000);
 // Ímã: o botão é puxado pelo mouse ou pelo dedo que passa perto.
 if(!calmo){
   const imas=$$('.btn,.zap,.sabores button,.turno button,.escolha button');imas.forEach(b=>b.classList.add('ima'));
@@ -222,12 +269,13 @@ if(parent!==window){
   const frase=$$('.hero p').find(p=>p.textContent.includes('Bairro')),orig=frase.textContent,dds=$$('#onde dd');let bairro='Bairro',hora='';
   const refaz=()=>{let t=orig.replace('Bairro',bairro);if(hora)t=t.replace('Horário a combinar',hora);frase.textContent=t};
   campo('bairro','Empresa','Bairro','Bairro',[frase],v=>{bairro=v;refaz()});
-  campo('horario','Empresa','Horário','',[dds[1]],v=>{hora=v;dds[1].textContent=v||'A combinar, até a empresa confirmar';refaz()});
   texto('endereco','Empresa','Endereço',dds[0]);
   const marca=$('#marca');campos.push({id:'logo',grupo:'Empresa',rotulo:'Logo (imagem)',padrao:'',tipo:'imagem'});marca.dataset.ed='logo';
   aplica.push(d=>{if((d.logo||'').startsWith('data:image/')){const i=document.createElement('img');i.src=d.logo;i.alt='Logo';marca.replaceChildren(i)}else marca.textContent='logo'});
   texto('aval','Avaliação ou observação','Só texto real, com o nome de quem disse',$('.hero .aval'));
   const ig=$('.hero .ig');campo('ig','Empresa','Instagram (sem @)','conta',[ig],v=>ig.textContent='IG: @'+v.replace(/^@/,''));
+  [1,2,3,4,5,6,0].forEach(i=>campos.push({id:'h'+i,grupo:'Horários (ex.: 09h-19h ou fechado)',rotulo:DIAS[i],padrao:EXEMPLO[i]}));
+  aplica.push(d=>{const v=EXEMPLO.map((_,i)=>(d['h'+i]||'').trim());exemplo=!v.some(Boolean);horas=exemplo?EXEMPLO.slice():v;mostraHoras()});
   $$('.serv article,.menu article,.atende article,.vitrine article').forEach((a,i)=>{const g=(a.closest('.vitrine')?'Peça ':'Serviço ')+(i+1),menu=a.closest('.menu');
     texto('s'+i+'n',g,'Nome',$('h3',a),v=>{if(menu){bs[i].textContent=P[i][0]=v;if(i===at){letras(v);cabe(gi)}}const peca=$$('.pecas button')[i];if(peca){peca.setAttribute('aria-label',v);if(peca.getAttribute('aria-pressed')==='true')$('#peca').textContent=v}});
     texto('s'+i+'d',g,'Descrição',$('p',a),v=>{if(menu){P[i][1]=v;if(i===at)$('#frase').textContent=v}});

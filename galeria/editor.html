@@ -89,8 +89,10 @@ $("editar").onclick = () => {
 function montarPrompt() {
   let t = (window.PROMPTS || {})[modelo] || "";
   const v = (id) => (dados[id] || "").trim();
-  for (const [rotulo, id] of [["Nome","nome"],["Bairro","bairro"],["Endereço","endereco"],["Horário","horario"],["Instagram","ig"]])
+  for (const [rotulo, id] of [["Nome","nome"],["Bairro","bairro"],["Endereço","endereco"],["Instagram","ig"]])
     if (v(id)) t = t.replace("\n" + rotulo + ":\n", () => "\n" + rotulo + ": " + v(id) + "\n");
+  const semana = campos.filter(c => /^h\d$/.test(c.id) && v(c.id)).map(c => c.rotulo + " " + v(c.id));
+  if (semana.length) t = t.replace("\nHorários de segunda a domingo:\n", () => "\nHorários de segunda a domingo: " + semana.join("; ") + "\n");
   const itens = [];
   for (const c of campos) {
     const n = /^([sv]\d+)n$/.exec(c.id);

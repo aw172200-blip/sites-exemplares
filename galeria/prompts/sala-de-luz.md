@@ -7,7 +7,7 @@ Mantenha a cena do modelo: a luz da sala muda com o turno; botão com claridade 
 Nome:
 Bairro:
 Endereço:
-Horário:
+Horários de segunda a domingo:
 Instagram:
 Link do Google Maps:
 Cores da marca:
@@ -26,7 +26,7 @@ Diferenciais que a empresa confirma:
 [ ] Fotos do modelo: Recepção, sala de atendimento e equipe autorizada
 
 ## Regras
-- Não inventar dado. O que faltar fica "a combinar".
+- Não inventar dado. O que faltar fica "a combinar". Sem horário confirmado, tirar o aviso de aberto e a tabela de exemplo.
 - Avaliação só com texto e nome reais. Sem ela, tirar a linha abaixo das estrelas.
 - Botões, categorias e endereço com ícone, e fundo em movimento.
 - Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".

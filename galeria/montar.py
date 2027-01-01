@@ -48,7 +48,7 @@ Mantenha a cena do modelo: {cena}. Botões magnéticos no mouse e no toque.
 Nome:
 Bairro:
 Endereço:
-Horário:
+Horários de segunda a domingo:
 Instagram:
 Link do Google Maps:
 Cores da marca:
@@ -67,7 +67,7 @@ Diferenciais que a empresa confirma:
 [ ] Fotos do modelo: {fotos}
 
 ## Regras
-- Não inventar dado. O que faltar fica "a combinar".
+- Não inventar dado. O que faltar fica "a combinar". Sem horário confirmado, tirar o aviso de aberto e a tabela de exemplo.
 - Avaliação só com texto e nome reais. Sem ela, tirar a linha abaixo das estrelas.\n- Botões, categorias e endereço com ícone, e fundo em movimento.
 - Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
 - Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.

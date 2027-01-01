@@ -13,6 +13,17 @@
    ]
   },
   {
+   "agente": "Claude (diretor)",
+   "servico": "Sites",
+   "tarefa": "Fundo próprio de cada ramo (com as ideias do Gemini), nome e logo em destaque, horários e aviso de aberto ou fechado.",
+   "status": "entregou",
+   "imagens": [
+    "provas/2027-01-01/fundos.png",
+    "provas/2027-01-01/horarios.png"
+   ],
+   "proximo": "O Everton conferir no notebook e no celular."
+  },
+  {
    "agente": "Gemini",
    "servico": "Vídeos",
    "tarefa": "Desenhar em código a capa de um vídeo de barbearia.",
@@ -71,6 +82,14 @@
    "status": "não entregou",
    "proximo": "O Everton mandar o link do serviço para conectar.",
    "texto": "Ainda não está conectado."
+  },
+  {
+   "agente": "Gemini",
+   "servico": "Sites",
+   "tarefa": "Sugerir o fundo em movimento de cada ramo.",
+   "status": "entregou",
+   "texto": "Barbearia: silhuetas sutis de tesouras e navalhas flutuando lentamente em paralaxe com tom retrô.\nRestaurante: partículas suaves de vapor quente e fumaça subindo discretamente pelos cantos da tela.\nClínica: ondas minimalistas e translúcidas em movimento fluido e calmo para transmitir bem-estar.\nLoja de roupa: formas geométricas abstratas em tons pastéis deslizando suavemente ao fundo.",
+   "proximo": "O diretor aplica o que servir."
   }
  ]
 }
