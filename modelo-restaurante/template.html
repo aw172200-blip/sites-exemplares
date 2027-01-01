@@ -113,6 +113,11 @@ section.bloco { position: relative; padding: 72px 20px; }
 .sec-titulo { font-family: 'Anton', sans-serif; font-size: clamp(52px, 12vw, 96px); line-height: .92; margin: 6px 0 24px; }
 .wrap { max-width: 1100px; margin: 0 auto; }
 
+/* cardápio: título maior e uma linha que separa a seção */
+.cardapio-cabeca { margin-bottom: 30px; }
+.cardapio-cabeca .kicker { font-family: 'Anton', sans-serif; font-size: 26px; letter-spacing: .12em; color: #ddd6fe; }
+.cardapio-cabeca .sec-titulo { margin: 4px 0 18px; }
+.cardapio-cabeca::after { content: ""; display: block; height: 3px; width: 100%; border-radius: 3px; background: linear-gradient(90deg, #8b5cf6, #c4b5fd 40%, rgba(139,92,246,0)); box-shadow: 0 0 14px rgba(139,92,246,.6); }
 /* cardápio */
 .cardapio { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .cat { background: var(--superficie); border-radius: 28px; padding: 20px; transition: box-shadow .35s, transform .35s cubic-bezier(.22,1,.36,1); }
@@ -280,8 +285,10 @@ dialog.mapa-card { width: min(94vw, 520px); max-width: min(94vw, 520px); padding
 
 <section class="bloco" id="cardapio">
   <div class="wrap">
-    <p class="kicker">Cardápio</p>
-    <h2 class="sec-titulo wipe">O que sai da chapa</h2>
+    <div class="cardapio-cabeca">
+      <p class="kicker">Cardápio</p>
+      <h2 class="sec-titulo wipe">O que sai da chapa</h2>
+    </div>
     <div class="cardapio">{{CARDAPIO}}</div>
   </div>
 </section>
