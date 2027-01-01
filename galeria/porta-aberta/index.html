@@ -92,6 +92,9 @@ footer p{margin-top:18px;color:var(--texto2)}footer .acoes{justify-content:cente
 dialog{margin:auto;width:min(440px,100% - 32px);padding:30px;border:0;border-radius:30px;background:var(--superficie);color:var(--texto);box-shadow:0 40px 90px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(0,0,0,.62)}
 dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;transform:translateY(14px) scale(.97)}}dialog p{margin:12px 0 22px;color:var(--texto2)}dialog h3{font-size:26px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+/* ímã e edição */
+.ima.ima{transition:translate .22s var(--entra),scale .16s var(--entra),transform .16s var(--entra),filter .2s ease,background-color .2s ease,color .2s ease}
+.marcar [data-ed]{outline:2px dashed var(--estrela);outline-offset:3px;border-radius:10px;cursor:text}.marcar .marca-dagua{display:none}
 :root{--fundo:#1a100a;--superficie:#2f1d12;--acento:#e6b25f;--f-titulo:"Big Shoulders Display",sans-serif;--f-texto:Barlow,sans-serif;--peso:800;--letreiro:clamp(3rem,12.6vw,11.5rem)}
 .hero{position:relative;height:calc(100svh - 36px);min-height:640px;overflow:hidden;perspective:1400px;display:flex;align-items:flex-end}
 .cena{position:absolute;inset:0}.cena video{width:100%;height:100%;object-fit:cover;object-position:50% 90%;transform:scale(calc(1.02 + var(--p,0)*.3));transform-origin:55% 70%}
@@ -109,6 +112,11 @@ dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;tran
 @media(hover:hover){.serv article:hover img{transform:scale(1.07)}}
 .escolha{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;padding:22px 26px;border-radius:28px;background:var(--superficie)}.escolha b{font-size:20px;margin-right:auto}.escolha button{min-height:48px;padding:10px 20px;border-radius:18px;background:var(--fundo);font-weight:700;transition:background-color .2s ease}.escolha button[aria-pressed=true]{background:var(--acento);color:var(--fundo)}.escolha p{flex-basis:100%;color:var(--texto2)}
 @media(max-width:820px){.poste{display:none}.cena{bottom:31%}.hero::after{background:linear-gradient(transparent 34%,rgba(26,16,10,.86) 62%,var(--fundo) 70%)}.serv{grid-template-columns:1fr 1fr;gap:12px}.serv article{min-height:300px}.serv article:first-child{grid-column:span 2;min-height:400px}.serv div{padding:80px 16px 18px}.serv h3{font-size:31px}.serv p{font-size:15px;line-height:1.35}}
+/* botão de navalha: letra alta e um brilho de lâmina que corta o botão */
+.btn{position:relative;overflow:hidden;font-family:var(--f-titulo);font-size:20px;letter-spacing:.05em;text-transform:uppercase}.nav .btn{font-size:17px}.btn.ig{text-transform:none}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-170%) skewX(-24deg);pointer-events:none}
+.btn.puxado::after{transform:translateX(400%) skewX(-24deg);transition:transform .6s var(--entra)}.btn.puxado{scale:1.05}
+.hero .btn-cta::after{animation:lamina 4.5s var(--move) 2.4s infinite}@keyframes lamina{0%{transform:translateX(-170%) skewX(-24deg)}22%,100%{transform:translateX(400%) skewX(-24deg)}}
 </style>
 </head>
 <body>
@@ -155,6 +163,53 @@ if(!calmo)mapa.onpointermove=e=>{const r=mapa.getBoundingClientRect();mapa.style
 const hero=$('.hero');window.aoRolar=y=>{if(!calmo)hero.style.setProperty('--p',Math.min(1,y/innerHeight).toFixed(3))};
 const fala={Adulto:'Corte pensado para a sua rotina. Você combina os detalhes na cadeira.','Criança':'Diga a idade na mensagem para a barbearia reservar o tempo certo.','Cabelo e barba':'Os dois serviços no mesmo horário, sem precisar voltar.'};
 $$('.escolha button').forEach(b=>b.onclick=()=>{$$('.escolha button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#fala').textContent=fala[b.textContent]});
+// Ímã: o botão é puxado pelo mouse ou pelo dedo que passa perto.
+if(!calmo){
+  const imas=$$('.btn,.zap,.sabores button,.turno button,.escolha button');imas.forEach(b=>b.classList.add('ima'));
+  let px=0,py=0,marcado=false;
+  const solta=b=>{b.style.translate='';b.classList.remove('puxado')},lim=v=>Math.max(-9,Math.min(9,v));
+  const puxa=()=>{marcado=false;let alvo=null,menor=64,cx=0,cy=0,caixa;
+    for(const b of imas){const r=b.getBoundingClientRect(),[tx,ty]=(b.style.translate||'0 0').split(' ').map(n=>parseFloat(n)||0);if(!r.width)continue;
+      const dx=px-(r.left-tx+r.width/2),dy=py-(r.top-ty+r.height/2),d=Math.hypot(Math.max(Math.abs(dx)-r.width/2,0),Math.max(Math.abs(dy)-r.height/2,0));
+      if(d<menor){menor=d;alvo=b;cx=dx;cy=dy;caixa=r}}
+    imas.forEach(b=>{if(b!==alvo&&b.classList.contains('puxado'))solta(b)});if(!alvo)return;
+    const k=1-menor/64;alvo.style.translate=`${lim(cx*.12*k)}px ${lim(cy*.3*k)}px`;alvo.style.setProperty('--x',(px-caixa.left)+'px');alvo.style.setProperty('--y',(py-caixa.top)+'px');alvo.classList.add('puxado')};
+  const segue=(x,y)=>{px=x;py=y;if(!marcado){marcado=true;requestAnimationFrame(puxa)}},larga=()=>setTimeout(()=>imas.forEach(solta),180);
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')segue(e.clientX,e.clientY)},{passive:true});
+  document.documentElement.addEventListener('mouseleave',larga);
+  for(const t of['touchstart','touchmove'])addEventListener(t,e=>segue(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  addEventListener('touchend',larga,{passive:true});addEventListener('touchcancel',larga,{passive:true});
+}
+// Edição: dentro da tela de edição, o modelo informa os campos e aplica o que for digitado.
+if(parent!==window){
+  const campos=[],aplica=[];
+  const campo=(id,grupo,rotulo,padrao,alvos,poe)=>{campos.push({id,grupo,rotulo,padrao});alvos.forEach(a=>a&&(a.dataset.ed=id));aplica.push(d=>poe((d[id]||'').trim()||padrao))};
+  const texto=(id,grupo,rotulo,el,extra)=>el&&campo(id,grupo,rotulo,el.textContent,[el],v=>{el.textContent=v;extra&&extra(v)});
+  const cabe=el=>{el.style.fontSize='';let n=parseFloat(getComputedStyle(el).fontSize);const passa=()=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('.linha>span')].some(x=>x.scrollWidth>x.clientWidth+1);while(passa()&&n>22)el.style.fontSize=(n*=.93)+'px'};
+  if($('#gigante'))window.cabeGigante=()=>cabe($('#gigante'));
+  const logo=$('.nav .logo'),h1=$('.hero h1'),letr=$('#letreiro'),linhas=$$('.linha>span',h1);
+  campo('nome','Empresa','Nome da empresa',logo.textContent,[logo,h1],v=>{logo.textContent=v;
+    const p=v.split(/\s+/),fim=p.length>1?p.pop():'';
+    if(linhas.length){linhas[0].textContent=p.join(' ');linhas[1].textContent=fim;linhas[1].parentElement.hidden=!fim}else h1.textContent=v;
+    letr.setAttribute('aria-label',v);letr.replaceChildren(...[...v].map((c,i)=>{const x=document.createElement('span');x.textContent=c;x.style.setProperty('--i',i);x.setAttribute('aria-hidden','true');return x}));letr.classList.add('viu');cabe(h1);cabe(letr)});
+  const frase=$$('.hero p').find(p=>p.textContent.includes('Bairro')),orig=frase.textContent,dds=$$('#onde dd');let bairro='Bairro',hora='';
+  const refaz=()=>{let t=orig.replace('Bairro',bairro);if(hora)t=t.replace('Horário a combinar',hora);frase.textContent=t};
+  campo('bairro','Empresa','Bairro','Bairro',[frase],v=>{bairro=v;refaz()});
+  campo('horario','Empresa','Horário','',[dds[1]],v=>{hora=v;dds[1].textContent=v||'A combinar, até a empresa confirmar';refaz()});
+  texto('endereco','Empresa','Endereço',dds[0]);
+  const ig=$('.hero .ig');campo('ig','Empresa','Instagram (sem @)','conta',[ig],v=>ig.textContent='IG: @'+v.replace(/^@/,''));
+  $$('.serv article,.menu article,.atende article,.vitrine article').forEach((a,i)=>{const g=(a.closest('.vitrine')?'Peça ':'Serviço ')+(i+1),menu=a.closest('.menu');
+    texto('s'+i+'n',g,'Nome',$('h3',a),v=>{if(menu){bs[i].textContent=P[i][0]=v;if(i===at){letras(v);cabe(gi)}}const peca=$$('.pecas button')[i];if(peca){peca.setAttribute('aria-label',v);if(peca.getAttribute('aria-pressed')==='true')$('#peca').textContent=v}});
+    texto('s'+i+'d',g,'Descrição',$('p',a),v=>{if(menu){P[i][1]=v;if(i===at)$('#frase').textContent=v}});
+    texto('s'+i+'v',g,'Preço',$('.val,span',a))});
+  $$('.valores li').forEach((li,i)=>{texto('v'+i+'n','Tabela de valores','Item '+(i+1),$('b',li));texto('v'+i+'v','Tabela de valores','Preço do item '+(i+1),$('span',li))});
+  const volta=$('footer a[href="../"]');if(volta)volta.remove();
+  addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const m=e.data;
+    if(m.tipo==='dados')aplica.forEach(f=>f(m.dados||{}));
+    if(m.tipo==='marcar')document.documentElement.classList.toggle('marcar',!!m.ligado)});
+  addEventListener('click',e=>{const el=document.documentElement.classList.contains('marcar')&&e.target.closest('[data-ed]');if(el){e.preventDefault();e.stopPropagation();parent.postMessage({tipo:'clicou',id:el.dataset.ed},'*')}},true);
+  parent.postMessage({tipo:'campos',campos},'*');
+}
 </script>
 </body>
 </html>

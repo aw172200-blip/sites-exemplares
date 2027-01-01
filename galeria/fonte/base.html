@@ -92,6 +92,9 @@ footer p{margin-top:18px;color:var(--texto2)}footer .acoes{justify-content:cente
 dialog{margin:auto;width:min(440px,100% - 32px);padding:30px;border:0;border-radius:30px;background:var(--superficie);color:var(--texto);box-shadow:0 40px 90px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(0,0,0,.62)}
 dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;transform:translateY(14px) scale(.97)}}dialog p{margin:12px 0 22px;color:var(--texto2)}dialog h3{font-size:26px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+/* ímã e edição */
+.ima.ima{transition:translate .22s var(--entra),scale .16s var(--entra),transform .16s var(--entra),filter .2s ease,background-color .2s ease,color .2s ease}
+.marcar [data-ed]{outline:2px dashed var(--estrela);outline-offset:3px;border-radius:10px;cursor:text}.marcar .marca-dagua{display:none}
 {{CSS}}
 </style>
 </head>
@@ -135,6 +138,53 @@ const hora=()=>$('#hora').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:
 const mapa=$('#mapa'),zoom=$('#zoom');zoom.onclick=()=>{const p=mapa.classList.toggle('perto');zoom.setAttribute('aria-pressed',p);zoom.textContent=p?'Afastar':'Aproximar'};
 if(!calmo)mapa.onpointermove=e=>{const r=mapa.getBoundingClientRect();mapa.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);mapa.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)};
 {{JS}}
+// Ímã: o botão é puxado pelo mouse ou pelo dedo que passa perto.
+if(!calmo){
+  const imas=$$('.btn,.zap,.sabores button,.turno button,.escolha button');imas.forEach(b=>b.classList.add('ima'));
+  let px=0,py=0,marcado=false;
+  const solta=b=>{b.style.translate='';b.classList.remove('puxado')},lim=v=>Math.max(-9,Math.min(9,v));
+  const puxa=()=>{marcado=false;let alvo=null,menor=64,cx=0,cy=0,caixa;
+    for(const b of imas){const r=b.getBoundingClientRect(),[tx,ty]=(b.style.translate||'0 0').split(' ').map(n=>parseFloat(n)||0);if(!r.width)continue;
+      const dx=px-(r.left-tx+r.width/2),dy=py-(r.top-ty+r.height/2),d=Math.hypot(Math.max(Math.abs(dx)-r.width/2,0),Math.max(Math.abs(dy)-r.height/2,0));
+      if(d<menor){menor=d;alvo=b;cx=dx;cy=dy;caixa=r}}
+    imas.forEach(b=>{if(b!==alvo&&b.classList.contains('puxado'))solta(b)});if(!alvo)return;
+    const k=1-menor/64;alvo.style.translate=`${lim(cx*.12*k)}px ${lim(cy*.3*k)}px`;alvo.style.setProperty('--x',(px-caixa.left)+'px');alvo.style.setProperty('--y',(py-caixa.top)+'px');alvo.classList.add('puxado')};
+  const segue=(x,y)=>{px=x;py=y;if(!marcado){marcado=true;requestAnimationFrame(puxa)}},larga=()=>setTimeout(()=>imas.forEach(solta),180);
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')segue(e.clientX,e.clientY)},{passive:true});
+  document.documentElement.addEventListener('mouseleave',larga);
+  for(const t of['touchstart','touchmove'])addEventListener(t,e=>segue(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  addEventListener('touchend',larga,{passive:true});addEventListener('touchcancel',larga,{passive:true});
+}
+// Edição: dentro da tela de edição, o modelo informa os campos e aplica o que for digitado.
+if(parent!==window){
+  const campos=[],aplica=[];
+  const campo=(id,grupo,rotulo,padrao,alvos,poe)=>{campos.push({id,grupo,rotulo,padrao});alvos.forEach(a=>a&&(a.dataset.ed=id));aplica.push(d=>poe((d[id]||'').trim()||padrao))};
+  const texto=(id,grupo,rotulo,el,extra)=>el&&campo(id,grupo,rotulo,el.textContent,[el],v=>{el.textContent=v;extra&&extra(v)});
+  const cabe=el=>{el.style.fontSize='';let n=parseFloat(getComputedStyle(el).fontSize);const passa=()=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('.linha>span')].some(x=>x.scrollWidth>x.clientWidth+1);while(passa()&&n>22)el.style.fontSize=(n*=.93)+'px'};
+  if($('#gigante'))window.cabeGigante=()=>cabe($('#gigante'));
+  const logo=$('.nav .logo'),h1=$('.hero h1'),letr=$('#letreiro'),linhas=$$('.linha>span',h1);
+  campo('nome','Empresa','Nome da empresa',logo.textContent,[logo,h1],v=>{logo.textContent=v;
+    const p=v.split(/\s+/),fim=p.length>1?p.pop():'';
+    if(linhas.length){linhas[0].textContent=p.join(' ');linhas[1].textContent=fim;linhas[1].parentElement.hidden=!fim}else h1.textContent=v;
+    letr.setAttribute('aria-label',v);letr.replaceChildren(...[...v].map((c,i)=>{const x=document.createElement('span');x.textContent=c;x.style.setProperty('--i',i);x.setAttribute('aria-hidden','true');return x}));letr.classList.add('viu');cabe(h1);cabe(letr)});
+  const frase=$$('.hero p').find(p=>p.textContent.includes('Bairro')),orig=frase.textContent,dds=$$('#onde dd');let bairro='Bairro',hora='';
+  const refaz=()=>{let t=orig.replace('Bairro',bairro);if(hora)t=t.replace('Horário a combinar',hora);frase.textContent=t};
+  campo('bairro','Empresa','Bairro','Bairro',[frase],v=>{bairro=v;refaz()});
+  campo('horario','Empresa','Horário','',[dds[1]],v=>{hora=v;dds[1].textContent=v||'A combinar, até a empresa confirmar';refaz()});
+  texto('endereco','Empresa','Endereço',dds[0]);
+  const ig=$('.hero .ig');campo('ig','Empresa','Instagram (sem @)','conta',[ig],v=>ig.textContent='IG: @'+v.replace(/^@/,''));
+  $$('.serv article,.menu article,.atende article,.vitrine article').forEach((a,i)=>{const g=(a.closest('.vitrine')?'Peça ':'Serviço ')+(i+1),menu=a.closest('.menu');
+    texto('s'+i+'n',g,'Nome',$('h3',a),v=>{if(menu){bs[i].textContent=P[i][0]=v;if(i===at){letras(v);cabe(gi)}}const peca=$$('.pecas button')[i];if(peca){peca.setAttribute('aria-label',v);if(peca.getAttribute('aria-pressed')==='true')$('#peca').textContent=v}});
+    texto('s'+i+'d',g,'Descrição',$('p',a),v=>{if(menu){P[i][1]=v;if(i===at)$('#frase').textContent=v}});
+    texto('s'+i+'v',g,'Preço',$('.val,span',a))});
+  $$('.valores li').forEach((li,i)=>{texto('v'+i+'n','Tabela de valores','Item '+(i+1),$('b',li));texto('v'+i+'v','Tabela de valores','Preço do item '+(i+1),$('span',li))});
+  const volta=$('footer a[href="../"]');if(volta)volta.remove();
+  addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const m=e.data;
+    if(m.tipo==='dados')aplica.forEach(f=>f(m.dados||{}));
+    if(m.tipo==='marcar')document.documentElement.classList.toggle('marcar',!!m.ligado)});
+  addEventListener('click',e=>{const el=document.documentElement.classList.contains('marcar')&&e.target.closest('[data-ed]');if(el){e.preventDefault();e.stopPropagation();parent.postMessage({tipo:'clicou',id:el.dataset.ed},'*')}},true);
+  parent.postMessage({tipo:'campos',campos},'*');
+}
 </script>
 </body>
 </html>

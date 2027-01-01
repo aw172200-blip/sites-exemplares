@@ -92,6 +92,9 @@ footer p{margin-top:18px;color:var(--texto2)}footer .acoes{justify-content:cente
 dialog{margin:auto;width:min(440px,100% - 32px);padding:30px;border:0;border-radius:30px;background:var(--superficie);color:var(--texto);box-shadow:0 40px 90px rgba(0,0,0,.5)}dialog::backdrop{background:rgba(0,0,0,.62)}
 dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;transform:translateY(14px) scale(.97)}}dialog p{margin:12px 0 22px;color:var(--texto2)}dialog h3{font-size:26px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+/* ímã e edição */
+.ima.ima{transition:translate .22s var(--entra),scale .16s var(--entra),transform .16s var(--entra),filter .2s ease,background-color .2s ease,color .2s ease}
+.marcar [data-ed]{outline:2px dashed var(--estrela);outline-offset:3px;border-radius:10px;cursor:text}.marcar .marca-dagua{display:none}
 @property --fundo{syntax:"<color>";inherits:true;initial-value:#8c1f14}@property --superficie{syntax:"<color>";inherits:true;initial-value:#651209}
 :root{--fundo:#8c1f14;--superficie:#651209;--acento:#ffc857;--f-titulo:"Bowlby One",sans-serif;--f-texto:Figtree,sans-serif;--peso:400;--letreiro:clamp(1.45rem,6.3vw,5.3rem);transition:--fundo .6s ease,--superficie .6s ease}
 h2{letter-spacing:-.01em;line-height:1.02;font-size:clamp(1.9rem,4.6vw,3.5rem)}
@@ -108,6 +111,10 @@ h2{letter-spacing:-.01em;line-height:1.02;font-size:clamp(1.9rem,4.6vw,3.5rem)}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:120px}.menu article{padding:0 24px 26px;border-radius:28px;background:var(--superficie);text-align:center}.menu img{width:min(260px,84%);height:auto;margin:-84px auto 18px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.36));transition:transform .6s var(--entra)}.menu h3{font-size:25px}.menu p{color:var(--texto2);margin:8px 0 14px}.val{font-weight:800;color:var(--acento);font-size:19px}
 @media(hover:hover){.menu article:hover img{transform:rotate(24deg) scale(1.04)}}
 @media(max-width:820px){.hero{padding-top:84px;min-height:max(calc(100svh - 36px),770px)}.gigante{top:96px;font-size:24vw}.mesa{width:min(80vw,42vh);top:37%}.fumo{width:70vw;height:38vh;top:38%}.hero .wrap{flex-direction:column;align-items:stretch;gap:14px}.quem,.lado{max-width:none}.lado{justify-items:start;text-align:left;gap:12px}.lado .acoes{justify-content:flex-start}.sabores{order:-1}#frase{display:none}.menu{grid-template-columns:1fr;gap:100px}}
+/* botão de molho: pílula que se enche a partir de onde o dedo está */
+.btn{position:relative;overflow:hidden;isolation:isolate;border-radius:999px}
+.btn::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--acento);transform:scale(.2);opacity:0;transition:transform .55s var(--entra),opacity .25s ease;pointer-events:none}
+.btn-cta::before{background:#5ff09a}.btn.puxado::before{transform:scale(16);opacity:1}.btn.vidro.puxado{color:#2a0c06}.btn.puxado{scale:1.05}
 </style>
 </head>
 <body>
@@ -154,8 +161,55 @@ if(!calmo)mapa.onpointermove=e=>{const r=mapa.getBoundingClientRect();mapa.style
 const P=[['Pizza','Massa aberta na hora','#8c1f14','#651209','#ffc857'],['Açaí','Montado do seu jeito','#4b1a5a','#33103f','#ffb3c7'],['Camarão','Caldo que chega fumegando','#0f5148','#0a3a34','#ffb454']];
 let at=0;const pr=$$('.mesa>div'),bs=$$('.sabores button'),gi=$('#gigante'),raiz=document.documentElement.style;
 const letras=t=>{gi.innerHTML=[...t].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('');gi.classList.remove('troca');void gi.offsetWidth;gi.classList.add('troca');gi.style.top=t==='Açaí'?(innerWidth>820?'clamp(128px,19vh,180px)':'124px'):'';gi.style.fontSize=t.length>6?(innerWidth>820?'clamp(4rem,16vw,15rem)':'17.5vw'):''};
-const troca=n=>{if(n===at)return;pr[at].className='saiu';pr.forEach((p,i)=>{if(i!==at&&i!==n)p.className=''});pr[n].className='ativo';bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));at=n;$('.hero').classList.toggle('frio',n===1);const[a,f,c1,c2,c3]=P[n];letras(a);$('#frase').textContent=f;raiz.setProperty('--fundo',c1);raiz.setProperty('--superficie',c2);raiz.setProperty('--acento',c3)};
+const troca=n=>{if(n===at)return;pr[at].className='saiu';pr.forEach((p,i)=>{if(i!==at&&i!==n)p.className=''});pr[n].className='ativo';bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));at=n;$('.hero').classList.toggle('frio',n===1);const[a,f,c1,c2,c3]=P[n];letras(a);window.cabeGigante&&cabeGigante();$('#frase').textContent=f;raiz.setProperty('--fundo',c1);raiz.setProperty('--superficie',c2);raiz.setProperty('--acento',c3)};
 bs.forEach((b,i)=>b.onclick=()=>troca(i));window.aoRolar=y=>{if(!calmo)$('.mesa').style.setProperty('--giro',(y*.09).toFixed(1)+'deg')};
+// Ímã: o botão é puxado pelo mouse ou pelo dedo que passa perto.
+if(!calmo){
+  const imas=$$('.btn,.zap,.sabores button,.turno button,.escolha button');imas.forEach(b=>b.classList.add('ima'));
+  let px=0,py=0,marcado=false;
+  const solta=b=>{b.style.translate='';b.classList.remove('puxado')},lim=v=>Math.max(-9,Math.min(9,v));
+  const puxa=()=>{marcado=false;let alvo=null,menor=64,cx=0,cy=0,caixa;
+    for(const b of imas){const r=b.getBoundingClientRect(),[tx,ty]=(b.style.translate||'0 0').split(' ').map(n=>parseFloat(n)||0);if(!r.width)continue;
+      const dx=px-(r.left-tx+r.width/2),dy=py-(r.top-ty+r.height/2),d=Math.hypot(Math.max(Math.abs(dx)-r.width/2,0),Math.max(Math.abs(dy)-r.height/2,0));
+      if(d<menor){menor=d;alvo=b;cx=dx;cy=dy;caixa=r}}
+    imas.forEach(b=>{if(b!==alvo&&b.classList.contains('puxado'))solta(b)});if(!alvo)return;
+    const k=1-menor/64;alvo.style.translate=`${lim(cx*.12*k)}px ${lim(cy*.3*k)}px`;alvo.style.setProperty('--x',(px-caixa.left)+'px');alvo.style.setProperty('--y',(py-caixa.top)+'px');alvo.classList.add('puxado')};
+  const segue=(x,y)=>{px=x;py=y;if(!marcado){marcado=true;requestAnimationFrame(puxa)}},larga=()=>setTimeout(()=>imas.forEach(solta),180);
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')segue(e.clientX,e.clientY)},{passive:true});
+  document.documentElement.addEventListener('mouseleave',larga);
+  for(const t of['touchstart','touchmove'])addEventListener(t,e=>segue(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  addEventListener('touchend',larga,{passive:true});addEventListener('touchcancel',larga,{passive:true});
+}
+// Edição: dentro da tela de edição, o modelo informa os campos e aplica o que for digitado.
+if(parent!==window){
+  const campos=[],aplica=[];
+  const campo=(id,grupo,rotulo,padrao,alvos,poe)=>{campos.push({id,grupo,rotulo,padrao});alvos.forEach(a=>a&&(a.dataset.ed=id));aplica.push(d=>poe((d[id]||'').trim()||padrao))};
+  const texto=(id,grupo,rotulo,el,extra)=>el&&campo(id,grupo,rotulo,el.textContent,[el],v=>{el.textContent=v;extra&&extra(v)});
+  const cabe=el=>{el.style.fontSize='';let n=parseFloat(getComputedStyle(el).fontSize);const passa=()=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('.linha>span')].some(x=>x.scrollWidth>x.clientWidth+1);while(passa()&&n>22)el.style.fontSize=(n*=.93)+'px'};
+  if($('#gigante'))window.cabeGigante=()=>cabe($('#gigante'));
+  const logo=$('.nav .logo'),h1=$('.hero h1'),letr=$('#letreiro'),linhas=$$('.linha>span',h1);
+  campo('nome','Empresa','Nome da empresa',logo.textContent,[logo,h1],v=>{logo.textContent=v;
+    const p=v.split(/\s+/),fim=p.length>1?p.pop():'';
+    if(linhas.length){linhas[0].textContent=p.join(' ');linhas[1].textContent=fim;linhas[1].parentElement.hidden=!fim}else h1.textContent=v;
+    letr.setAttribute('aria-label',v);letr.replaceChildren(...[...v].map((c,i)=>{const x=document.createElement('span');x.textContent=c;x.style.setProperty('--i',i);x.setAttribute('aria-hidden','true');return x}));letr.classList.add('viu');cabe(h1);cabe(letr)});
+  const frase=$$('.hero p').find(p=>p.textContent.includes('Bairro')),orig=frase.textContent,dds=$$('#onde dd');let bairro='Bairro',hora='';
+  const refaz=()=>{let t=orig.replace('Bairro',bairro);if(hora)t=t.replace('Horário a combinar',hora);frase.textContent=t};
+  campo('bairro','Empresa','Bairro','Bairro',[frase],v=>{bairro=v;refaz()});
+  campo('horario','Empresa','Horário','',[dds[1]],v=>{hora=v;dds[1].textContent=v||'A combinar, até a empresa confirmar';refaz()});
+  texto('endereco','Empresa','Endereço',dds[0]);
+  const ig=$('.hero .ig');campo('ig','Empresa','Instagram (sem @)','conta',[ig],v=>ig.textContent='IG: @'+v.replace(/^@/,''));
+  $$('.serv article,.menu article,.atende article,.vitrine article').forEach((a,i)=>{const g=(a.closest('.vitrine')?'Peça ':'Serviço ')+(i+1),menu=a.closest('.menu');
+    texto('s'+i+'n',g,'Nome',$('h3',a),v=>{if(menu){bs[i].textContent=P[i][0]=v;if(i===at){letras(v);cabe(gi)}}const peca=$$('.pecas button')[i];if(peca){peca.setAttribute('aria-label',v);if(peca.getAttribute('aria-pressed')==='true')$('#peca').textContent=v}});
+    texto('s'+i+'d',g,'Descrição',$('p',a),v=>{if(menu){P[i][1]=v;if(i===at)$('#frase').textContent=v}});
+    texto('s'+i+'v',g,'Preço',$('.val,span',a))});
+  $$('.valores li').forEach((li,i)=>{texto('v'+i+'n','Tabela de valores','Item '+(i+1),$('b',li));texto('v'+i+'v','Tabela de valores','Preço do item '+(i+1),$('span',li))});
+  const volta=$('footer a[href="../"]');if(volta)volta.remove();
+  addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const m=e.data;
+    if(m.tipo==='dados')aplica.forEach(f=>f(m.dados||{}));
+    if(m.tipo==='marcar')document.documentElement.classList.toggle('marcar',!!m.ligado)});
+  addEventListener('click',e=>{const el=document.documentElement.classList.contains('marcar')&&e.target.closest('[data-ed]');if(el){e.preventDefault();e.stopPropagation();parent.postMessage({tipo:'clicou',id:el.dataset.ed},'*')}},true);
+  parent.postMessage({tipo:'campos',campos},'*');
+}
 </script>
 </body>
 </html>
