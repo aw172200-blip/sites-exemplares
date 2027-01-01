@@ -65,10 +65,9 @@ section{scroll-margin-top:90px}.bloco{padding:clamp(56px,7.6vw,104px) 0}.bloco .
 .serv img,.ft img,.fotos img{animation:passeia 11s ease-in-out infinite alternate;transform:translateY(calc(var(--r,0)*4.5%))}.fotos button:nth-child(even) img,.serv article:nth-child(even) img,.atende article:nth-child(even) img{animation-delay:-6s;animation-duration:13s}
 @keyframes passeia{from{scale:1.14;translate:-1.6% -1%}to{scale:1.24;translate:1.8% 1.2%}}
 /* foto viva */
-.vivo{height:270svh;padding:0}.quadro{position:sticky;top:max(8svh,calc(50svh - 410px));height:min(84svh,820px);overflow:hidden;border-radius:clamp(26px,4vw,44px);margin-inline:auto;width:calc(100% - 24px);background:var(--superficie) center/cover;transform:scale(calc(.84 + var(--v,1)*.16))}
-#cena{position:absolute;inset:0;width:100%;height:100%}.quadro::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
-@media(max-width:820px){.vivo{height:230svh}.quadro{top:12svh;height:76svh}}@media(prefers-reduced-motion:reduce){.vivo{height:auto;padding:20px 0}.quadro{position:relative;top:0}}
-.quadro h2{position:absolute;z-index:1;left:clamp(22px,5vw,70px);right:22px;bottom:clamp(26px,5vw,62px);max-width:12ch;font-size:clamp(2.5rem,7.6vw,6.4rem);line-height:.96;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.dupla{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:clamp(20px,5vw,80px)}.dupla h2{max-width:11ch;font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:.98}
+.quadro{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:clamp(26px,3vw,38px);background:var(--superficie) center/cover;box-shadow:0 26px 50px rgba(0,0,0,.34);transform:rotate(calc((var(--v,.5) - .5)*-5deg))}#cena{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:820px){.dupla{grid-template-columns:1fr}.quadro{aspect-ratio:3/2}}
 /* passos */
 .passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);margin-top:44px;counter-reset:p}
 .passos li{counter-increment:p}.passos li::before{content:counter(p);display:block;font:var(--peso,700) clamp(3.6rem,8vw,6.4rem)/.9 var(--f-titulo);color:var(--acento)}
@@ -99,7 +98,7 @@ dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;tran
 .marca-logo img{width:100%;height:100%;object-fit:contain}
 .aval{font-size:14px!important;font-weight:600;color:var(--texto2);margin-top:-8px}
 .ic{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.18em}
-.btn .ic,.sabores .ic,.turno button .ic,.escolha button .ic{position:relative;z-index:1}
+.mapa .btn .ic{position:static;width:1.15em;height:1.15em;transform:none}.btn .ic,.sabores .ic,.turno button .ic,.escolha button .ic{position:relative;z-index:1}
 .sabores button,.turno button,.escolha button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 @media(max-width:420px){.sabores button{padding:8px 12px}.turno button{padding:6px 11px}}
@@ -107,7 +106,7 @@ h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 .fotos img,.serv img,.atende .ft img{animation:vivo 11s ease-in-out infinite alternate}@keyframes vivo{to{scale:1.12}}
 /* celular: o WhatsApp flutuante não pode cobrir botão da primeira tela */
 .aval{text-shadow:0 1px 6px #000,0 0 14px #000}
-@media(max-width:520px){.hero .acoes .btn.btn.btn{padding-left:13px;padding-right:13px;gap:7px;font-size:15px;min-height:46px}.zap{width:52px;height:52px;right:10px;bottom:12px}}
+@media(max-width:520px){.hero .acoes .btn.btn.btn{padding-left:var(--pe,13px);padding-right:13px;gap:7px;font-size:15px;min-height:46px}.zap{width:52px;height:52px;right:10px;bottom:12px}}
 /* nome e logo em destaque */
 .nav.vidro{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--fundo) 88%,#000)}
 .nav .marca-logo{width:48px;height:48px;background:var(--acento);color:#1a100a;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)}
@@ -146,6 +145,9 @@ h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 /* botão de navalha: letra alta e um brilho de lâmina que corta o botão */
 .btn{position:relative;overflow:hidden;font-family:var(--f-titulo);font-size:20px;letter-spacing:.05em;text-transform:uppercase}.nav .btn{font-size:17px}.btn.ig{text-transform:none}
 .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-170%) skewX(-24deg);pointer-events:none}
+.btn{border-radius:13px}.btn.vidro,.mapa .btn{border-radius:12px 32px 32px 12px;color:#17120e;background:linear-gradient(180deg,#fff 0,#dfe3e6 12%,#a9b0b6 48%,#8f979e 52%,#d5dade 92%,#fff);box-shadow:0 2px 0 #5f666c,0 12px 22px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn-cta::before{content:"";position:absolute;inset:0 auto 0 0;width:26px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.35) 45%,rgba(0,0,0,.35)),repeating-linear-gradient(-45deg,#f6f2ea 0 8px,#c8322b 8px 16px,#f6f2ea 16px 24px,#2b5fa8 24px 32px);background-size:100% 100%,100% 45.25px;animation:postinho 1.6s linear infinite}@keyframes postinho{to{background-position:0 0,0 -45.25px}}
+.btn-cta{text-indent:0}.btn-cta .ic{margin-left:22px}.nav .btn-cta,.btn-cta:not(:has(.ic)){padding-left:40px}.escolha button{border-radius:12px}
 .btn.puxado::after{transform:translateX(400%) skewX(-24deg);transition:transform .6s var(--entra)}.btn.puxado{scale:1.05}
 .hero .btn-cta::after{animation:lamina 4.5s var(--move) 2.4s infinite}@keyframes lamina{0%{transform:translateX(-170%) skewX(-24deg)}22%,100%{transform:translateX(400%) skewX(-24deg)}}
 </style>
@@ -163,7 +165,7 @@ h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 <div class="wrap"><div class="estrelas" aria-hidden="true">★★★★★</div><p class="aval">Avaliação real de um cliente entra aqui</p><h1 class="nome"><span class="linha"><span>Nome da</span></span><span class="linha"><span>Barbearia</span></span></h1><p>A cadeira está pronta.</p><p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Bairro, Natal/RN</span></p><div class="acoes"><button class="btn btn-cta" data-demo>Agendar meu corte</button><a class="btn vidro" href="#servicos">Ver serviços</a><a class="btn vidro ig" href="#topo">IG: @conta</a></div></div></section>
 <section class="bloco" id="servicos"><div class="wrap"><h2>Nossos serviços</h2><div class="serv"><article><img src="midia/corte.webp" alt="Cliente na cadeira durante o corte" loading="lazy"><div><h3>Corte</h3><p>Na tesoura ou na máquina, do seu jeito.</p><span class="val">a combinar</span></div></article><article><img src="midia/barba.webp" alt="Barba sendo aparada na máquina" loading="lazy"><div><h3>Barba</h3><p>Desenho e acabamento na navalha.</p><span class="val">a combinar</span></div></article><article><img src="midia/completo.webp" alt="Mãos do barbeiro trabalhando" loading="lazy"><div><h3>Corte e barba</h3><p>Tudo no mesmo horário.</p><span class="val">a combinar</span></div></article></div>
 <div class="escolha"><b>Quem vai sentar na cadeira?</b><button aria-pressed="true">Adulto</button><button aria-pressed="false">Criança</button><button aria-pressed="false">Cabelo e barba</button><p id="fala" aria-live="polite">Corte pensado para a sua rotina. Você combina os detalhes na cadeira.</p></div></div></section>
-<section class="vivo" id="vivo"><div class="quadro" style="background-image:url(midia/maos.jpg)"><canvas id="cena" aria-hidden="true"></canvas><h2>Cada fio no seu lugar</h2></div></section>
+<section class="bloco vivo" id="vivo"><div class="wrap dupla"><h2>Cada fio no seu lugar</h2><div class="quadro" style="background-image:url(midia/maos.jpg)"><canvas id="cena" aria-hidden="true"></canvas></div></div></section>
 <section class="bloco" id="valores"><div class="wrap"><h2>Serviços e valores</h2><p class="lede">Os valores reais entram aqui. Sem preço público, fica "a combinar".</p><ul class="valores"><li><b>Corte</b><span>a combinar</span></li><li><b>Barba</b><span>a combinar</span></li><li><b>Corte e barba</b><span>a combinar</span></li><li><b>Acabamento</b><span>a combinar</span></li></ul>
 <!-- Foto do cardápio ou da tabela da empresa (salvar em midia/cardapio.webp e tirar este comentário):
 <div class="fotos"><button data-foto><img src="midia/cardapio.webp" alt="Cardápio da empresa" loading="lazy"><span>Ver cardápio completo</span></button></div> --></div></section>
@@ -200,8 +202,8 @@ const recorta=(f,k)=>new Promise(fim=>{const w=f.naturalWidth/4,h=f.naturalHeigh
 const carrega=async()=>{medeCena();for(let k=0;k<4;k++){const f=new Image();f.src=`midia/quadros/${k+1}.webp`;try{await f.decode();await recorta(f,k)}catch{/* sem a folha, ficam os quadros vizinhos */}}cena.dataset.pronta=quadros.filter(Boolean).length};
 if(!calmo){new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();carrega()}},{rootMargin:'150% 0px'}).observe(quadro);addEventListener('resize',medeCena)}
 const comuns=$$('.serv img,.ft img,.fotos img,.menu img');
-const cresce=()=>{if(calmo)return;const r=quadro.parentElement.getBoundingClientRect(),H=innerHeight;quadro.style.setProperty('--v',Math.max(0,Math.min(1,(H-r.top)/(H*.95))).toFixed(3));
-  alvo=Math.max(0,Math.min(1,(H*.45-r.top)/(r.height-H*.6)))*(TOTAL-1);if(!andando&&alvo!==ponto){andando=true;requestAnimationFrame(passo)}
+const cresce=()=>{if(calmo)return;const H=innerHeight,r=quadro.parentElement.getBoundingClientRect(),q=Math.max(0,Math.min(1,(H-r.top)/(H+r.height)));quadro.style.setProperty('--v',q.toFixed(3));
+  alvo=Math.max(0,Math.min(1,(q-.12)/.76))*(TOTAL-1);if(!andando&&alvo!==ponto){andando=true;requestAnimationFrame(passo)}
   for(const i of comuns){const c=i.parentElement.getBoundingClientRect();if(c.bottom>-80&&c.top<H+80)i.style.setProperty('--r',((c.top+c.height/2-H/2)/H*1.4).toFixed(3))}};cresce();
 let ant=0,pediu=false;addEventListener('scroll',()=>{if(pediu)return;pediu=true;requestAnimationFrame(()=>{pediu=false;const y=scrollY;if(Math.abs(y-ant)>6){$('#nav').classList.toggle('some',y>ant&&y>160);ant=y}cresce();window.aoRolar&&aoRolar(y)})},{passive:true});
 new IntersectionObserver((v,o)=>v.forEach(x=>{if(x.isIntersecting){x.target.classList.add('viu');o.disconnect()}}),{threshold:.3}).observe($('#letreiro'));

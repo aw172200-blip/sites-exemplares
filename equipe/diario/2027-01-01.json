@@ -15,6 +15,16 @@
   {
    "agente": "Claude (diretor)",
    "servico": "Sites",
+   "tarefa": "Botões com formato próprio em cada modelo, cena menor que não prende a rolagem e clínica em verde com rosado.",
+   "status": "entregou",
+   "imagens": [
+    "provas/2027-01-01/botoes-novos.png"
+   ],
+   "proximo": "O Everton conferir e dizer qual botão ficou melhor."
+  },
+  {
+   "agente": "Claude (diretor)",
+   "servico": "Sites",
    "tarefa": "Cena que anda e volta com a rolagem, vídeos da cozinha e do serviço sendo feito, clínica de estética e ícone de localização.",
    "status": "entregou",
    "imagens": [

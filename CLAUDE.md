@@ -224,7 +224,9 @@ Parar de produzir sites em escala. Cada empresa recebe um site montado com calma
 | `arara` | roupa, calçado, presente | a arara balança e a peça tocada vira destaque | cinco peças inteiras, fundo liso |
 
 - **Modelo tem que ter vida** (pedido do Everton, 01/01/2027): foto em toda seção que mostra serviço, produto ou lugar; pelo menos um vídeo curto, mudo e leve (até 2 MB); algo que se mexe sozinho na primeira tela. Desenho no lugar de foto foi reprovado.
-- **Cena da rolagem** (pedido do Everton, 01/01/2027): em todo modelo, uma cena anda quando a pessoa desce e volta ao contrário quando ela sobe. Vídeo tocando fica na galeria, mostrando o serviço sendo feito. Toda imagem se mexe sozinha, e o endereço do hero leva ícone de localização. Trocou o vídeo da cena: rodar `python3 galeria/quadros.py <modelo>`.
+- **Cena da rolagem** (pedido do Everton, 01/01/2027): em todo modelo, uma cena anda quando a pessoa desce e volta ao contrário quando ela sobe. Ela é pequena, fica ao lado do título e passa junto com o site: **nunca prender a rolagem** nem ocupar a tela toda. Vídeo tocando fica na galeria, mostrando o serviço sendo feito. Toda imagem se mexe sozinha, e o endereço do hero leva ícone de localização. Trocou o vídeo da cena: rodar `python3 galeria/quadros.py <modelo>`.
+- **Botão com identidade** (pedido do Everton, 01/01/2027): cada modelo tem formato de botão próprio, ligado ao ramo, com o mesmo ímã. Vale no lugar do botão de vidro da seção 12. Barbearia: poste girando e lâmina de aço. Restaurante: massa que afunda e comanda picotada. Clínica: gota de gel e pérola. Loja: etiqueta com cordão e jeans costurado. O principal continua verde. Modelo novo ganha um formato novo.
+- Clínica sem roxo: o Everton não gostou.
 - Foto de banco grátis: Pexels, sem rosto reconhecível e sem marca. Conferir a licença e anotar em `galeria/FOTOS.md`.
 - **Melhoria volta para o modelo.** O que ficar melhor no site de um cliente entra também em `galeria/fonte/`, para o próximo já sair melhor.
 - Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.

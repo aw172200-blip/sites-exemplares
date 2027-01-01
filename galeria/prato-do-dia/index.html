@@ -65,10 +65,9 @@ section{scroll-margin-top:90px}.bloco{padding:clamp(56px,7.6vw,104px) 0}.bloco .
 .serv img,.ft img,.fotos img{animation:passeia 11s ease-in-out infinite alternate;transform:translateY(calc(var(--r,0)*4.5%))}.fotos button:nth-child(even) img,.serv article:nth-child(even) img,.atende article:nth-child(even) img{animation-delay:-6s;animation-duration:13s}
 @keyframes passeia{from{scale:1.14;translate:-1.6% -1%}to{scale:1.24;translate:1.8% 1.2%}}
 /* foto viva */
-.vivo{height:270svh;padding:0}.quadro{position:sticky;top:max(8svh,calc(50svh - 410px));height:min(84svh,820px);overflow:hidden;border-radius:clamp(26px,4vw,44px);margin-inline:auto;width:calc(100% - 24px);background:var(--superficie) center/cover;transform:scale(calc(.84 + var(--v,1)*.16))}
-#cena{position:absolute;inset:0;width:100%;height:100%}.quadro::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
-@media(max-width:820px){.vivo{height:230svh}.quadro{top:12svh;height:76svh}}@media(prefers-reduced-motion:reduce){.vivo{height:auto;padding:20px 0}.quadro{position:relative;top:0}}
-.quadro h2{position:absolute;z-index:1;left:clamp(22px,5vw,70px);right:22px;bottom:clamp(26px,5vw,62px);max-width:12ch;font-size:clamp(2.5rem,7.6vw,6.4rem);line-height:.96;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.dupla{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:clamp(20px,5vw,80px)}.dupla h2{max-width:11ch;font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:.98}
+.quadro{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:clamp(26px,3vw,38px);background:var(--superficie) center/cover;box-shadow:0 26px 50px rgba(0,0,0,.34);transform:rotate(calc((var(--v,.5) - .5)*-5deg))}#cena{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:820px){.dupla{grid-template-columns:1fr}.quadro{aspect-ratio:3/2}}
 /* passos */
 .passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);margin-top:44px;counter-reset:p}
 .passos li{counter-increment:p}.passos li::before{content:counter(p);display:block;font:var(--peso,700) clamp(3.6rem,8vw,6.4rem)/.9 var(--f-titulo);color:var(--acento)}
@@ -99,7 +98,7 @@ dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;tran
 .marca-logo img{width:100%;height:100%;object-fit:contain}
 .aval{font-size:14px!important;font-weight:600;color:var(--texto2);margin-top:-8px}
 .ic{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.18em}
-.btn .ic,.sabores .ic,.turno button .ic,.escolha button .ic{position:relative;z-index:1}
+.mapa .btn .ic{position:static;width:1.15em;height:1.15em;transform:none}.btn .ic,.sabores .ic,.turno button .ic,.escolha button .ic{position:relative;z-index:1}
 .sabores button,.turno button,.escolha button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 @media(max-width:420px){.sabores button{padding:8px 12px}.turno button{padding:6px 11px}}
@@ -107,7 +106,7 @@ h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 .fotos img,.serv img,.atende .ft img{animation:vivo 11s ease-in-out infinite alternate}@keyframes vivo{to{scale:1.12}}
 /* celular: o WhatsApp flutuante não pode cobrir botão da primeira tela */
 .aval{text-shadow:0 1px 6px #000,0 0 14px #000}
-@media(max-width:520px){.hero .acoes .btn.btn.btn{padding-left:13px;padding-right:13px;gap:7px;font-size:15px;min-height:46px}.zap{width:52px;height:52px;right:10px;bottom:12px}}
+@media(max-width:520px){.hero .acoes .btn.btn.btn{padding-left:var(--pe,13px);padding-right:13px;gap:7px;font-size:15px;min-height:46px}.zap{width:52px;height:52px;right:10px;bottom:12px}}
 /* nome e logo em destaque */
 .nav.vidro{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--fundo) 88%,#000)}
 .nav .marca-logo{width:48px;height:48px;background:var(--acento);color:#1a100a;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4)}
@@ -140,13 +139,16 @@ h2{letter-spacing:-.01em;line-height:1.02;font-size:clamp(1.9rem,4.6vw,3.5rem)}
 .lado{max-width:330px;display:grid;gap:16px;justify-items:end;text-align:right}.sabores{display:flex;gap:6px;padding:6px;border-radius:22px}.sabores button{min-height:46px;padding:8px 18px;border-radius:17px;font-weight:700;transition:background-color .2s ease,color .2s ease}.sabores [aria-pressed=true]{background:var(--acento);color:#2a0c06}
 .lado .acoes{justify-content:flex-end}#frase{font-size:20px;font-weight:600}
 .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:120px}.menu article{padding:0 24px 26px;border-radius:28px;background:var(--superficie);text-align:center}.menu img{width:min(260px,84%);height:auto;margin:-84px auto 18px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.36));transition:transform .6s var(--entra)}.menu h3{font-size:25px}.menu p{color:var(--texto2);margin:8px 0 14px}.val{font-weight:800;color:var(--acento);font-size:19px}
-.quadro{--fy:.86;background-position:50% 86%}.menu img{rotate:calc(var(--r,0)*50deg);animation:flutua 5s ease-in-out infinite alternate}.menu article:nth-child(2) img{animation-delay:-2s}.menu article:nth-child(3) img{animation-delay:-3.6s}@keyframes flutua{from{translate:0 -7px}to{translate:0 9px}}
+@media(min-width:821px){.dupla{grid-template-columns:6fr 5fr}}.quadro{--fy:.86;background-position:50% 86%;order:-1}.menu img{rotate:calc(var(--r,0)*50deg);animation:flutua 5s ease-in-out infinite alternate}.menu article:nth-child(2) img{animation-delay:-2s}.menu article:nth-child(3) img{animation-delay:-3.6s}@keyframes flutua{from{translate:0 -7px}to{translate:0 9px}}
 @media(hover:hover){.menu article:hover img{transform:rotate(24deg) scale(1.04)}}
 @media(max-width:820px){.hero{padding-top:84px;min-height:max(calc(100svh - 36px),770px)}.gigante{top:96px;font-size:24vw}.mesa{width:min(76vw,39vh);top:34.5%}.fumo{width:70vw;height:38vh;top:38%}.hero .wrap{flex-direction:column;align-items:stretch;gap:14px}.quem,.lado{max-width:none}.lado{justify-items:start;text-align:left;gap:12px}.lado .acoes{justify-content:flex-start}.sabores{order:-1}#frase{display:none}.menu{grid-template-columns:1fr;gap:100px}}
 /* botão de molho: pílula que se enche a partir de onde o dedo está */
 .btn{position:relative;overflow:hidden;isolation:isolate;border-radius:999px}
 .btn::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--acento);transform:scale(.2);opacity:0;transition:transform .55s var(--entra),opacity .25s ease;pointer-events:none}
-.btn-cta::before{background:#5ff09a}.btn.puxado::before{transform:scale(16);opacity:1}.btn.vidro.puxado{color:#2a0c06}.btn.puxado{scale:1.05}
+.btn-cta{border-radius:44% 56% 52% 48%/62% 56% 44% 38%;padding-block:15px;box-shadow:inset 0 -6px 8px rgba(0,70,30,.35),inset 0 4px 5px rgba(255,255,255,.5),0 7px 0 #0d6a34,0 18px 26px rgba(0,0,0,.35);animation:massa 5s ease-in-out infinite alternate}@keyframes massa{50%{border-radius:56% 44% 46% 54%/52% 64% 36% 48%}to{border-radius:50% 50% 58% 42%/64% 50% 50% 36%}}
+.btn-cta:active{transform:translateY(6px);box-shadow:inset 0 3px 6px rgba(0,70,30,.4),0 1px 0 #0d6a34}
+.btn.vidro,.mapa .btn{border-radius:12px 12px 0 0;padding-bottom:17px;color:#5a130a;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(150,70,30,.1) 9px 10px),#fff1d6;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:radial-gradient(circle 6px at 50% 100%,#0000 96%,#000) 50% 0/16px 100%;mask:radial-gradient(circle 6px at 50% 100%,#0000 96%,#000) 50% 0/16px 100%}
+.sabores button{border-radius:46% 54% 50% 50%/58% 54% 46% 42%}.btn-cta::before{background:#5ff09a}.btn.puxado::before{transform:scale(16);opacity:1}.btn.vidro.puxado{color:#2a0c06}.btn.puxado{scale:1.05}
 </style>
 </head>
 <body>
@@ -162,7 +164,7 @@ h2{letter-spacing:-.01em;line-height:1.02;font-size:clamp(1.9rem,4.6vw,3.5rem)}
 <div class="fumo" aria-hidden="true"><i style="--x:6;--d:0;--l:-30"></i><i style="--x:34;--d:-1.7;--l:24"></i><i style="--x:58;--d:-3.1;--l:-18"></i><i style="--x:20;--d:-4.2;--l:40"></i><i style="--x:46;--d:-2.4;--l:-36"></i></div>
 <div class="wrap"><div class="quem"><div class="estrelas" aria-hidden="true">★★★★★</div><p class="aval">Avaliação real de um cliente entra aqui</p><h1 class="nome">Nome do Restaurante</h1><p class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Bairro, Natal/RN</span></p></div><div class="lado"><div class="sabores vidro" role="group" aria-label="Escolha o prato"><button aria-pressed="true">Pizza</button><button aria-pressed="false">Açaí</button><button aria-pressed="false">Camarão</button></div><p id="frase" aria-live="polite">Massa aberta na hora</p><div class="acoes"><button class="btn btn-cta" data-demo>Pedir pelo WhatsApp</button><a class="btn vidro" href="#servicos">Ver cardápio</a><a class="btn vidro ig" href="#topo">IG: @conta</a></div></div></div></section>
 <section class="bloco" id="servicos"><div class="wrap"><h2>O que sai da cozinha</h2><div class="menu"><article><img src="midia/pizza.webp" width="1000" height="1000" alt="Pizza"><h3>Pizza</h3><p>Massa aberta na hora.</p><span class="val">a combinar</span></article><article><img src="midia/acai.webp" width="1000" height="1000" alt="Açaí"><h3>Açaí</h3><p>Montado do seu jeito.</p><span class="val">a combinar</span></article><article><img src="midia/camarao.webp" width="1000" height="1000" alt="Camarão"><h3>Camarão</h3><p>Caldo que chega fumegando.</p><span class="val">a combinar</span></article></div></div></section>
-<section class="vivo" id="vivo"><div class="quadro" style="background-image:url(midia/fogo.jpg)"><canvas id="cena" aria-hidden="true"></canvas><h2>Feito no fogo, na hora</h2></div></section>
+<section class="bloco vivo" id="vivo"><div class="wrap dupla"><h2>Feito no fogo, na hora</h2><div class="quadro" style="background-image:url(midia/fogo.jpg)"><canvas id="cena" aria-hidden="true"></canvas></div></div></section>
 <section class="bloco" id="valores"><div class="wrap"><h2>Cardápio e valores</h2><p class="lede">Os valores reais entram aqui. Sem preço público, fica "a combinar".</p><ul class="valores"><li><b>Pizza grande</b><span>a combinar</span></li><li><b>Açaí 500 ml</b><span>a combinar</span></li><li><b>Caldo de camarão</b><span>a combinar</span></li><li><b>Bebidas</b><span>a combinar</span></li></ul>
 <!-- Foto do cardápio ou da tabela da empresa (salvar em midia/cardapio.webp e tirar este comentário):
 <div class="fotos"><button data-foto><img src="midia/cardapio.webp" alt="Cardápio da empresa" loading="lazy"><span>Ver cardápio completo</span></button></div> --></div></section>
@@ -199,8 +201,8 @@ const recorta=(f,k)=>new Promise(fim=>{const w=f.naturalWidth/4,h=f.naturalHeigh
 const carrega=async()=>{medeCena();for(let k=0;k<4;k++){const f=new Image();f.src=`midia/quadros/${k+1}.webp`;try{await f.decode();await recorta(f,k)}catch{/* sem a folha, ficam os quadros vizinhos */}}cena.dataset.pronta=quadros.filter(Boolean).length};
 if(!calmo){new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();carrega()}},{rootMargin:'150% 0px'}).observe(quadro);addEventListener('resize',medeCena)}
 const comuns=$$('.serv img,.ft img,.fotos img,.menu img');
-const cresce=()=>{if(calmo)return;const r=quadro.parentElement.getBoundingClientRect(),H=innerHeight;quadro.style.setProperty('--v',Math.max(0,Math.min(1,(H-r.top)/(H*.95))).toFixed(3));
-  alvo=Math.max(0,Math.min(1,(H*.45-r.top)/(r.height-H*.6)))*(TOTAL-1);if(!andando&&alvo!==ponto){andando=true;requestAnimationFrame(passo)}
+const cresce=()=>{if(calmo)return;const H=innerHeight,r=quadro.parentElement.getBoundingClientRect(),q=Math.max(0,Math.min(1,(H-r.top)/(H+r.height)));quadro.style.setProperty('--v',q.toFixed(3));
+  alvo=Math.max(0,Math.min(1,(q-.12)/.76))*(TOTAL-1);if(!andando&&alvo!==ponto){andando=true;requestAnimationFrame(passo)}
   for(const i of comuns){const c=i.parentElement.getBoundingClientRect();if(c.bottom>-80&&c.top<H+80)i.style.setProperty('--r',((c.top+c.height/2-H/2)/H*1.4).toFixed(3))}};cresce();
 let ant=0,pediu=false;addEventListener('scroll',()=>{if(pediu)return;pediu=true;requestAnimationFrame(()=>{pediu=false;const y=scrollY;if(Math.abs(y-ant)>6){$('#nav').classList.toggle('some',y>ant&&y>160);ant=y}cresce();window.aoRolar&&aoRolar(y)})},{passive:true});
 new IntersectionObserver((v,o)=>v.forEach(x=>{if(x.isIntersecting){x.target.classList.add('viu');o.disconnect()}}),{threshold:.3}).observe($('#letreiro'));
