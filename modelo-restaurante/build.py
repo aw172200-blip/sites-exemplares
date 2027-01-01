@@ -17,6 +17,7 @@ import io
 import json
 import pathlib
 import sys
+from urllib.parse import quote
 
 from PIL import Image
 
@@ -42,6 +43,7 @@ ICONES = {
     'garrafa': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h5v3.2c0 .7.4 1.3 1 1.8 1.2 1 1.9 2.4 1.9 3.9V19a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 19V11.4c0-1.5.7-2.9 1.9-3.9.6-.5 1-1.1 1-1.8z"/><path d="M7 13h10M7 16.5h10"/></svg>',
     'menu': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c2.6-.9 5.4-.7 9 1.3 3.6-2 6.4-2.2 9-1.3v13c-2.6-.9-5.4-.7-9 1.3-3.6-2-6.4-2.2-9-1.3z"/><path d="M11.5 6.8v13"/></svg>',
     'zap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.2l1.2-3.7A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4 4.3 4.6l1.1-1.2 1.6.9-.6 1.4c-2.9.3-6.8-3.4-6.6-6.2z"/></svg>',
+    'pin': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>',
     'ig': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
 }
 
@@ -159,6 +161,8 @@ def main(caminho_cfg, rascunho=False):
         '{{ICON_MENU}}': ICONES['menu'],
         '{{ICON_ZAP}}': ICONES['zap'],
         '{{ICON_IG}}': ICONES['ig'],
+        '{{ICON_PIN}}': ICONES['pin'],
+        '{{MAPA_EMBED}}': esc('https://www.google.com/maps?q=' + quote(cfg['endereco'] + ', Brasil') + '&output=embed'),
     }
 
     modelo = (ROOT / 'template.html').read_text(encoding='utf-8')

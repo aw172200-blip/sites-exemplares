@@ -187,7 +187,18 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
 
 /* nome em 3D nítido: rosto em degradê e extrusão roxa sem desfoque */
 .marca-hero { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.22,1,.36,1); }
-.marca-hero .logo-disco { transform: translateZ(40px); }
+.marca-hero .logo-disco { position: relative; transform: translateZ(40px); animation: moeda 7s ease-in-out infinite; }
+/* a logo ganha espessura e brilho como objeto 3D; a arte da logo não muda */
+.marca-hero .logo-big { box-shadow: 0 1px 0 #2a1456, 0 2px 0 #24114c, 0 3px 0 #1e0e40, 0 4px 0 #180a33, 0 5px 0 #120727, 0 6px 0 #0d051d, 0 24px 30px rgba(0,0,0,.6); }
+.marca-hero .logo-disco::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 34%), radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%); mix-blend-mode: soft-light; }
+/* espelho de verdade: o nome reflete no chão, virado e se apagando */
+.marca-hero .titulo { position: relative; }
+.marca-hero .titulo::after { content: attr(data-texto); position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleY(-1); transform-origin: 50% 100%; font: inherit; line-height: inherit; letter-spacing: inherit; text-align: left; color: transparent; background: linear-gradient(180deg, #ffffff 0%, #ede9fe 50%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 36%); mask-image: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 36%); filter: blur(.6px); pointer-events: none; }
+.marca-hero + .avaliacao { margin-top: 56px; }
+/* brilho: um reflexo de luz que passa devagar pelo nome, como em vidro polido */
+.marca-hero .titulo::before { content: attr(data-texto); position: absolute; left: 0; top: 0; width: 100%; height: 100%; color: transparent; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.95) 48%, rgba(255,255,255,0) 56%) no-repeat; background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; pointer-events: none; animation: brilho 6s ease-in-out infinite; }
+@keyframes brilho { 0% { background-position: 120% 0; } 55%, 100% { background-position: -40% 0; } }
+@keyframes moeda { 0%, 100% { transform: translateZ(40px) translateY(0); } 50% { transform: translateZ(40px) translateY(-5px); } }
 .marca-hero .titulo { transform: translateZ(30px); text-shadow: none; filter: drop-shadow(0 1px 0 #ddd6fe) drop-shadow(0 2px 0 #a78bfa) drop-shadow(0 3px 0 #8b5cf6) drop-shadow(0 4px 0 #6d28d9) drop-shadow(0 5px 0 #5b21b6) drop-shadow(0 6px 0 #4c1d95) drop-shadow(0 14px 16px rgba(0,0,0,.55)); }
 .marca-hero .titulo .matte { color: transparent; background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #ede9fe 62%, #c4b5fd 80%, #8b5cf6 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
 
@@ -195,6 +206,18 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
 .cat, .passo, .onde .info, details, .galeria figure { box-shadow: 0 28px 50px -20px rgba(0,0,0,.8), 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07); }
 .cat:hover { transform: translateY(-6px); box-shadow: 0 44px 64px -24px rgba(139,92,246,.5), 0 10px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1); }
 .sec-titulo { filter: drop-shadow(0 2px 0 #4c1d95) drop-shadow(0 4px 0 #3b0764) drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
+
+
+/* cartão do mapa: clicar no mapa abre o Google Maps */
+dialog.mapa-card { width: min(94vw, 520px); max-width: min(94vw, 520px); padding: 18px; border-radius: 30px; }
+.mapa-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mapa-topo h3 { margin: 0; }
+.mapa-fechar { padding: 10px 16px; font-size: 14px; }
+.mapa-endereco { margin: 8px 0 0; color: #f4eeee; font-size: 15px; }
+.mapa-frame { position: relative; height: 300px; border-radius: 26px; overflow: hidden; margin: 14px 0 16px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.7); }
+.mapa-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mapa-cobre { position: absolute; inset: 0; cursor: pointer; }
+.mapa-card .btn-cta { width: 100%; }
 
 @media (min-width: 900px) {
   .nav .links { display: flex; }
@@ -238,7 +261,7 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
   <div class="hero-texto">
     <div class="marca-hero">
       <div class="logo-disco"><img class="logo-big" src="{{LOGO}}" alt="Logo {{NOME}}"></div>
-      <h1 class="titulo"><span class="matte">{{NOME}}</span></h1>
+      <h1 class="titulo" data-texto="{{NOME}}"><span class="matte">{{NOME}}</span></h1>
     </div>
     <div class="avaliacao" aria-label="Nota {{NOTA}} de 5">
       <span class="stars" aria-hidden="true">★★★★★</span>
@@ -299,7 +322,7 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
       <h2 class="sec-titulo wipe">Redinha</h2>
       <p>{{ENDERECO}}</p>
       <p>{{HORARIO}}</p>
-      <div style="margin-top:18px"><a class="btn btn-ghost" href="{{MAPS_URL}}" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+      <div style="margin-top:18px"><button class="btn btn-ghost" data-mapa><span class="ico" aria-hidden="true">{{ICON_PIN}}</span>Ver no mapa</button></div>
     </div>
     <div class="carrossel reveal">{{ONDE_FOTOS}}</div>
   </div>
@@ -328,6 +351,16 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
   </div>
 </dialog>
 
+<dialog id="mapa" class="mapa-card" aria-labelledby="mapa-titulo">
+  <div class="mapa-topo"><h3 id="mapa-titulo">Onde fica</h3><button class="btn btn-ghost mapa-fechar" data-fechar-mapa>Fechar</button></div>
+  <p class="mapa-endereco">{{ENDERECO}}</p>
+  <div class="mapa-frame">
+    <iframe title="Mapa de {{NOME}}" src="{{MAPA_EMBED}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="mapa-cobre" href="{{MAPS_URL}}" target="_blank" rel="noopener" aria-label="Abrir {{NOME}} no Google Maps"></a>
+  </div>
+  <a class="btn btn-cta" href="{{MAPS_URL}}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">{{ICON_PIN}}</span>Abrir no Google Maps</a>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -342,6 +375,14 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
   });
   demo.querySelector('[data-fechar]').addEventListener('click', function () { demo.close(); });
   demo.addEventListener('click', function (e) { if (e.target === demo) demo.close(); });
+
+  // cartão do mapa
+  var mapa = document.getElementById('mapa');
+  document.querySelectorAll('[data-mapa]').forEach(function (b) {
+    b.addEventListener('click', function () { mapa.showModal(); });
+  });
+  mapa.querySelector('[data-fechar-mapa]').addEventListener('click', function () { mapa.close(); });
+  mapa.addEventListener('click', function (e) { if (e.target === mapa) mapa.close(); });
 
   // barra que some ao descer e volta ao subir
   var nav = document.getElementById('nav');
