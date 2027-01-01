@@ -24,6 +24,12 @@ main{flex:1;min-width:0;min-height:0;overflow:hidden}
 iframe{border:0;display:block;transform-origin:0 0}
 aside{width:340px;flex:none;overflow-y:auto;background:var(--caixa);border-radius:18px;padding:16px}
 aside[hidden]{display:none}
+/* tela cheia: o site ocupa a janela toda, sem moldura, como se a pessoa estivesse dentro dele */
+body.cheia{background:#000}body.cheia header,body.cheia aside{display:none}body.cheia .corpo{padding:0;display:block}
+body.cheia main{position:fixed;inset:0;z-index:5;background:#000}
+body.cheia #moldura{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;border-radius:0}
+body.cheia #moldura iframe{position:absolute;left:0;top:0}
+#sair{position:fixed;left:12px;bottom:12px;z-index:6;box-shadow:0 6px 18px rgba(0,0,0,.45)}body.cheia #sair:not([hidden]){display:block}
 aside h2{font-size:17px}
 aside h3{font-size:14px;margin:18px 0 2px;color:var(--destaque)}
 aside p{opacity:.85;font-size:13px;margin-top:4px}
@@ -45,10 +51,12 @@ textarea{width:100%;height:120px;margin-top:10px;font:13px monospace;border:0;bo
     <button type="button" data-t="celular">Celular</button>
     <button type="button" data-t="computador">Computador</button>
   </div>
+  <button type="button" id="cheia" aria-pressed="false">Tela cheia</button>
   <button type="button" id="editar" aria-pressed="false">Editar dados</button>
 </header>
 <div class="corpo">
   <main id="palco"><div id="moldura"><iframe id="site" title="Modelo escolhido"></iframe></div></main>
+  <button type="button" id="sair" hidden>Sair da tela cheia</button>
   <aside id="ficha" hidden aria-label="Ficha da empresa">
     <h2>Dados da empresa</h2>
     <p>O que está tracejado no site pode ser trocado. Toque nele ou preencha aqui. Fica salvo só neste aparelho.</p>
@@ -178,7 +186,8 @@ function medir() {
   const larg = palco.clientWidth, alt = palco.clientHeight;
   // no celular de verdade o site ocupa a largura toda e a altura disponível
   const estreito = tela === "celular" && innerWidth < 500;
-  const k = estreito ? larg / l : Math.min(larg / l, alt / a, 1);
+  const teto = document.body.classList.contains("cheia") ? 1.6 : 1;
+  const k = estreito ? larg / l : Math.min(larg / l, alt / a, teto);
   const altura = estreito ? alt / k : a;
   site.style.width = l + "px"; site.style.height = altura + "px";
   site.style.transform = "scale(" + k + ")";
@@ -195,6 +204,20 @@ function mostrar() {
   montarPaletas();
   montarPrompt();
 }
+let telaAntes = null;
+function alternaCheia(ligar) {
+  document.body.classList.toggle("cheia", ligar);
+  $("cheia").setAttribute("aria-pressed", ligar);
+  $("sair").hidden = !ligar;
+  // no computador, a tela cheia mostra a versão de computador, que enche a janela; no celular fica a de celular
+  if (ligar) { telaAntes = tela; tela = innerWidth > 820 ? "computador" : "celular"; }
+  else if (telaAntes) { tela = telaAntes; telaAntes = null; }
+  marcar();
+  medir();
+}
+$("cheia").onclick = () => alternaCheia(!document.body.classList.contains("cheia"));
+$("sair").onclick = () => alternaCheia(false);
+addEventListener("keydown", (e) => { if (e.key === "Escape") alternaCheia(false); });
 addEventListener("resize", medir);
 mostrar(); medir();
 </script>
