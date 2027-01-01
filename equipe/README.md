@@ -9,8 +9,8 @@ Pasta da reunião diária. Toda conversa de equipe começa lendo este arquivo e 
 | Agente | Área | Situação |
 | --- | --- | --- |
 | Claude | coordena a reunião, programa os sites, revisa o trabalho dos outros | ativo |
-| Gemini | imagens e vídeos ilustrativos | aguardando chave |
-| ChatGPT | textos do site e ideias de oferta | aguardando chave |
+| Gemini | imagens e vídeos ilustrativos | ativo |
+| ChatGPT | textos do site e ideias de oferta | chave cadastrada, falta crédito na conta |
 | Muse | a definir | aguardando o Everton dizer qual serviço é e a chave |
 
 ## Regras
@@ -26,3 +26,5 @@ Pasta da reunião diária. Toda conversa de equipe começa lendo este arquivo e 
 2. Ver o que ficou pendente na última nota.
 3. O Everton faz as perguntas; cada agente responde na sua área.
 4. Fechar com o que será feito hoje e quem faz.
+
+Para perguntar à equipe: `python3 equipe/reuniao.py "sua pergunta"` (sessão no ambiente `sites-natal`).
