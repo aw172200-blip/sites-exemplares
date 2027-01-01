@@ -100,7 +100,10 @@ def main(caminho_cfg, rascunho=False):
         itens = []
         for it in cat['itens']:
             if it.get('preco'):
-                preco = f'<span class="preco">{esc(it["preco"])}</span>'
+                valor = str(it['preco']).strip()
+                if not valor.startswith('R$'):
+                    valor = 'R$ ' + valor
+                preco = f'<span class="preco">{esc(valor)}</span>'
             else:
                 preco = '<span class="preco a-combinar">a combinar</span>'
             itens.append(f'<li><span class="item-nome">{esc(it["nome"])}</span>{preco}</li>')
