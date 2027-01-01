@@ -28,3 +28,50 @@ for m in MODELOS:
     d = AQUI / m['slug']; d.mkdir(exist_ok=True)
     (d / 'index.html').write_text(s, encoding='utf-8')
     print('OK', d.name, len(s) // 1024, 'KB')
+
+# Prompt pronto de cada modelo: galeria/prompts/<slug>.md (para ler) e galeria/prompts.js (para a tela de edição).
+import json
+CENA = {'porta-aberta': ('portas que se abrem e a rolagem leva até a cadeira; botão com brilho de lâmina', 'Cadeira ou salão de frente, cortes e barbas feitos'),
+        'prato-do-dia': ('trocar o prato muda a cor do site; botão que se enche como molho', 'Cardápio e três pratos vistos de cima'),
+        'sala-de-luz': ('a luz da sala muda com o turno; botão com claridade que segue o toque', 'Recepção, sala de atendimento e equipe autorizada'),
+        'arara': ('a arara balança e a peça tocada vira destaque; botão em forma de etiqueta', 'Cinco peças inteiras em fundo liso e a loja por dentro')}
+prompts = {}
+(AQUI / 'prompts').mkdir(exist_ok=True)
+for m in MODELOS:
+    cena, fotos = CENA[m['slug']]
+    prompts[m['slug']] = f"""# Criar site com o modelo {m['titulo']} ({m['ramo']})
+
+Monte o site desta empresa a partir de galeria/{m['slug']}/, seguindo o CLAUDE.md do projeto.
+Mantenha a cena do modelo: {cena}. Botões magnéticos no mouse e no toque.
+
+## Informações da empresa (preencher)
+Nome:
+Bairro:
+Endereço:
+Horário:
+Instagram:
+Link do Google Maps:
+Cores da marca:
+Serviços ou produtos, com preço:
+-
+-
+-
+Diferenciais que a empresa confirma:
+
+## Anexos (arrastar para o chat)
+[ ] Logo
+[ ] Prints do Instagram
+[ ] Prints do Google (endereço, horário, avaliações)
+[ ] Cardápio ou tabela de preços
+[ ] Fachada e ambiente
+[ ] Fotos do modelo: {fotos}
+
+## Regras
+- Não inventar dado. O que faltar fica "a combinar".
+- Avaliação só com texto e nome reais.
+- Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
+- Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.
+- Conferir no celular e no computador antes de mostrar. Publicar só com o sim do Everton.
+"""
+    (AQUI / 'prompts' / f"{m['slug']}.md").write_text(prompts[m['slug']], encoding='utf-8')
+(AQUI / 'prompts.js').write_text('window.PROMPTS=' + json.dumps(prompts, ensure_ascii=False) + ';\n', encoding='utf-8')

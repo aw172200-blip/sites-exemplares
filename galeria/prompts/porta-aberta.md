@@ -1,0 +1,33 @@
+# Criar site com o modelo Porta Aberta (barbearia)
+
+Monte o site desta empresa a partir de galeria/porta-aberta/, seguindo o CLAUDE.md do projeto.
+Mantenha a cena do modelo: portas que se abrem e a rolagem leva até a cadeira; botão com brilho de lâmina. Botões magnéticos no mouse e no toque.
+
+## Informações da empresa (preencher)
+Nome:
+Bairro:
+Endereço:
+Horário:
+Instagram:
+Link do Google Maps:
+Cores da marca:
+Serviços ou produtos, com preço:
+-
+-
+-
+Diferenciais que a empresa confirma:
+
+## Anexos (arrastar para o chat)
+[ ] Logo
+[ ] Prints do Instagram
+[ ] Prints do Google (endereço, horário, avaliações)
+[ ] Cardápio ou tabela de preços
+[ ] Fachada e ambiente
+[ ] Fotos do modelo: Cadeira ou salão de frente, cortes e barbas feitos
+
+## Regras
+- Não inventar dado. O que faltar fica "a combinar".
+- Avaliação só com texto e nome reais.
+- Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
+- Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.
+- Conferir no celular e no computador antes de mostrar. Publicar só com o sim do Everton.

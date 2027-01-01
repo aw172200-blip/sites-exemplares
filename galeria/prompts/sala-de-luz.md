@@ -1,0 +1,33 @@
+# Criar site com o modelo Sala de Luz (clínica, consultório e bem-estar)
+
+Monte o site desta empresa a partir de galeria/sala-de-luz/, seguindo o CLAUDE.md do projeto.
+Mantenha a cena do modelo: a luz da sala muda com o turno; botão com claridade que segue o toque. Botões magnéticos no mouse e no toque.
+
+## Informações da empresa (preencher)
+Nome:
+Bairro:
+Endereço:
+Horário:
+Instagram:
+Link do Google Maps:
+Cores da marca:
+Serviços ou produtos, com preço:
+-
+-
+-
+Diferenciais que a empresa confirma:
+
+## Anexos (arrastar para o chat)
+[ ] Logo
+[ ] Prints do Instagram
+[ ] Prints do Google (endereço, horário, avaliações)
+[ ] Cardápio ou tabela de preços
+[ ] Fachada e ambiente
+[ ] Fotos do modelo: Recepção, sala de atendimento e equipe autorizada
+
+## Regras
+- Não inventar dado. O que faltar fica "a combinar".
+- Avaliação só com texto e nome reais.
+- Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
+- Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.
+- Conferir no celular e no computador antes de mostrar. Publicar só com o sim do Everton.

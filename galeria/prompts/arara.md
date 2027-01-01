@@ -1,0 +1,33 @@
+# Criar site com o modelo Arara (loja de roupa, calçado e presente)
+
+Monte o site desta empresa a partir de galeria/arara/, seguindo o CLAUDE.md do projeto.
+Mantenha a cena do modelo: a arara balança e a peça tocada vira destaque; botão em forma de etiqueta. Botões magnéticos no mouse e no toque.
+
+## Informações da empresa (preencher)
+Nome:
+Bairro:
+Endereço:
+Horário:
+Instagram:
+Link do Google Maps:
+Cores da marca:
+Serviços ou produtos, com preço:
+-
+-
+-
+Diferenciais que a empresa confirma:
+
+## Anexos (arrastar para o chat)
+[ ] Logo
+[ ] Prints do Instagram
+[ ] Prints do Google (endereço, horário, avaliações)
+[ ] Cardápio ou tabela de preços
+[ ] Fachada e ambiente
+[ ] Fotos do modelo: Cinco peças inteiras em fundo liso e a loja por dentro
+
+## Regras
+- Não inventar dado. O que faltar fica "a combinar".
+- Avaliação só com texto e nome reais.
+- Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
+- Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.
+- Conferir no celular e no computador antes de mostrar. Publicar só com o sim do Everton.

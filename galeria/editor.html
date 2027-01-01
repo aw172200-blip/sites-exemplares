@@ -54,8 +54,14 @@ textarea{width:100%;height:120px;margin-top:10px;font:13px monospace;border:0;bo
     <div class="fim"><button type="button" id="copiar">Copiar ficha</button><button type="button" id="limpar">Limpar este modelo</button></div>
     <p id="status" role="status"></p>
     <textarea id="saida" hidden readonly aria-label="Ficha para copiar"></textarea>
+    <h3>Prompt deste modelo</h3>
+    <p>Copie, cole no chat, preencha o que faltar e anexe as imagens.</p>
+    <textarea id="prompt" readonly aria-label="Prompt deste modelo"></textarea>
+    <div class="fim"><button type="button" id="copiarPrompt">Copiar prompt</button></div>
+    <p id="statusPrompt" role="status"></p>
   </aside>
 </div>
+<script src="prompts.js"></script>
 <script>
 const MODELOS = [["porta-aberta","Porta Aberta"],["prato-do-dia","Prato do Dia"],["sala-de-luz","Sala de Luz"],["arara","Arara"]];
 const $ = (id) => document.getElementById(id);
@@ -79,6 +85,24 @@ $("editar").onclick = () => {
   enviar({ tipo: "marcar", ligado: !ficha.hidden });
   medir();
 };
+// o que já foi digitado na ficha entra no lugar certo do prompt
+function montarPrompt() {
+  let t = (window.PROMPTS || {})[modelo] || "";
+  const v = (id) => (dados[id] || "").trim();
+  for (const [rotulo, id] of [["Nome","nome"],["Bairro","bairro"],["Endereço","endereco"],["Horário","horario"],["Instagram","ig"]])
+    if (v(id)) t = t.replace("\n" + rotulo + ":\n", () => "\n" + rotulo + ": " + v(id) + "\n");
+  const itens = [];
+  for (const c of campos) {
+    const n = /^([sv]\d+)n$/.exec(c.id);
+    if (n && (v(c.id) || v(n[1] + "d") || v(n[1] + "v"))) itens.push("- " + (v(c.id) || c.padrao) + (v(n[1] + "d") ? ". " + v(n[1] + "d") : "") + (v(n[1] + "v") ? " (" + v(n[1] + "v") + ")" : ""));
+  }
+  if (itens.length) t = t.replace("\n-\n-\n-\n", () => "\n" + itens.join("\n") + "\n");
+  $("prompt").value = t;
+}
+$("copiarPrompt").onclick = async () => {
+  try { await navigator.clipboard.writeText($("prompt").value); $("statusPrompt").textContent = "Prompt copiado."; }
+  catch { $("prompt").select(); $("statusPrompt").textContent = "Selecionei o texto. Use Ctrl+C ou o menu de copiar."; }
+};
 function montarFicha() {
   form.replaceChildren();
   let grupo = "";
@@ -86,7 +110,7 @@ function montarFicha() {
     if (c.grupo !== grupo) { grupo = c.grupo; const h = document.createElement("h3"); h.textContent = grupo; form.append(h); }
     const l = document.createElement("label"), i = document.createElement("input");
     l.textContent = c.rotulo; i.id = "c-" + c.id; i.placeholder = c.padrao || "a combinar"; i.value = dados[c.id] || ""; i.autocomplete = "off";
-    i.oninput = () => { dados[c.id] = i.value; gravar(); enviar({ tipo: "dados", dados }); };
+    i.oninput = () => { dados[c.id] = i.value; gravar(); montarPrompt(); enviar({ tipo: "dados", dados }); };
     l.append(i); form.append(l);
   }
 }
@@ -94,7 +118,7 @@ form.onsubmit = (e) => e.preventDefault();
 addEventListener("message", (e) => {
   if (e.source !== site.contentWindow || !e.data) return;
   if (e.data.tipo === "campos") {
-    campos = e.data.campos; dados = ler(); montarFicha();
+    campos = e.data.campos; dados = ler(); montarFicha(); montarPrompt();
     enviar({ tipo: "dados", dados }); enviar({ tipo: "marcar", ligado: !ficha.hidden });
   }
   if (e.data.tipo === "clicou") { const i = $("c-" + e.data.id); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } }
@@ -109,7 +133,7 @@ $("copiar").onclick = async () => {
 $("limpar").onclick = () => {
   if (!limpando) { $("limpar").textContent = "Toque de novo para apagar"; limpando = setTimeout(() => { limpando = 0; $("limpar").textContent = "Limpar este modelo"; }, 4000); return; }
   clearTimeout(limpando); limpando = 0; $("limpar").textContent = "Limpar este modelo";
-  dados = {}; gravar(); montarFicha(); enviar({ tipo: "dados", dados });
+  dados = {}; gravar(); montarFicha(); montarPrompt(); enviar({ tipo: "dados", dados });
 };
 function medir() {
   const [l, a] = tela === "celular" ? [390, 844] : [1440, 900];
@@ -127,7 +151,7 @@ function marcar() {
   for (const b of $("telas").children) b.setAttribute("aria-pressed", b.dataset.t === tela);
 }
 function mostrar() {
-  campos = []; form.replaceChildren(); $("status").textContent = ""; $("saida").hidden = true;
+  campos = []; form.replaceChildren(); $("prompt").value = ""; $("statusPrompt").textContent = ""; $("status").textContent = ""; $("saida").hidden = true;
   site.src = modelo + "/index.html";
   marcar();
 }
