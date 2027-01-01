@@ -15,6 +15,17 @@
   {
    "agente": "Claude (diretor)",
    "servico": "Sites",
+   "tarefa": "Cena da rolagem refeita com vídeo liso de ida e volta, e botões do celular reorganizados: Instagram e botão principal em cima, o outro no meio, embaixo.",
+   "status": "entregou",
+   "imagens": [
+    "provas/2027-01-01/cena-lisa-celular.png",
+    "provas/2027-01-01/cena-lisa-computador.png"
+   ],
+   "proximo": "O Everton conferir a fluidez no celular dele."
+  },
+  {
+   "agente": "Claude (diretor)",
+   "servico": "Sites",
    "tarefa": "Botões com formato próprio em cada modelo, cena menor que não prende a rolagem e clínica em verde com rosado.",
    "status": "entregou",
    "imagens": [

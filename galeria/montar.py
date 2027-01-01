@@ -23,7 +23,7 @@ for m in MODELOS:
         'FONTES': m['fontes'], 'ICONE': quote(m['icone']), 'CSS': m['css'], 'JS': m.get('js', ''), 'HERO': m['hero'], 'SERVICOS': m['servicos'],
         'H_VALORES': m['h_valores'], 'VALORES': ''.join(f'<li><b>{e(v)}</b><span>a combinar</span></li>' for v in m['valores']),
         'H_GALERIA': m['h_galeria'], 'TRES': 'fotos tres' if len(m['fotos']) == 3 else 'fotos', 'FOTOS': ''.join(peca_galeria(a, e(b)) for a, b in m['fotos']),
-        'VIVO': '<section class="bloco vivo" id="vivo"><div class="wrap dupla"><h2>{1}</h2><div class="quadro" style="background-image:url(midia/{0}.jpg)"><canvas id="cena" aria-hidden="true"></canvas></div></div></section>'.format(*m['vivo']),
+        'VIVO': '<section class="vivo" id="vivo"><div class="wrap dupla"><h2>{1}</h2><div class="quadro" aria-hidden="true"><video class="filme" id="ida" muted loop playsinline preload="none" poster="midia/cena.jpg" src="midia/cena-ida.mp4"></video><video class="filme" id="volta" muted loop playsinline preload="none" src="midia/cena-volta.mp4"></video></div></div></section>'.format(*m['vivo']),
         'H_COMO': m['h_como'], 'PASSOS': ''.join(f'<li><b>{e(a)}</b><p>{e(b)}</p></li>' for a, b in m['passos']),
         'FAQ': ''.join(f'<details><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a, b in m['faq']),
         'MAPA': mapa(), 'LETREIRO': ''.join(f'<span aria-hidden="true" style="--i:{i}">{c}</span>' for i, c in enumerate(m['nome'])),
