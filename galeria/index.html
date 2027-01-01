@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Galeria Sites Natal</title><meta name="description" content="Modelos originais da Sites Natal para empresas locais.">
+<meta property="og:title" content="Galeria Sites Natal"><meta property="og:description" content="Modelos originais da Sites Natal para empresas locais."><meta property="og:image" content="arara/capa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23123a2c'/%3E%3Cpath d='M8 20l8-12 8 12z' fill='%23ffd27a'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#123a2c;--sup:#1b4f3d;--acento:#ffd27a;--texto:#f6f3ea;--entra:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0}body{background:var(--fundo);color:var(--texto);font:400 17px/1.5 "Bricolage Grotesque",sans-serif;padding:clamp(20px,4vw,56px)}
+a,button{color:inherit;font:inherit}:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:14px}
+main{max-width:1320px;margin:auto}h1{font-size:clamp(2.7rem,8vw,6.6rem);line-height:.92;letter-spacing:-.045em;font-weight:800;max-width:10ch}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(32px,5vw,64px)}.topo p{max-width:36ch;font-size:19px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.filtros button{min-height:46px;padding:8px 20px;border:0;border-radius:18px;background:var(--sup);font-weight:600;cursor:pointer;transition:background-color .2s ease}.filtros [aria-pressed=true]{background:var(--acento);color:#2a1c00}
+.lista{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,5vw,64px) clamp(20px,3vw,40px)}article[hidden]{display:none}
+.tela{position:relative;display:block;padding-right:13%;padding-bottom:5%}.tela img{display:block;width:100%;height:auto;border-radius:24px;transition:transform .5s var(--entra)}.tela img+img{position:absolute;right:0;bottom:0;width:23%;border-radius:18px;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+@media(hover:hover){.tela:hover img{transform:translateY(-4px)}.tela:hover img+img{transform:translateY(-12px)}}
+h2{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1;letter-spacing:-.03em;margin:18px 0 10px}dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}dt{font-weight:600;color:var(--acento)}dd{margin:0}
+.abrir{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:10px 22px;border-radius:20px;background:var(--acento);color:#2a1c00;font-weight:800;text-decoration:none}
+.fila{margin-top:clamp(56px,8vw,104px);padding:clamp(24px,4vw,48px);border-radius:32px;background:var(--sup)}.fila h2{margin-top:0}.fila p{max-width:62ch}
+@media(max-width:820px){.lista{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><main>
+<div class="topo"><h1>Galeria Sites Natal</h1><p>Modelos nossos, para empresas daqui. Escolha pelo ramo, abra, confira as fotos que precisa pedir e comece o site.</p></div>
+<div class="filtros" role="group" aria-label="Filtrar por ramo"><button data-r="" aria-pressed="true">Todos</button><button data-r="beleza" aria-pressed="false">Beleza</button><button data-r="comida" aria-pressed="false">Comida</button><button data-r="saude" aria-pressed="false">Saúde</button><button data-r="loja" aria-pressed="false">Loja</button></div>
+<div class="lista">
+<article data-r="beleza"><a class="tela" href="porta-aberta/" aria-label="Abrir Porta Aberta"><img src="porta-aberta/capa.jpg" width="1200" height="630" alt="Modelo de barbearia com cadeira vermelha e espelho iluminado"><img src="porta-aberta/celular.jpg" width="390" height="844" alt=""></a><h2>Porta Aberta</h2><dl><dt>Para</dt><dd>barbearia, salão, estúdio de tatuagem</dd><dt>Cena</dt><dd>as portas se abrem e a rolagem leva até a cadeira</dd><dt>Pedir</dt><dd>uma foto da cadeira ou do salão, de frente</dd></dl><a class="abrir" href="porta-aberta/">Abrir modelo</a></article>
+<article data-r="comida"><a class="tela" href="prato-do-dia/" aria-label="Abrir Prato do Dia"><img src="prato-do-dia/capa.jpg" width="1200" height="630" alt="Modelo de restaurante com pizza sobre letreiro gigante"><img src="prato-do-dia/celular.jpg" width="390" height="844" alt=""></a><h2>Prato do Dia</h2><dl><dt>Para</dt><dd>restaurante, pizzaria, açaí, lanchonete</dd><dt>Cena</dt><dd>o cliente troca o prato e o site inteiro muda de cor</dd><dt>Pedir</dt><dd>três pratos vistos de cima, em fundo liso</dd></dl><a class="abrir" href="prato-do-dia/">Abrir modelo</a></article>
+<article data-r="saude"><a class="tela" href="sala-de-luz/" aria-label="Abrir Sala de Luz"><img src="sala-de-luz/capa.jpg" width="1200" height="630" alt="Modelo de clínica com sala de espera e janela para a praia"><img src="sala-de-luz/celular.jpg" width="390" height="844" alt=""></a><h2>Sala de Luz</h2><dl><dt>Para</dt><dd>clínica, dentista, fisioterapia, estética, pet</dd><dt>Cena</dt><dd>a luz da sala muda com o turno escolhido</dd><dt>Pedir</dt><dd>recepção, equipe com autorização e registro profissional</dd></dl><a class="abrir" href="sala-de-luz/">Abrir modelo</a></article>
+<article data-r="loja"><a class="tela" href="arara/" aria-label="Abrir Arara"><img src="arara/capa.jpg" width="1200" height="630" alt="Modelo de loja com roupas penduradas em uma arara"><img src="arara/celular.jpg" width="390" height="844" alt=""></a><h2>Arara</h2><dl><dt>Para</dt><dd>roupa, calçado, moda praia, presentes</dd><dt>Cena</dt><dd>a arara balança quando o cliente puxa as peças</dd><dt>Pedir</dt><dd>cinco peças fotografadas inteiras, em fundo liso</dd></dl><a class="abrir" href="arara/">Abrir modelo</a></article>
+</div>
+<section class="fila"><h2>Próximos ramos</h2><p>Passeios e buggy, hamburgueria, salão feminino, academia e pousada. Entra um modelo por vez, só depois de aprovado.</p></section>
+</main>
+<script>const bs=[...document.querySelectorAll('.filtros button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('article').forEach(a=>a.hidden=!!b.dataset.r&&a.dataset.r!==b.dataset.r)})</script>
+</body></html>

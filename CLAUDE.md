@@ -8,7 +8,7 @@ Prévias de site para empresas de Natal/RN. Cada site fica em `<slug>/index.html
 | --- | --- | --- |
 | 1. Criação | **Hallmark** (`/hallmark:hallmark`) | Direção visual de todo site novo. Em site que já existe, só `redesign` ou `audit`, e só quando pedido. |
 | 1. Criação | **Astryx** (comando `astryx`) | Só em projeto React 19+. Nos sites em HTML puro, não converter para React: no máximo consultar como referência. Se faltar o comando: `npm i -g @astryxdesign/cli`. |
-| 2. Componentes | **21st.dev** | **PENDENTE: exige login do Everton.** Enquanto não estiver conectado, pular a etapa e avisar. Os componentes são React: adaptar para HTML/CSS. |
+| 2. Componentes | **21st.dev** | Navegar e estudar é livre, sem login. **Copiar código ainda exige login do Everton:** até lá, só estudar a ideia e escrever do zero em HTML/CSS. |
 | 3. Detalhe animado | **Hairline** (`/hairline-create`, `/hairline-adopt`) | No máximo uma figura de linha por site, ligada ao negócio (navalha, poste de barbeiro, buggy), nas cores da marca. |
 | 4. Revisão final | **Unslop** (`/unslop:unslop`) | Auditoria com o site pronto, antes dos screenshots finais. |
 
@@ -203,3 +203,51 @@ Vale para todo site novo e alterado, restaurante ou barbearia.
 - **Profundidade.** Cartões com sombra em camadas que os fazem saltar da tela. A logo e o nome acompanham o mouse no celular e no computador.
 - **Contraste alto.** Texto principal quase branco (`#f4eeee`) e texto secundário não mais escuro que `#efe8ea`. O rótulo pequeno (kicker) usa `#c4b5fd`, não o roxo puro. Texto sobre foto leva sombra.
 - **Modelo de referência:** `modelo-restaurante/template.html`. Copiar dali antes de montar outro site.
+
+## 13. Novo jeito de trabalhar: galeria própria, um site por vez (Everton, 01/01/2027)
+
+Parar de produzir sites em escala. Cada empresa recebe um site montado com calma, a partir da nossa galeria em `galeria/`.
+
+1. Abrir `galeria/index.html` e escolher o modelo pelo ramo e pelas fotos que a empresa tem.
+2. Juntar os dados reais e as fotos (seção 2). Sem a foto da cena principal, pedir antes de montar.
+3. Copiar `galeria/<modelo>/index.html` para `<slug>/index.html` e trocar nome, cores, fotos, textos e mapa. Tirar o `noindex` só se o Everton pedir.
+4. Mudar pelo menos a cor, a letra do título e a cena, para dois clientes do mesmo ramo não saírem iguais.
+5. Auditar (seção 7), mostrar ao Everton e só então começar o próximo.
+
+| Modelo | Ramo | Cena da primeira tela | Foto que precisa pedir |
+| --- | --- | --- | --- |
+| `porta-aberta` | barbearia, salão, tatuagem | portas se abrem e a rolagem leva até a cadeira | cadeira ou salão, de frente |
+| `prato-do-dia` | restaurante, pizzaria, açaí | trocar o prato muda a cor do site inteiro | três pratos vistos de cima |
+| `sala-de-luz` | clínica, dentista, estética, pet | a luz da sala muda com o turno escolhido | recepção e equipe autorizada |
+| `arara` | roupa, calçado, presente | a arara balança e a peça tocada vira destaque | cinco peças inteiras, fundo liso |
+
+- Os desenhos são nossos e servem de molde. No site do cliente, a foto real entra no lugar do desenho.
+- Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.
+- Modelo novo só entra depois de aprovado. Fila: passeios e buggy, hamburgueria, salão feminino, academia, pousada.
+- **Situação:** os quatro modelos aguardam aprovação do Everton. Até lá, as seções 11 e 12 seguem como referência aprovada.
+
+## 14. O que as galerias ensinaram (estudo de 01/01/2027)
+
+Entra no modelo oficial, somado às seções 2 a 12. Se houver conflito, valem as seções 2 a 12.
+
+- **Hero:** uma cena só, tirada do negócio, ocupando perto de metade da tela. Teste: cobrindo o nome, ainda dá para saber o ramo? Se não der, refazer.
+- **Ação na cena:** o cliente mexe em algo que ajuda a escolher (prato, turno, peça). Enfeite que só gira não conta.
+- **Tipografia:** no máximo duas famílias. Título de 5 a 6 vezes o tamanho do texto, entrelinha de 0,85 a 1,05, quebra de linha escolhida à mão. Letra diferente por ramo.
+- **Cor:** o fundo sai de um material do negócio (madeira, molho, tecido). Destaque em no máximo três tipos de elemento. Texto do botão verde em `#04180b`: branco sobre `#1ea855` não tem contraste suficiente.
+- **Motion:** um momento forte por página; o resto fica quieto. Entrada com `cubic-bezier(.22,1,.36,1)`, resposta ao toque de 100 a 160 ms, nunca `transition: all`, nunca começar em `scale(0)`. Tudo que segue a rolagem volta quando o cliente sobe.
+- **Cards:** variar tamanho e forma conforme o conteúdo. Evitar três cartões iguais em toda seção. Foto, nome, frase curta e valor.
+- **CTA:** verbo e objeto ("Agendar meu corte", "Reservar peça"), o mesmo no menu e no hero. Botão aperta ao toque (`scale(.97)`).
+- **Mapa:** fica ao lado do endereço e do horário, nas cores da marca, com botão de aproximar e de traçar rota. Mapa desenhado leva o aviso "Mapa ilustrativo"; no site do cliente, usar o endereço real.
+- **Rodapé:** nome da empresa em letreiro grande que sobe letra por letra, com a hora de Natal.
+- **Perguntas do cliente:** cada seção responde uma (o que faz, quanto custa, onde fica, como marco). Seção que não responde nada sai.
+
+### De onde veio e o que pode usar
+
+| Galeria | O que é grátis | Limite |
+| --- | --- | --- |
+| motionsites.ai | Ficha com `License: Free`; skill oficial `Motionsites-AI/claude-skill` | Pode usar em site de cliente. Não republicar prompts, fotos e vídeos deles. Coroa na miniatura é plano pago |
+| 21st.dev | Ficha com `Template · Free`; busca de componentes | "Free" no título não basta: vários exigem plano pago. Conferir a licença do componente; `unknown` não copiar |
+| getdesign.md | Leitura dos DESIGN.md | **Nunca gravar os arquivos deste serviço aqui:** o repositório é público e a licença proíbe republicar. Não imitar a marca analisada |
+| skills.sh | Skills abertas | Conferir instalações, auditoria e código antes. Instalar só com o sim do Everton |
+
+Skills recomendadas, ainda não instaladas: `emilkowalski/skills@emil-design-eng` (movimento) e `Motionsites-AI/claude-skill` (cenas). Não usar `leonxlnx/taste-skill@design-taste-frontend` sem falar com o Everton: ela roda um comando sozinha no fim de cada resposta.
