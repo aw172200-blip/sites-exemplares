@@ -14,6 +14,26 @@
   },
   {
    "agente": "Gemini",
+   "servico": "Vídeos",
+   "tarefa": "Desenhar em código a capa de um vídeo de barbearia.",
+   "status": "entregou",
+   "imagens": [
+    "provas/2027-01-01/gemini-capa.png"
+   ],
+   "proximo": "O Everton dizer se aprova a capa."
+  },
+  {
+   "agente": "Gemini",
+   "servico": "Sites",
+   "tarefa": "Desenhar em código um logo de exemplo para barbearia.",
+   "status": "entregou",
+   "imagens": [
+    "provas/2027-01-01/gemini-logo.png"
+   ],
+   "proximo": "Revisão do diretor: veio com uma data inventada, que foi retirada. O Everton dizer se aprova."
+  },
+  {
+   "agente": "Gemini",
    "servico": "Sites",
    "tarefa": "Dizer a primeira melhoria da galeria.",
    "status": "entregou",
