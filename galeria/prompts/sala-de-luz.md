@@ -31,4 +31,5 @@ Diferenciais que a empresa confirma:
 - Botões, categorias e endereço com ícone, e fundo em movimento.
 - Foto de exemplo só se faltar a da empresa, com o aviso "Imagem ilustrativa".
 - Manter a marca DEMONSTRAÇÃO e o WhatsApp da empresa mascarado.
+- Paleta: usar só as 3 cores escolhidas acima (chamativa para comprar, e duas de apoio). Não criar outras cores de destaque. Texto do botão escuro se a chamativa for clara, e conferir o contraste.
 - Conferir no celular e no computador antes de mostrar. Publicar só com o sim do Everton.
