@@ -86,7 +86,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .hero-foto { position: absolute; inset: 0; overflow: hidden; }
 .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.8) brightness(.5); }
 .hero-foto::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(13,11,12,.25) 0%, rgba(13,11,12,.9) 72%), linear-gradient(to bottom, rgba(13,11,12,0) 50%, var(--fundo) 100%); }
-.hero-texto { position: relative; z-index: 2; text-shadow: 0 2px 14px rgba(0,0,0,.7); width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
+.hero-texto { position: relative; z-index: 2; perspective: 900px; text-shadow: 0 2px 14px rgba(0,0,0,.7); width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; }
 .marca-hero { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
 .logo-disco { display: inline-block; flex: 0 0 auto; padding: 0; border-radius: 50%; background: none; box-shadow: 0 12px 28px rgba(0,0,0,.5); }
 .logo-big { display: block; width: 92px; height: 92px; border-radius: 50%; }
@@ -176,6 +176,26 @@ dialog h3 { font-family: 'Anton', sans-serif; font-size: 36px; line-height: 1; }
 dialog p { margin: 10px 0 18px; color: #f4eeee; }
 dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
 
+
+/* vidro de verdade (v3): transparente, com luz na borda de cima e sem contorno */
+.nav { background: linear-gradient(135deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.02) 45%, rgba(255,255,255,.14) 100%); backdrop-filter: blur(3px) saturate(150%) brightness(1.08); -webkit-backdrop-filter: blur(3px) saturate(150%) brightness(1.08); box-shadow: 0 16px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(255,255,255,.12); text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+.btn-ghost { background: linear-gradient(135deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.03) 60%, rgba(255,255,255,.12) 100%); backdrop-filter: blur(3px) saturate(150%); -webkit-backdrop-filter: blur(3px) saturate(150%); color: var(--texto); text-shadow: 0 1px 2px rgba(0,0,0,.5); box-shadow: 0 12px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4); }
+.btn-ghost:hover { background: linear-gradient(135deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.06) 60%, rgba(255,255,255,.18) 100%); color: var(--texto); }
+.btn-ig { background: linear-gradient(135deg, rgba(167,139,250,.42) 0%, rgba(255,255,255,.04) 60%, rgba(167,139,250,.18) 100%); backdrop-filter: blur(3px) saturate(160%); -webkit-backdrop-filter: blur(3px) saturate(160%); color: var(--texto); text-shadow: 0 1px 2px rgba(0,0,0,.5); box-shadow: 0 12px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4); }
+.status { background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.03)); backdrop-filter: blur(3px) saturate(150%); -webkit-backdrop-filter: blur(3px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 8px 18px rgba(0,0,0,.3); }
+.hero-foto img { filter: saturate(.9) brightness(.66); }
+
+/* nome em 3D nítido: rosto em degradê e extrusão roxa sem desfoque */
+.marca-hero { transform-style: preserve-3d; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.marca-hero .logo-disco { transform: translateZ(40px); }
+.marca-hero .titulo { transform: translateZ(30px); text-shadow: none; filter: drop-shadow(0 1px 0 #ddd6fe) drop-shadow(0 2px 0 #a78bfa) drop-shadow(0 3px 0 #8b5cf6) drop-shadow(0 4px 0 #6d28d9) drop-shadow(0 5px 0 #5b21b6) drop-shadow(0 6px 0 #4c1d95) drop-shadow(0 14px 16px rgba(0,0,0,.55)); }
+.marca-hero .titulo .matte { color: transparent; background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #ede9fe 62%, #c4b5fd 80%, #8b5cf6 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
+
+/* cartões com profundidade: saem da tela */
+.cat, .passo, .onde .info, details, .galeria figure { box-shadow: 0 28px 50px -20px rgba(0,0,0,.8), 0 8px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07); }
+.cat:hover { transform: translateY(-6px); box-shadow: 0 44px 64px -24px rgba(139,92,246,.5), 0 10px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.1); }
+.sec-titulo { filter: drop-shadow(0 2px 0 #4c1d95) drop-shadow(0 4px 0 #3b0764) drop-shadow(0 12px 16px rgba(0,0,0,.55)); }
+
 @media (min-width: 900px) {
   .nav .links { display: flex; }
   .hero { padding-top: 130px; }
@@ -228,7 +248,7 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
     <div class="ctas">
       <a class="btn btn-ghost" href="#cardapio"><span class="ico" aria-hidden="true">{{ICON_MENU}}</span>Ver cardápio</a>
       <button class="btn btn-cta" data-demo><span class="ico" aria-hidden="true">{{ICON_ZAP}}</span>Pedir pelo WhatsApp</button>
-      <a class="btn btn-ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">{{ICON_IG}}</span>Instagram {{INSTAGRAM}}</a>
+      <a class="btn btn-ig" href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener" aria-label="Instagram {{INSTAGRAM}}"><span class="ico" aria-hidden="true">{{ICON_IG}}</span>IG ··</a>
     </div>
     <p class="tagline split">{{TAGLINE}}</p>
     <p class="local">{{LOCAL}}</p>
@@ -387,6 +407,19 @@ dialog .acoes { display: flex; flex-direction: column; gap: 10px; }
       .add(function () { intro.style.pointerEvents = 'none'; }, '+=0.9');
     // segurança: se a animação travar, a página abre mesmo assim
     setTimeout(function () { if (intro.style.display !== 'none') { fimAbertura(); iniciarMovimento(); } }, 4000);
+  }
+
+  // profundidade: a logo e o nome acompanham o mouse ou o dedo
+  var heroTexto = document.querySelector('.hero-texto');
+  var marca = document.querySelector('.marca-hero');
+  if (heroTexto && marca && !reduz && window.matchMedia('(pointer: fine)').matches) {
+    heroTexto.addEventListener('pointermove', function (e) {
+      var r = marca.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      marca.style.transform = 'rotateX(' + (-y * 16) + 'deg) rotateY(' + (x * 20) + 'deg)';
+    });
+    heroTexto.addEventListener('pointerleave', function () { marca.style.transform = ''; });
   }
 
   abertura();
