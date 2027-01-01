@@ -102,7 +102,7 @@ dialog[open]{animation:abre .3s var(--entra)}@keyframes abre{from{opacity:0;tran
 .ic{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-.18em}
 .mapa .btn .ic{position:static;width:1.15em;height:1.15em;transform:none}.btn .ic,.sabores .ic,.turno button .ic,.escolha button .ic{position:relative;z-index:1}
 .sabores button,.turno button,.escolha button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
+#horarios h2>.ic{margin-right:.28em;width:.86em;height:.86em;vertical-align:-.1em;color:var(--acento)}h3>.ic,.valores b>.ic,.onde dt>.ic{margin-right:.4em}
 @media(max-width:420px){.sabores button{padding:8px 12px}.turno button{padding:6px 11px}}
 #fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .fotos img,.serv img,.atende .ft img{animation:vivo 11s ease-in-out infinite alternate}@keyframes vivo{to{scale:1.12}}
@@ -202,7 +202,7 @@ const REGRAS=[[/quero este site|whatsapp/i,'zap'],[/rota|endereço/i,'pin'],[/ho
  [/pizza/i,'pizza'],[/açaí/i,'acai'],[/camarão|caldo/i,'camarao'],[/bebida/i,'copo'],[/camis|vestido|peça|acessório/i,'camisa']];
 const ICONE_RAMO={'Nossos serviços':'tesoura','O que sai da cozinha':'pizza','Como podemos ajudar':'agenda','Chegou na loja':'camisa'}[$('#servicos h2').textContent]||'estrela';
 const FIXO=[['.turno [data-t=manha]','sol'],['.turno [data-t=tarde]','poente'],['.turno [data-t=noite]','lua']];
-const poeIcones=()=>$$('.btn,.sabores button,.turno button,.escolha button,#servicos h3,.valores b,.onde dt').forEach(el=>{
+const poeIcones=()=>$$('.btn,.sabores button,.turno button,.escolha button,#servicos h3,.valores b,.onde dt,#horarios h2').forEach(el=>{
   if(el.closest('.nav')||el.querySelector(':scope>.ic'))return;const t=el.textContent.trim();
   const nome=(FIXO.find(f=>el.matches(f[0]))||[])[1]||(REGRAS.find(r=>r[0].test(t))||[])[1]||ICONE_RAMO;
   el.insertAdjacentHTML('afterbegin',`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${DES[nome]}"/></svg>`)});
