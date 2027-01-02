@@ -230,6 +230,7 @@ Parar de produzir sites em escala. Cada empresa recebe um site montado com calma
 - Clínica sem roxo: o Everton não gostou.
 - **Paleta na criação** (pedido do Everton, 01/01/2027): cada modelo tem 4 paletas de 3 cores no editor (`galeria/editor.html`, `PALETAS` em `galeria/montar.py`). A 1ª cor é a chamativa, a que puxa a compra; as outras duas dão apoio. Não criar cor de destaque extra. A paleta escolhida entra no prompt. O verde `#1ea855` é só o padrão da casa, não obrigatório.
 - Foto de banco grátis: Pexels, sem rosto reconhecível e sem marca. Conferir a licença e anotar em `galeria/FOTOS.md`.
+- **Setas e botões no computador** (reclamação repetida do Everton, 02/01/2027): antes de mostrar qualquer site, clicar de verdade nas setas e nas abas (mouse, no ponto central do botão) em telas baixas de notebook (1366x650, 1280x600, 1024x600), além de 1440x900 e 390x844. Seta coberta ou encostada em outra coisa é defeito. Testar só em tela alta não vale.
 - **Melhoria volta para o modelo.** O que ficar melhor no site de um cliente entra também em `galeria/fonte/`, para o próximo já sair melhor.
 - Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.
 - Modelo novo só entra depois de aprovado. Fila: passeios e buggy, salão feminino, academia, pousada.
