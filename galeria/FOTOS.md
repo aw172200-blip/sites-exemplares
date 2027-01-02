@@ -25,3 +25,7 @@ Exemplos do [Pexels](https://www.pexels.com/license/): uso comercial livre, sem 
 | prato-do-dia | `queijo.mp4`, `panela.mp4` + `.jpg` | a comida sendo feita na cozinha | vídeos 3939628, 9984064 |
 | sala-de-luz | `esmalte.mp4` + `.jpg` | procedimento sendo feito, só mãos | vídeo 3997849 |
 | arara | `araras.mp4`, `dobra.mp4` + `.jpg` | a loja e a peça sendo embalada | vídeos 8195083, 7855136 |
+
+## lanchonete
+
+Fotos de lanche geradas por IA pelo Everton (ilustrativas), 02/01/2027. `bebida.webp` é a mesma garrafa sem marca do Prato do Dia. No site de cliente, entram as fotos da empresa.

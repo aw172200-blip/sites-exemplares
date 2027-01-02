@@ -19,7 +19,7 @@ def peca_galeria(arquivo, nome):
 for m in MODELOS:
     e = html.escape
     t = {
-        'TITULO': m['titulo'], 'RAMO': m['ramo'], 'NOME': m['nome'], 'MENU': m['menu'], 'CTA': m['cta'], 'CTA_CURTO': m['cta_curto'],
+        'CREDITO': m.get('credito', 'Fotos e vídeos ilustrativos: Pexels.'), 'TITULO': m['titulo'], 'RAMO': m['ramo'], 'NOME': m['nome'], 'MENU': m['menu'], 'CTA': m['cta'], 'CTA_CURTO': m['cta_curto'],
         'FONTES': m['fontes'], 'ICONE': quote(m['icone']), 'CSS': m['css'], 'JS': m.get('js', ''), 'HERO': m['hero'], 'SERVICOS': m['servicos'],
         'H_VALORES': m['h_valores'], 'VALORES': ''.join(f'<li><b>{e(v)}</b><span>a combinar</span></li>' for v in m['valores']),
         'H_GALERIA': m['h_galeria'], 'TRES': 'fotos tres' if len(m['fotos']) == 3 else 'fotos', 'FOTOS': ''.join(peca_galeria(a, e(b)) for a, b in m['fotos']),
@@ -43,6 +43,7 @@ import json
 CENA = {'porta-aberta': ('portas que se abrem e a rolagem leva até a cadeira; botão com brilho de lâmina', 'Cadeira ou salão de frente, cortes e barbas feitos'),
         'prato-do-dia': ('trocar o prato muda a cor do site; botão que se enche como molho', 'Cardápio e três pratos vistos de cima'),
         'sala-de-luz': ('bolhas e brilhos sobre o vídeo, e a luz muda com o turno; botão com claridade que segue o toque', 'Procedimentos de perto (mãos e produtos), recepção e equipe autorizada'),
+        'lanchonete': ('o hambúrguer se abre na rolagem e trocar a aba muda a cor do site; botão em forma de pão', 'Cardápio, lanches de perto e a chapa funcionando'),
         'arara': ('a arara balança e a peça tocada vira destaque; botão em forma de etiqueta', 'Cinco peças inteiras em fundo liso e a loja por dentro')}
 # Paletas de criação: cada uma tem 3 cores. 1ª = chamativa (puxa a compra), 2ª e 3ª = apoio e base. Sem mais que 3 cores de destaque.
 PALETAS = {
@@ -57,6 +58,12 @@ PALETAS = {
         ('Forno e brasa', '#ff7a1a', '#fff1d6', '#3d1a0e'),
         ('Folha verde', '#ffc857', '#e8f5e9', '#1e4d2b'),
         ('Açaí', '#ffb3c7', '#ffc857', '#4b1a5a'),
+    ],
+    'lanchonete': [
+        ('Padrão da chapa', '#1ea855', '#ffc21a', '#2a1209'),
+        ('Brasa', '#ff7a1a', '#fff1d6', '#3d1a0e'),
+        ('Vermelho pastel', '#ffc21a', '#fff1e8', '#9a0c22'),
+        ('Noite', '#ffd84d', '#7ee0d0', '#0b2a3f'),
     ],
     'sala-de-luz': [
         ('Padrão spa', '#ffc7b5', '#195853', '#0f3f3c'),

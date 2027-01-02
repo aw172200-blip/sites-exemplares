@@ -220,6 +220,7 @@ Parar de produzir sites em escala. Cada empresa recebe um site montado com calma
 | --- | --- | --- | --- |
 | `porta-aberta` | barbearia, salão, tatuagem | portas se abrem e a rolagem leva até a cadeira | cadeira ou salão, de frente |
 | `prato-do-dia` | restaurante, pizzaria, açaí | trocar o prato muda a cor do site inteiro | cardápio e três pratos vistos de cima |
+| `lanchonete` | lanchonete, hamburgueria, pastelaria | o hambúrguer se abre na rolagem; trocar a aba muda a cor | cardápio e lanches de perto |
 | `sala-de-luz` | clínica de estética, pele, unhas, spa | bolhas e brilhos sobre o vídeo; a luz muda com o turno | procedimentos de perto, só mãos |
 | `arara` | roupa, calçado, presente | a arara balança e a peça tocada vira destaque | cinco peças inteiras, fundo liso |
 
@@ -231,8 +232,8 @@ Parar de produzir sites em escala. Cada empresa recebe um site montado com calma
 - Foto de banco grátis: Pexels, sem rosto reconhecível e sem marca. Conferir a licença e anotar em `galeria/FOTOS.md`.
 - **Melhoria volta para o modelo.** O que ficar melhor no site de um cliente entra também em `galeria/fonte/`, para o próximo já sair melhor.
 - Editar em `galeria/fonte/`, depois rodar `python3 galeria/montar.py` e `node galeria/fotografar.js`. Não editar o `index.html` gerado de um modelo.
-- Modelo novo só entra depois de aprovado. Fila: passeios e buggy, hamburgueria, salão feminino, academia, pousada.
-- **Situação:** estilo da galeria **aprovado pelo Everton em 01/01/2027** (versão com fotos e vídeos reais). Todo site novo parte de um destes quatro modelos. As seções 11 e 12 continuam valendo.
+- Modelo novo só entra depois de aprovado. Fila: passeios e buggy, salão feminino, academia, pousada.
+- **Situação:** estilo da galeria **aprovado pelo Everton em 01/01/2027** (versão com fotos e vídeos reais). Todo site novo parte de um destes modelos. As seções 11 e 12 continuam valendo.
 
 ## 14. O que as galerias ensinaram (estudo de 01/01/2027)
 

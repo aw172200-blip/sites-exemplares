@@ -234,4 +234,36 @@ tr.scrollLeft=ps[1].offsetLeft-(innerWidth-ps[1].offsetWidth)/2;ult=tr.scrollLef
   h_como='Como reservar', passos=[('Escolha a peça', 'Toque na arara ou na vitrine.'), ('Mande o tamanho', 'A loja confere se tem no estoque.'), ('Prove ou receba', 'Retire na loja ou combine a entrega.')],
   faq=[('Tem troca?', 'A loja informa aqui o prazo e as condições.'), ('Faz entrega?', 'A combinar com a loja.'), ('Quais formas de pagamento?', 'A combinar com a loja.')])
 
-MODELOS = [barbearia, restaurante, clinica, loja]
+# ---------- 5. LANCHONETE (parte do restaurante, com abas, fotos e cores próprias) ----------
+def _troca(s, *pares):
+    for a, b in pares:
+        assert a in s, a[:60]
+        s = s.replace(a, b)
+    return s
+LP = [('Lanches','Feitos na hora, do seu jeito','lanche'),('Pastéis','Recheados e crocantes','pastel'),('Mistos','Quentinho, na chapa','misto'),('Bebidas','Gelado, para acompanhar','bebida')]
+def foto_l(f, alt=''): return f'<img class="fixa" src="midia/{f}.webp" width="1200" height="1200" alt="{alt}">'
+_ini, _fim = restaurante['js'].index('const P='), restaurante['js'].index('let at=0')
+_js = "const P=[['Lanches','Feitos na hora, do seu jeito','#2a1209','#1f0d06','#ffc21a'],['Pastéis','Recheados e crocantes','#9a0c22','#74081a','#ffc21a'],['Mistos','Quentinho, na chapa','#5a2a10','#3f1d0a','#ffc21a'],['Bebidas','Gelado, para acompanhar','#0b2a3f','#071d2c','#7ee0d0']];\n" + restaurante['js'][_fim:]
+_js = _troca(_js, ("t==='Açaí'", "t==='Pastéis'"), ("classList.toggle('frio',n===1)", "classList.toggle('frio',n===3)"))
+_hero = _troca(restaurante['hero'],
+  ('<span>Pizza</span>', '<span>Lanches</span>'), ('Nome do Restaurante', 'Nome da Lanchonete'), ('>Massa aberta na hora</p>', '>Feitos na hora, do seu jeito</p>'))
+_a, _b = _hero.index('<div class="mesa"'), _hero.index('<div class="setas">')
+_hero = _hero[:_a] + '<div class="mesa" aria-hidden="true">' + ''.join(f'<div class="{"ativo" if i==0 else ""}">{foto_l(p[2])}</div>' for i, p in enumerate(LP)) + '</div>\n' + _hero[_b:]
+_a, _b = _hero.index('aria-label="Escolha o prato">'), _hero.index('<p id="frase"')
+_hero = _hero[:_a] + 'aria-label="Escolha o tipo de lanche">' + ''.join(f'<button aria-pressed="{"true" if i==0 else "false"}">{p[0]}</button>' for i, p in enumerate(LP)) + '</div>' + _hero[_b:]
+_css = _troca(restaurante['css'], ('initial-value:#8c1f14', 'initial-value:#2a1209'), ('initial-value:#651209', 'initial-value:#1f0d06'),
+  (':root{--fundo:#8c1f14;--superficie:#651209;--acento:#ffc857', ':root{--fundo:#2a1209;--superficie:#1f0d06;--acento:#ffc21a')) + '''
+.mesa>div{overflow:hidden;border-radius:50%}.mesa img{border-radius:50%;object-fit:cover}
+.menu img{border-radius:50%;object-fit:cover;aspect-ratio:1;rotate:0deg;animation:none}@media(hover:hover){.menu article:hover img{transform:scale(1.05)}}
+.gigante{font-size:clamp(4rem,19.5vw,19rem)}@media(max-width:820px){.gigante{font-size:21vw}}
+@media(min-width:821px) and (max-width:1320px){.hero .sabores button{padding:8px 11px;font-size:14px}.hero .wrap>*{min-width:0}.hero .lado{max-width:440px}.hero .sabores{flex-wrap:wrap;justify-content:center}}
+.btn.btn-cta{border-radius:999px 999px 16px 16px;animation:none}'''
+lanchonete = dict(restaurante, slug='lanchonete', titulo='Chapa Quente', ramo='lanchonete, hamburgueria e pastelaria', nome='Nome da Lanchonete',
+  icone=_troca(restaurante['icone'], ('#8c1f14', '#2a1209')), css=_css, js=_js, hero=_hero, credito='Fotos e vídeos ilustrativos.',
+  servicos='<section class="bloco" id="servicos"><div class="wrap"><h2>O que sai da chapa</h2><div class="menu">'+''.join(f'<article>{foto_l(p[2], p[0])}<h3>{p[0]}</h3><p>{p[1]}.</p><span class="val">a combinar</span></article>' for p in LP)+'</div></div></section>',
+  valores=['Hambúrguer', 'Sanduíche de frango', 'Pastel de queijo', 'Bebidas'], vivo=('lanche', 'Feito no fogo, na hora'),
+  fotos=[('filme:pastel', 'Pastel de queijo'), ('filme:frango', 'Frango desfiado'), ('filme:bauru', 'Baurú na chapa'), ('misto', 'Misto quente')],
+  passos=[('Escolha o lanche', 'Veja o cardápio e o que combina com a fome.'), ('Chame no WhatsApp', 'Informe o endereço e a forma de pagamento.'), ('Receba ou retire', 'A lanchonete confirma o tempo de entrega.')],
+  faq=[('Faz entrega?', 'A lanchonete informa aqui os bairros e a taxa.'), ('Como faço o pedido?', 'Pelo botão do WhatsApp aqui no site.'), ('Tem opção sem carne?', 'A lanchonete confirma quais lanches atendem.')])
+
+MODELOS = [barbearia, restaurante, clinica, loja, lanchonete]

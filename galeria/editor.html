@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Galeria Sites Natal</title>
-<meta name="claude:search" content="Tela para ver e editar os quatro modelos de site da Galeria Sites Natal: barbearia, restaurante, clínica e loja. A pessoa escolhe o modelo, digita nome, serviços e preços da empresa e vê o site mudar, no celular ou no computador.">
+<meta name="claude:search" content="Tela para ver e editar os modelos de site da Galeria Sites Natal: barbearia, restaurante, clínica, loja e lanchonete. A pessoa escolhe o modelo, digita nome, serviços e preços da empresa e vê o site mudar, no celular ou no computador.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
@@ -76,7 +76,7 @@ textarea{width:100%;height:120px;margin-top:10px;font:13px monospace;border:0;bo
 </div>
 <script src="prompts.js"></script>
 <script>
-const MODELOS = [["porta-aberta","Porta Aberta"],["prato-do-dia","Prato do Dia"],["sala-de-luz","Sala de Luz"],["arara","Arara"]];
+const MODELOS = [["porta-aberta","Porta Aberta"],["prato-do-dia","Prato do Dia"],["sala-de-luz","Sala de Luz"],["arara","Arara"],["lanchonete","Chapa Quente"]];
 const $ = (id) => document.getElementById(id);
 const palco = $("palco"), moldura = $("moldura"), site = $("site"), ficha = $("ficha"), form = $("campos");
 let modelo = MODELOS.some(m => "#" + m[0] === location.hash) ? location.hash.slice(1) : MODELOS[0][0];
