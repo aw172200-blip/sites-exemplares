@@ -136,7 +136,8 @@ h2{letter-spacing:-.01em;line-height:1.02;font-size:clamp(1.9rem,4.6vw,3.5rem)}
 .gigante span{display:inline-block}.gigante.troca span{animation:salta .55s var(--entra) both;animation-delay:calc(var(--i)*35ms)}@keyframes salta{from{transform:translateY(40%) rotate(5deg);opacity:0}}
 .mesa{position:absolute;left:50%;top:54%;width:min(64vh,46vw,620px);aspect-ratio:1;translate:-50% -46%;filter:drop-shadow(0 34px 34px rgba(0,0,0,.42))}
 .mesa>div{position:absolute;inset:0;transition:transform .8s var(--entra),opacity .35s ease;transform:translateX(70vw) rotate(150deg);opacity:0}.mesa>.saiu{transform:translateX(-70vw) rotate(-150deg)}.mesa>.ativo{transform:rotate(var(--giro,0deg));opacity:1}
-.mesa img{width:100%;height:100%;animation:roda 70s linear infinite}.mesa img.fixa{animation:none}@keyframes roda{to{transform:rotate(360deg)}}.mesa svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))}
+.mesa img{width:100%;height:100%;animation:roda 70s linear infinite}.mesa img.fixa{animation:none}
+@media(min-width:1000px){#servicos .menu{grid-template-columns:repeat(4,minmax(0,1fr))}}@keyframes roda{to{transform:rotate(360deg)}}.mesa svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))}
 .setas{position:absolute;left:50%;top:54%;width:min(64vh,46vw,620px);aspect-ratio:1;translate:-50% -46%;pointer-events:none;z-index:2}
 .seta{pointer-events:auto;position:absolute;top:50%;translate:0 -50%;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--fundo);box-shadow:0 10px 20px rgba(0,0,0,.38),inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .2s var(--entra)}
 .seta svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
